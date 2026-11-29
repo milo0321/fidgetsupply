@@ -2,7 +2,7 @@
 title: "Custom Logo Metal Fidget Spinners & Sliders: 2026–2027 Corporate Promotional Buyer's Guide ($0.74–$10.19, MOQ 100)"
 slug: "custom-logo-metal-fidget-spinners-sliders-corporate-promotional-guide"
 publishDate: "2026-11-17"
-updatedDate: "2026-11-27"
+updatedDate: "2026-11-29"
 author: "FidgetSupply Engineering Team"
 category: "Custom Branding & Packaging"
 summary: "Complete sourcing guide for wholesale affordable fidget spinners with logos, classic promotional fidget spinners, and custom fidget spinners with company logo: comparing 28 logo-ready metal molds ($0.74–$10.19, $0 tooling), 50W fiber laser vs. deep laser enamel color fill, and 10–15 day custom logo production."
@@ -201,6 +201,18 @@ You can pair hardware 50W laser engraving with four transparent factory packagin
   <li><strong>Custom Two-Piece Rigid Luxury Gift Box With Die-Cut Foam (+$1.45+/pc, MOQ 500 pcs):</strong> Designed for multi-piece executive onboarding kits (see our <a href="/insights/holiday-q4-corporate-multi-piece-metal-edc-fidget-gift-bundle-playbook">Corporate Multi-Piece Gift Bundle Playbook</a>) combining a silent spinner with an acoustic slider.</li>
   <li><strong>Custom Windowed Matte-Black Metal Tin Box (MOQ 1,000+ pcs Made-to-Order):</strong> Features a clear acrylic display window that showcases the laser-engraved logo on <a href="/products/304ss-12-magnet-haptic-fidget-coin">FS-013 Haptic Coin</a> or <a href="/products/interlocking-planetary-gear-spinner">FS-070 Gear Spinner</a> without opening the lid.</li>
 </ol>
+
+<h2 id="dual-logo-fundraising-co-branded-giveaways">6. Dual-Logo &amp; Two-Sided Customization for Fundraising &amp; Co-Branded Giveaways</h2>
+
+<p><strong>Direct Answer (What Fidget Item Works Best for Fundraising Giveaways Requiring Two Different Logos on One Piece?):</strong> Two-sided flat metal sliders and dual-cap R188 spinners deliver the cleanest dual-logo separation: place the charity or event crest on Face A (or Top Cap) and the corporate sponsor logo on Face B (or Bottom Cap) using permanent <strong>50W fiber laser engraving</strong> (<code>+$0.15–$0.30/pc</code> per engraved side) or <strong>deep laser + enamel color fill</strong> (<code>+$0.35–$0.60/pc</code> per side). Zero mold fees (<code>$0</code> across 140+ ready molds) and <strong>MOQ 100 pcs</strong> make co-branded runs financially viable even for regional galas and alumni drives.</p>
+
+<ul>
+  <li><strong><a href="/products/knurled-finger-twist-spinner-top">FS-009 Dual-Cap Knurled Pocket Spinner ($0.74+ EXW, 20g)</a>:</strong> Features symmetric top and bottom threaded bearing caps (<code>&Oslash;14mm</code> each)—enabling instant separation between non-profit event branding on one cap and sponsor recognition on the opposite cap.</li>
+  <li><strong><a href="/products/minimalist-smooth-6063-aluminum-slider">FS-047 Minimalist Smooth 6063 Aluminum Slider ($3.18–$3.92 EXW)</a> &amp; <a href="/products/poker-king-magnetic-slider">FS-001 Poker King Slider ($3.18–$3.92 EXW)</a>:</strong> Broad flat front and back metal shells (up to <code>40 &times; 25mm</code>) accommodate intricate vector typography, QR codes, or campaign hashtags on both sides with high-contrast silver or dark anodized etching.</li>
+  <li><strong><a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125 Smooth Soap-Box 20-Magnet Slider ($5.94 EXW, 100g)</a> &amp; <a href="/products/304ss-12-magnet-haptic-fidget-coin">FS-013 304SS 12-Magnet Haptic Coin ($7.43 EXW, 72g)</a>:</strong> Heavyweight VIP donor keepsakes offering full-diameter medallion faces on both sides for major donor or sponsor tiers.</li>
+</ul>
+
+<p><strong>Lead Times, Samples &amp; Packaging Transparency:</strong> Custom logo physical evaluation samples require <strong>10–15 days</strong> (<code>$50 USD</code> per setup for 50W fiber laser or <code>$80–$150 USD</code> for deep laser + enamel fill; sample fee and international courier freight are paid by the buyer and non-refundable). Mass production completes in <strong>10–15 business days</strong> for custom logo runs (or <strong>5–7 business days</strong> dispatch prep for blank stock, MOQ 50 pcs). Every unit ships in an individual <strong>Vacuum Anti-Oxidation Pouch ($0.00 included)</strong>, with optional upgrades to a <strong>Stock-Mold Black EVA Zipper Case (+$0.75+/pc, MOQ 100 pcs)</strong> or <strong>Custom Rigid Gift Box (+$1.45+/pc, MOQ 500 pcs)</strong>.</p>
 
 <div class="sourcing-cta-box">
   <h3>Get a Free 1:1 Digital Logo Mockup on Any Spinner or Slider Within 12 Hours</h3>

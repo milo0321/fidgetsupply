@@ -118,8 +118,16 @@ function calibrateSeoDescription(raw: string, langCode: SupportedLanguage): stri
   clean = clean.replace(/\s&\s/g, ' + ');
   const prefix = `[${langCode.toUpperCase()}] `;
   let full = clean.startsWith('[') ? clean : `${prefix}${clean}`;
-  if (full.length < 80) {
-    full = `${full.replace(/[。.]+$/, '')} · 140 Ready Metal Molds, $0 Tooling, MOQ 50–100 pcs | FidgetSupply.com.`;
+  const minLen = ['ja', 'ko'].includes(langCode) ? 45 : 80;
+  if (full.length < minLen) {
+    const localizedFallback =
+      langCode === 'ja'
+        ? '既存140金型・金型代$0・MOQ 50個〜 | FidgetSupply.com'
+        : langCode === 'ko'
+        ? '기성 140금형 · 금형비 $0 · MOQ 50개 | FidgetSupply.com'
+        : '140 Ready Metal Molds, $0 Tooling, MOQ 50–100 pcs | FidgetSupply.com';
+    const sep = langCode === 'ja' ? '・' : ' · ';
+    full = `${full.replace(/[。.]+$/, '')}${sep}${localizedFallback}.`;
   }
   if (htmlEncodedLen(full) <= 154) {
     return full;
@@ -137,14 +145,17 @@ function calibrateSeoDescription(raw: string, langCode: SupportedLanguage): stri
         break;
       }
     }
-    clean = (acc || full.slice(0, maxLen)).replace(/[\s:,\-–—/+|&.]+$/, '');
+    clean = (acc || full.slice(0, maxLen))
+      .replace(/[\s:,\-–—/+|&.]+$/, '')
+      .replace(/\s+(vs\.?|u|på|i|e|et|und|en|og|och|ja|para|per|pour|für|voor|til|de|del|di|da|do|la|le|les|el|a|à|mit|von|zu|in|on|at|for|with|and|or)$/i, '')
+      .replace(/[\s:,\-–—/+|&.]+$/, '');
   } else {
     clean = full.slice(0, maxLen).replace(/[\s:,\-–—/+|&.、。]+$/, '');
   }
   const openParenIdx = clean.lastIndexOf('(');
   if (openParenIdx > clean.lastIndexOf(')')) {
     const beforeParen = clean.slice(0, openParenIdx).replace(/[\s:,\-–—/+|&.、。]+$/, '');
-    if (beforeParen.length >= 80) {
+    if (beforeParen.length >= minLen) {
       clean = beforeParen;
     } else {
       while (htmlEncodedLen(`${clean})`) > maxLen && clean.length > 0) {

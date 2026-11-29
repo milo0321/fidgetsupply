@@ -3717,7 +3717,7 @@ For maximum brand cohesion across our Custom Logo Ready Wholesale collection, we
 
 ### Guide #17: Custom Logo Metal Fidget Spinners & Sliders: 2026–2027 Corporate Promotional Buyer's Guide ($0.74–$10.19, MOQ 100)
 - **Canonical URL**: https://fidgetsupply.com/insights/custom-logo-metal-fidget-spinners-sliders-corporate-promotional-guide
-- **Category**: Custom Branding & Packaging | **Reading Time**: 12 min read | **Updated**: 2026-11-27
+- **Category**: Custom Branding & Packaging | **Reading Time**: 12 min read | **Updated**: 2026-11-29
 - **Featured Ready-Mold SKUs**: FS-009, FS-043, FS-125, FS-047, FS-001, FS-026, FS-013, FS-150
 - **Executive Summary**: Complete sourcing guide for wholesale affordable fidget spinners with logos, classic promotional fidget spinners, and custom fidget spinners with company logo: comparing 28 logo-ready metal molds ($0.74–$10.19, $0 tooling), 50W fiber laser vs. deep laser enamel color fill, and 10–15 day custom logo production.
 
@@ -3848,6 +3848,18 @@ You can pair hardware 50W laser engraving with four transparent factory packagin
   - Custom Two-Piece Rigid Luxury Gift Box With Die-Cut Foam (+$1.45+/pc, MOQ 500 pcs): Designed for multi-piece executive onboarding kits (see our Corporate Multi-Piece Gift Bundle Playbook) combining a silent spinner with an acoustic slider.
 
   - Custom Windowed Matte-Black Metal Tin Box (MOQ 1,000+ pcs Made-to-Order): Features a clear acrylic display window that showcases the laser-engraved logo on FS-013 Haptic Coin or FS-070 Gear Spinner without opening the lid.
+
+#### 6. Dual-Logo & Two-Sided Customization for Fundraising & Co-Branded Giveaways
+
+Direct Answer (What Fidget Item Works Best for Fundraising Giveaways Requiring Two Different Logos on One Piece?): Two-sided flat metal sliders and dual-cap R188 spinners deliver the cleanest dual-logo separation: place the charity or event crest on Face A (or Top Cap) and the corporate sponsor logo on Face B (or Bottom Cap) using permanent 50W fiber laser engraving (+$0.15–$0.30/pc per engraved side) or deep laser + enamel color fill (+$0.35–$0.60/pc per side). Zero mold fees ($0 across 140+ ready molds) and MOQ 100 pcs make co-branded runs financially viable even for regional galas and alumni drives.
+
+  - FS-009 Dual-Cap Knurled Pocket Spinner ($0.74+ EXW, 20g): Features symmetric top and bottom threaded bearing caps (&Oslash;14mm each)—enabling instant separation between non-profit event branding on one cap and sponsor recognition on the opposite cap.
+
+  - FS-047 Minimalist Smooth 6063 Aluminum Slider ($3.18–$3.92 EXW) & FS-001 Poker King Slider ($3.18–$3.92 EXW): Broad flat front and back metal shells (up to 40 &times; 25mm) accommodate intricate vector typography, QR codes, or campaign hashtags on both sides with high-contrast silver or dark anodized etching.
+
+  - FS-125 Smooth Soap-Box 20-Magnet Slider ($5.94 EXW, 100g) & FS-013 304SS 12-Magnet Haptic Coin ($7.43 EXW, 72g): Heavyweight VIP donor keepsakes offering full-diameter medallion faces on both sides for major donor or sponsor tiers.
+
+Lead Times, Samples & Packaging Transparency: Custom logo physical evaluation samples require 10–15 days ($50 USD per setup for 50W fiber laser or $80–$150 USD for deep laser + enamel fill; sample fee and international courier freight are paid by the buyer and non-refundable). Mass production completes in 10–15 business days for custom logo runs (or 5–7 business days dispatch prep for blank stock, MOQ 50 pcs). Every unit ships in an individual Vacuum Anti-Oxidation Pouch ($0.00 included), with optional upgrades to a Stock-Mold Black EVA Zipper Case (+$0.75+/pc, MOQ 100 pcs) or Custom Rigid Gift Box (+$1.45+/pc, MOQ 500 pcs).
 
 --------------------------------------------------------------------------------
 
@@ -8281,7 +8293,7 @@ Instead of betting your entire launch budget on a single silhouette, top Shopify
 
 ### Guide #56: Die-Cast Zinc Alloy vs. CNC 304/316 Stainless Steel & PEI (Ultem): Wholesale EDC Cost & Margin Breakdown
 - **Canonical URL**: https://fidgetsupply.com/insights/zinc-alloy-die-casting-vs-cnc-stainless-steel-edc-cost
-- **Category**: Materials & Manufacturing | **Reading Time**: 12 min read | **Updated**: 2026-11-18
+- **Category**: Materials & Manufacturing | **Reading Time**: 12 min read | **Updated**: 2026-11-29
 - **Featured Ready-Mold SKUs**: FS-114, FS-105, FS-099, FS-075, FS-038
 - **Executive Summary**: Compare Zamak #3 die-cast zinc alloy, CNC 6063-T6 aluminum, 304/316 stainless steel, Amber PEI (Ultem), 3K carbon fiber, and Zr702 zirconium across unit cost, CNC cycle time, retail positioning, and branding methods.
 
