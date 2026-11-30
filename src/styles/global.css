@@ -1066,6 +1066,19 @@ img {
 .proactive-sheet-card .proactive-sheet-btn:hover {
   background: #075985;
 }
+.proactive-sheet-card .proactive-wa-link {
+  display: block;
+  margin-top: 0.45rem;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #86efac;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.proactive-sheet-card .proactive-wa-link:hover {
+  color: #bbf7d0;
+}
 @media (max-width: 640px) {
   .proactive-sheet-card {
     left: 0.85rem;

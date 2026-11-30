@@ -143,9 +143,9 @@ Every model in our acoustic collection uses existing production tooling and CNC 
 
 <h2 id="metallurgy-impact-on-pitch-and-sustain">4. How Metallurgy Dictates Pitch Frequency, Sustain Duration, and Acoustic Q-Factor</h2>
 
-When sourcing tuning-fork sliders for discerning EDC collectors, the base metal does far more than determine pocket weight. The alloy's **Young's Elastic Modulus ($E$)**, **mass density ($\rho$)**, and **internal acoustic damping coefficient** govern both the fundamental frequency ($f$) and how many seconds the chime rings after each click.
+When sourcing tuning-fork sliders for discerning EDC collectors, the base metal does far more than determine pocket weight. The alloy's **Young's Elastic Modulus (<em>E</em>)**, **mass density (&rho;)**, and **internal acoustic damping coefficient** govern both the fundamental frequency (<em>f</em>) and how many seconds the chime rings after each click.
 
-According to Euler-Bernoulli cantilever beam vibration physics, the fundamental resonant frequency of an internal tuning fork prong of length $L$ and thickness $t$ is proportional to $\sqrt{E / \rho}$.
+According to Euler-Bernoulli cantilever beam vibration physics, the fundamental resonant frequency of an internal tuning fork prong of length <em>L</em> and thickness <em>t</em> is proportional to &radic;(<em>E</em> / &rho;).
 
 Let's compare the four primary metals used across our acoustic production line:
 

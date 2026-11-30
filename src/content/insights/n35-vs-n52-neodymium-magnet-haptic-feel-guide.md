@@ -2,12 +2,12 @@
 title: "N35 vs. N45 vs. N52 Neodymium Magnets in Metal Fidget Sliders: Tactile Force & Acoustic Guide"
 slug: "n35-vs-n52-neodymium-magnet-haptic-feel-guide"
 publishDate: "2026-10-15"
-updatedDate: "2026-11-27"
+updatedDate: "2026-11-30"
 author: "FidgetSupply Engineering Team"
 category: "Magnetics & Tactile Engineering"
 summary: "An engineering comparison of N30, N35, N40, N45, N50, N52, and N54 NdFeB rare-earth magnets across 140 metal fidget molds—measuring pull force, acoustic decibels, PTFE wear, and wholesale cost impact."
 metaTitle: "N35 vs N45 vs N52 Magnets: Pull Force & Gauss Chart"
-metaDescription: "Difference between N35 and N52 magnets (plus magnet N45 vs N52): N52 is +48.6% stronger than N35. Full Gauss chart, $0.74+ MOQ 50."
+metaDescription: "N35 vs N45 vs N52 neodymium magnets compared: N52 is +48.6% stronger than N35 (14,500 vs 12,100 Gauss). Pull-force table & haptic slider guide."
 featuredImage: "/images/insights/n35-vs-n52-magnets-hero.webp"
 readTime: "12 min read"
 tags: ["Neodymium Magnets", "N35 vs N52", "Haptic Sliders", "Magnetics Engineering"]
@@ -24,7 +24,7 @@ Across our 140 factory molds (`FS-001` through `FS-150`), we specify exact rare-
 
 Here is what every product manager needs to know:
 
-Choosing the right magnet grade is not about blindly picking the highest number. It is about matching **magnetic flux density ($B_r$)** and **normal clamping force** to the slider's mechanical constraint architecture.
+Choosing the right magnet grade is not about blindly picking the highest number. It is about matching **magnetic flux density (<em>B<sub>r</sub></em>)** and **normal clamping force** to the slider's mechanical constraint architecture.
 
 <figure class="article-figure">
   <img src="/images/insights/n35-vs-n52-magnets-fig1.webp" alt="Comparison of mechanical track sliders FS-002 and FS-048 32-Magnet Piano Track Slider using N35 to N40 neodymium magnets" width="800" height="310" loading="lazy" />
@@ -33,7 +33,7 @@ Choosing the right magnet grade is not about blindly picking the highest number.
 
 <h2 id="ndfeb-grade-magnetic-flux-comparison">2. NdFeB Magnet Grade Physics: N35 vs. N40 vs. N45 vs. N52 vs. N54</h2>
 
-In sintered neodymium magnet nomenclature, the number following **"N"** represents the **Maximum Energy Product ($BH_{\text{max}}$)** measured in Mega-Gauss-Oersteds (MGOe).
+In sintered neodymium magnet nomenclature, the number following **"N"** represents the **Maximum Energy Product (<em>BH<sub>max</sub></em>)** measured in Mega-Gauss-Oersteds (MGOe).
 
 An **N52 magnet** stores roughly **48% more magnetic energy per cubic millimeter** than an **N35 magnet** of the exact same Ø5×2mm cylinder size.
 

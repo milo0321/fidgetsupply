@@ -46,7 +46,7 @@ Use the factory engineering comparison matrix below to evaluate how internal ret
     <tbody>
       <tr>
         <td><strong>Shell Retention Method</strong></td>
-        <td>100% Magnetic Normal Clamping Force ($F_n = 14\text{–}24\text{ N}$); two independent halves</td>
+        <td>100% Magnetic Normal Clamping Force (<em>F<sub>n</sub></em> = 14&ndash;24 N); two independent halves</td>
         <td>Machined dovetail/T-slot guide rails + internal stop pins or detent ball tracks</td>
         <td>Fixed corner bearing pivot pin + curved arcuate magnet track</td>
       </tr>

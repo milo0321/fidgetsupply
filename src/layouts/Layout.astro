@@ -335,6 +335,15 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
               {microHooks.pdpDirectSendBtn}
             </button>
           </div>
+          <a
+            id="proactive-wa-link"
+            class="proactive-wa-link"
+            href="https://wa.me/8618750126315?text=Hi%20FidgetSupply%2C%20please%20send%20me%20the%20140-SKU%20Wholesale%20Price%20Sheet%20%26%201-Pc%20Sample%20details."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 {t('contact.waBtn')} (+86 187 5012 6315) &rarr;
+          </a>
           <div class="inline-qrfq-status" hidden>{microHooks.pdpSentConfirm}</div>
         </form>
       </aside>
@@ -1065,6 +1074,16 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
             sessionStorage.setItem(shownKey, '1');
             localStorage.setItem(tsKey, String(Date.now()));
           } catch (_) {}
+          var ctxLabel = (document.title || 'FidgetSupply').split('|')[0].trim().slice(0, 70) + ' [' + window.location.pathname + ']';
+          var proactiveForm = card.querySelector('.proactive-inline-form');
+          if (proactiveForm) {
+            proactiveForm.setAttribute('data-inline-sku', 'Proactive Engaged Buyer — ' + ctxLabel);
+          }
+          var proactiveWaLink = document.getElementById('proactive-wa-link');
+          if (proactiveWaLink) {
+            var waMsg = 'Hi FidgetSupply, I am viewing ' + ctxLabel + ' and would like the 140-SKU Wholesale Price Sheet & 1-Pc Sample details.';
+            proactiveWaLink.setAttribute('href', 'https://wa.me/8618750126315?text=' + encodeURIComponent(waMsg));
+          }
           triggered = true;
           card.hidden = false;
           try {

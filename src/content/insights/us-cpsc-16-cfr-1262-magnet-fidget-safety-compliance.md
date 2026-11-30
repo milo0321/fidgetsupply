@@ -21,7 +21,7 @@ Under the **U.S. Consumer Product Safety Commission (CPSC) Safety Standard for M
 Specifically, 16 CFR Part 1262 establishes two fundamental engineering rules for importers and private-label brands:
 
 <ol>
-  <li><strong>Small-Parts Cylinder &amp; Flux Index Threshold:</strong> Any loose or separable magnet that fits entirely within the CPSC small-parts test cylinder (**31.7 mm diameter × 57.1 mm depth**) must have a magnetic Flux Index ($\text{kG}^2\text{mm}^2$) of **less than 50**.</li>
+  <li><strong>Small-Parts Cylinder &amp; Flux Index Threshold:</strong> Any loose or separable magnet that fits entirely within the CPSC small-parts test cylinder (**31.7 mm diameter × 57.1 mm depth**) must have a magnetic Flux Index (kG&sup2;mm&sup2;) of **less than 50**.</li>
   <li><strong>Non-Liberation of Embedded Magnets:</strong> Because complete metal EDC sliders, coins, and gourds (typically 38 mm to 99 mm wide) are either larger than the small-parts cylinder or house internal magnets inside heavy metal shells, compliance requires that **internal neodymium magnets never detach or liberate** during drop, torque, and tension abuse testing.</li>
 </ol>
 

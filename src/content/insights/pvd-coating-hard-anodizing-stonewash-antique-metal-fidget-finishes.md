@@ -55,7 +55,7 @@ Use the engineering specification table below to compare our five factory surfac
       <tr>
         <td><strong>2. Type-II &amp; Type-III Sulfuric Anodizing</strong></td>
         <td>6063-T6 / 7075 CNC Aluminum Alloy</td>
-        <td>15 – 35 &mu;m · <strong>350 – 500 HV</strong> (Integral $\text{Al}_2\text{O}_3$)</td>
+        <td>15 – 35 &mu;m · <strong>350 – 500 HV</strong> (Integral Al<sub>2</sub>O<sub>3</sub>)</td>
         <td>72+ Hours (Sealed anodic pores)</td>
         <td>8.5 / 10 (Bead-blasted matte texture hides micro-wear)</td>
         <td><a href="/products/6063-aluminum-magnetic-capsule-pill">FS-012</a>, <a href="/products/minimalist-smooth-6063-aluminum-slider">FS-047</a>, <a href="/products/anodized-aluminum-spinning-desk-egg">FS-064</a>, <a href="/products/anodized-aluminum-12-magnet-gourd-edc">FS-096</a>, <a href="/products/cnc-aluminum-14-magnet-tile-slider">FS-097</a></td>
@@ -79,7 +79,7 @@ Use the engineering specification table below to compare our five factory surfac
       <tr>
         <td><strong>5. Thermal Flame Oxidation (`600°C`)</strong></td>
         <td>Zr702 Exotic CNC Zirconium</td>
-        <td>5 – 12 &mu;m · <strong>1,200+ HV</strong> (Natural $\text{ZrO}_2$ black ceramic skin)</td>
+        <td>5 – 12 &mu;m · <strong>1,200+ HV</strong> (Natural ZrO<sub>2</sub> black ceramic skin)</td>
         <td>100+ Hours (Chemically inert aerospace oxide)</td>
         <td>9.5 / 10 (Self-passivating obsidian ceramic surface)</td>
         <td><a href="/products/acoustic-chime-multi-metal-gourd-edc">FS-107</a>, <a href="/products/lake-light-sword-multi-metal-mechanical-edc">FS-114</a></td>
@@ -127,7 +127,7 @@ Before selecting a custom branding method from our <a href="/insights/fiber-lase
     <tbody>
       <tr>
         <td><strong>Anodized 6063 Aluminum (Black / Blue / Red)</strong></td>
-        <td><strong>10/10 Contrast</strong> — Laser bleaches dye to crisp chalk-white $\text{Al}_2\text{O}_3$</td>
+        <td><strong>10/10 Contrast</strong> — Laser bleaches dye to crisp chalk-white Al<sub>2</sub>O<sub>3</sub></td>
         <td>9/10 — Smooth matte pores bond tightly with screen ink</td>
         <td>Standard 50W Fiber Laser Engraving (+$0.15–$0.30/pc)</td>
       </tr>

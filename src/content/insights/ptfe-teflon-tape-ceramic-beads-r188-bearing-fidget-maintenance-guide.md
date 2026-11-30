@@ -29,7 +29,7 @@ Across our <a href="/collections/magnetic-fidget-sliders">Magnetic Fidget Slider
 
 <h2 id="complete-tribology-and-consumable-hardware-specification-matrix">2. Factory Tribology &amp; Spare Hardware Specification Matrix Across 140 Molds</h2>
 
-Review the exact material specifications, coefficients of dynamic friction ($\mu_k$), and factory spare-parts inclusions across our four primary internal wear systems:
+Review the exact material specifications, coefficients of dynamic friction (&mu;<sub>k</sub>), and factory spare-parts inclusions across our four primary internal wear systems:
 
 <div class="geo-table-wrap">
   <table class="geo-table">
@@ -37,7 +37,7 @@ Review the exact material specifications, coefficients of dynamic friction ($\mu
       <tr>
         <th>Internal Wear Component</th>
         <th>Material &amp; Dimensional Spec</th>
-        <th>Dynamic Friction ($\mu_k$) &amp; Hardness</th>
+        <th>Dynamic Friction (&mu;<sub>k</sub>) &amp; Hardness</th>
         <th>Acoustic &amp; Tactile Function</th>
         <th>Representative Production SKUs</th>
       </tr>
@@ -46,27 +46,27 @@ Review the exact material specifications, coefficients of dynamic friction ($\mu
       <tr>
         <td><strong>1. Virgin PTFE (Teflon) Wear Pads / Plates</strong></td>
         <td>0.25mm – 0.35mm Skived Virgin PTFE + 3M 9495LE acrylic adhesive (or solid 1.2mm CNC PTFE inlay plate)</td>
-        <td><strong>$\mu_k = 0.04 – 0.06$</strong> (Lowest friction of any solid polymer)</td>
+        <td><strong>&mu;<sub>k</sub> = 0.04 &ndash; 0.06</strong> (Lowest friction of any solid polymer)</td>
         <td>Prevents track plate scratches, lowers push force by 38%, and damps high-frequency metallic clatter by 12 dBA</td>
         <td><a href="/products/retro-camera-ptfe-magnetic-slider">FS-016</a>, <a href="/products/dragon-scale-16-magnet-ptfe-slider">FS-111</a>, <a href="/products/matrix-grid-13-magnet-ptfe-slider">FS-116</a>, <a href="/products/corsair-hammer-triple-layer-ptfe-slider">FS-123</a>, <a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a>, <a href="/products/bionic-bunny-ptfe-spring-mechanical-slider">FS-127</a>, <a href="/products/compact-20-magnet-acoustic-tuning-fork-slider">FS-150</a></td>
       </tr>
       <tr>
-        <td><strong>2. Ceramic Detent Beads ($\text{ZrO}_2$ / $\text{Si}_3\text{N}_4$)</strong></td>
+        <td><strong>2. Ceramic Detent Beads (ZrO<sub>2</sub> / Si<sub>3</sub>N<sub>4</sub>)</strong></td>
         <td>Ø2.0mm, Ø2.5mm, or Ø3.0mm Grade 5 Zirconia or Silicon Nitride spheres</td>
-        <td><strong>$\mu_k = 0.08$ · 1,400 – 1,600 HV</strong> (3× harder than steel)</td>
+        <td><strong>&mu;<sub>k</sub> = 0.08 · 1,400 – 1,600 HV</strong> (3× harder than steel)</td>
         <td>Eliminates adhesive micro-welding (galling) against stainless/aluminum detent tracks across 100,000+ clicks</td>
         <td><a href="/products/tiger-crest-ceramic-bead-haptic-coin">FS-041</a>, <a href="/products/tiger-totem-ceramic-detent-slider">FS-042</a>, <a href="/products/cnc-aluminum-dual-spring-ratchet-edc">FS-085</a>, <a href="/products/arachnid-8-spring-mechanical-slider">FS-117</a>, <a href="/products/harmonic-10-spring-18-bead-mechanical-slider">FS-124</a>, <a href="/products/cnc-stainless-12-bead-spring-bearing-edc">FS-130</a></td>
       </tr>
       <tr>
         <td><strong>3. SUS304 Helical Detent Springs</strong></td>
         <td>Ø0.35mm – Ø0.50mm wire × Ø2.8mm OD × 6.0mm free length (Shot-peened 304SS)</td>
-        <td>Spring rate $k = 1.8 – 3.4\text{ N/mm}$ · Zero compression set</td>
+        <td>Spring rate <em>k</em> = 1.8 &ndash; 3.4 N/mm · Zero compression set</td>
         <td>Provides consistent normal preload on ceramic/steel detent balls without fatigue relaxation</td>
         <td><a href="/products/bolt-action-spring-breech-edc-slider">FS-067</a>, <a href="/products/bamboo-joint-aluminum-ratchet-edc">FS-092</a>, <a href="/products/bionic-mecha-beetle-spring-edc">FS-098</a>, <a href="/products/arachnid-8-spring-mechanical-slider">FS-117</a>, <a href="/products/harmonic-10-spring-18-bead-mechanical-slider">FS-124</a></td>
       </tr>
       <tr>
         <td><strong>4. R188 10-Ball Kinetic Bearings</strong></td>
-        <td>6.35mm ID × 12.70mm OD × 4.762mm width (440C SS or Hybrid $\text{Si}_3\text{N}_4$ Ceramic)</td>
+        <td>6.35mm ID × 12.70mm OD × 4.762mm width (440C SS or Hybrid Si<sub>3</sub>N<sub>4</sub> Ceramic)</td>
         <td>Dry ultrasonic-degreased rolling torque &lt; 0.0015 N·m</td>
         <td>Delivers 3 to 6.5 minute free-spin duration and zero-wobble gyroscopic precession</td>
         <td><a href="/products/6-axis-cnc-stainless-gyro-spinner">FS-043</a>, <a href="/products/3d-multi-axis-stainless-gimbal-gyro">FS-066</a>, <a href="/products/invader-heavyweight-r188-haptic-coin">FS-071</a>, <a href="/products/everlasting-floral-r188-kinetic-spinner">FS-131</a>, <a href="/products/resonance-cnc-stainless-tuning-fork-spinner">FS-148</a></td>
@@ -79,7 +79,7 @@ Review the exact material specifications, coefficients of dynamic friction ($\mu
 
 Why do we include **die-cut `0.30mm` Virgin PTFE (Teflon) adhesive wear pads**—or machine solid PTFE structural glide blocks directly into the chassis of <a href="/products/retro-camera-ptfe-magnetic-slider">FS-016</a>, <a href="/products/dragon-scale-16-magnet-ptfe-slider">FS-111</a>, <a href="/products/matrix-grid-13-magnet-ptfe-slider">FS-116</a>, <a href="/products/corsair-hammer-triple-layer-ptfe-slider">FS-123</a>, <a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a>, <a href="/products/bionic-bunny-ptfe-spring-mechanical-slider">FS-127</a>, and <a href="/products/compact-20-magnet-acoustic-tuning-fork-slider">FS-150</a>?
 
-1. **Breaking the Coulomb Friction Spike ($\mu_s \approx \mu_k = 0.04$)**: On bare 304 stainless steel ($\mu_s \approx 0.50$), static breakaway friction is much higher than sliding friction, causing a jerky "stick-slip" start. Polytetrafluoroethylene (PTFE) has virtually identical static and dynamic friction coefficients ($\mu = 0.04$), meaning the slider glides instantaneously under light thumb pressure (see our <a href="/insights/unlimited-free-floating-ptfe-vs-mechanical-track-fidget-sliders">Unlimited PTFE vs. Track Sliders Guide</a>).
+1. **Breaking the Coulomb Friction Spike (&mu;<sub>s</sub> &approx; &mu;<sub>k</sub> = 0.04)**: On bare 304 stainless steel (&mu;<sub>s</sub> &approx; 0.50), static breakaway friction is much higher than sliding friction, causing a jerky "stick-slip" start. Polytetrafluoroethylene (PTFE) has virtually identical static and dynamic friction coefficients (&mu; = 0.04), meaning the slider glides instantaneously under light thumb pressure (see our <a href="/insights/unlimited-free-floating-ptfe-vs-mechanical-track-fidget-sliders">Unlimited PTFE vs. Track Sliders Guide</a>).
 2. **Calibrated `0.60mm` Total Air-Gap Separation**: Applying a `0.30mm` PTFE pad to both mating plates creates a `0.60mm` non-magnetic gap between opposing N52 magnets (`FS-125`, `FS-128`). Because magnetic force follows an inverse-square decay at close range, this `0.60mm` buffer tames overly aggressive N52 clamping force into a buttery-smooth glide while protecting custom laser-engraved track plates from ever being scratched!
 3. **Pure Acoustic Isolation on Tuning Fork Sliders**: On <a href="/products/compact-20-magnet-acoustic-tuning-fork-slider">FS-150</a>, the PTFE pad eliminates harsh metal-scraping noise so only the pure `3,800 Hz` internal tuning-fork bell note rings out (see <a href="/insights/acoustic-tuning-fork-fidget-slider-engineering-trend">Acoustic Tuning Fork Engineering Guide</a>).
 
@@ -93,7 +93,7 @@ Why do we include **die-cut `0.30mm` Virgin PTFE (Teflon) adhesive wear pads**�
 Look at <a href="/products/harmonic-10-spring-18-bead-mechanical-slider">FS-124 (Harmonic 10-Spring 18-Bead Mechanical Slider)</a>, <a href="/products/cnc-stainless-12-bead-spring-bearing-edc">FS-130 (CNC Stainless 12-Bead Spring Bearing EDC)</a>, <a href="/products/arachnid-8-spring-mechanical-slider">FS-117 (Arachnid 8-Spring Mechanical Slider)</a>, <a href="/products/tiger-crest-ceramic-bead-haptic-coin">FS-041</a>, and <a href="/products/tiger-totem-ceramic-detent-slider">FS-042</a>.
 
 When up to **18 spring-loaded detent spheres** press simultaneously against a metal detent plate, total normal contact pressure exceeds `850 MPa` at the microscopic point of contact.
-- **Dissimilar-Material Anti-Galling Rule**: In metallurgy, sliding two identical metals together under high pressure causes cold-welding (galling). By pairing **Zirconia ($\text{ZrO}_2$) or Silicon Nitride ($\text{Si}_3\text{N}_4$) ceramic beads** (`1,400–1,600 HV`, mirror-polished to Grade G5 sphericity) against a 304 stainless steel or hard-anodized aluminum track, cold-welding is physically impossible. Instead, the ultra-smooth ceramic sphere burnishes the metal track to a mirror finish over time (see <a href="/insights/multi-action-mechanical-ratchet-bolt-action-edc-fidget-guide">Mechanical Ratchet &amp; Bolt-Action Guide</a>).
+- **Dissimilar-Material Anti-Galling Rule**: In metallurgy, sliding two identical metals together under high pressure causes cold-welding (galling). By pairing **Zirconia (ZrO<sub>2</sub>) or Silicon Nitride (Si<sub>3</sub>N<sub>4</sub>) ceramic beads** (`1,400–1,600 HV`, mirror-polished to Grade G5 sphericity) against a 304 stainless steel or hard-anodized aluminum track, cold-welding is physically impossible. Instead, the ultra-smooth ceramic sphere burnishes the metal track to a mirror finish over time (see <a href="/insights/multi-action-mechanical-ratchet-bolt-action-edc-fidget-guide">Mechanical Ratchet &amp; Bolt-Action Guide</a>).
 
 <h2 id="r188-bearing-cleaning-protocol-why-you-must-never-add-wd40">5. R188 Bearing Care Protocol: Why End-Users Must Never Add WD-40 or Heavy Oil</h2>
 
@@ -133,7 +133,7 @@ For brands selling our <a href="/collections/metal-fidget-spinners-gyros">Metal 
 On every wholesale order of PTFE unlimited sliders or serviceable spring-detent mechanical fidgets at our **100-piece MOQ**, we include a heat-sealed poly pack containing **2 × spare die-cut PTFE Teflon pads**, **4 × spare SUS304 springs**, **4 × spare detent beads**, and **1 × miniature Torx/hex L-key** neatly tucked into the under-tray of your custom EVA zipper case or tin box (<a href="/insights/custom-eva-zipper-cases-tin-boxes-metal-fidget-packaging-guide">Custom Packaging Guide</a> and <a href="/insights/zero-tooling-ready-mold-private-label-fidget-sop">Zero-Tooling Private-Label SOP</a>). Customers rave about this toolkit in unboxing reviews!
 
 ### Bulk Aftermarket Consumables &amp; Refill Packs for High-Volume E-Commerce Brands
-In addition to the complimentary maintenance pack bundled inside each retail unit, high-volume Shopify and Amazon brands can also order bulk packs of **custom-die-cut 0.30mm Virgin PTFE Teflon replacement stickers** (`$0.08/pair` in rolls of 500 pairs), **Grade 5 $\text{ZrO}_2$/$\text{Si}_3\text{N}_4$ ceramic detent balls**, and **replacement 10-ball 440C stainless or hybrid ceramic R188 bearings** (`$0.45–$1.20/pc`). Offering a `$6.99 "Pro Tuning &amp; Refill Kit"` as a 1-click cart upsell on your storefront not only increases average order value (AOV) at an 85%+ gross margin, but also reinforces your brand's reputation as a genuine engineering house rather than a generic reseller.
+In addition to the complimentary maintenance pack bundled inside each retail unit, high-volume Shopify and Amazon brands can also order bulk packs of **custom-die-cut 0.30mm Virgin PTFE Teflon replacement stickers** (`$0.08/pair` in rolls of 500 pairs), **Grade 5 ZrO<sub>2</sub>/Si<sub>3</sub>N<sub>4</sub> ceramic detent balls**, and **replacement 10-ball 440C stainless or hybrid ceramic R188 bearings** (`$0.45–$1.20/pc`). Offering a `$6.99 "Pro Tuning &amp; Refill Kit"` as a 1-click cart upsell on your storefront not only increases average order value (AOV) at an 85%+ gross margin, but also reinforces your brand's reputation as a genuine engineering house rather than a generic reseller.
 
 
 <p><strong>Next Steps for Wholesale Buyers:</strong> Compare our <a href="/insights/low-moq-wholesale-metal-fidget-starter-pack-best-selling-assortment">$500 vs. $1,500 5-SKU Wholesale Starter Pack Blueprint (MOQ 50 pcs/SKU)</a>, review our <a href="/insights/custom-logo-metal-fidget-spinners-sliders-corporate-promotional-guide">Custom Logo Spinners &amp; Sliders Corporate Buyer&#39;s Guide ($0.74+)</a>, or evaluate all four supply chain channels in our <a href="/insights/top-wholesale-metal-fidget-toy-manufacturers-oem-suppliers-comparison">Top Wholesale Metal Fidget Manufacturers &amp; OEM Comparison</a>.</p>

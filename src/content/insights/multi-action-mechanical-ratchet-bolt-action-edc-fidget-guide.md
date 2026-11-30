@@ -18,7 +18,7 @@ relatedSkus: ["FS-067", "FS-068", "FS-085", "FS-087", "FS-089", "FS-092", "FS-09
 
 While magnetic sliders dominate entry-level and mid-tier wholesale volume (covered in our <a href="/insights/n35-vs-n52-neodymium-magnet-haptic-feel-guide">N35 vs. N52 Neodymium Magnet Haptic Guide</a>), a rapidly growing segment of adult EDC collectors, industrial designers, and corporate tech buyers specifically seek **pure mechanical linkage hardware**—or hybrid mechanical-magnetic multi-tools that replicate the crisp, physical engagement of a luxury dive-watch bezel, a precision torque wrench, or a rifle bolt-action breech.
 
-Across our <a href="/collections/mechanical-edc-fidgets">Multi-Action Mechanical EDC Fidgets collection</a> (`27+ production molds`), tactile feedback is generated not just by magnetic flux fields, but by **304 stainless steel compression springs**, **hardened pawl teeth**, **zirconia ($\text{ZrO}_2$) or silicon nitride ($\text{Si}_3\text{N}_4$) detent balls**, and **planetary gear trains**.
+Across our <a href="/collections/mechanical-edc-fidgets">Multi-Action Mechanical EDC Fidgets collection</a> (`27+ production molds`), tactile feedback is generated not just by magnetic flux fields, but by **304 stainless steel compression springs**, **hardened pawl teeth**, **zirconia (ZrO<sub>2</sub>) or silicon nitride (Si<sub>3</sub>N<sub>4</sub>) detent balls**, and **planetary gear trains**.
 
 Here is why mechanical EDC fidgets achieve **35% to 60% higher retail perceived value**:
 
@@ -49,7 +49,7 @@ To help sourcing teams select the exact tactile profile for their target demogra
     <tbody>
       <tr>
         <td><strong>Spring-Loaded Ball Detent (Linear &amp; Rotary)</strong></td>
-        <td>304SS helical compression springs + Ø2.5mm–Ø3.0mm $\text{ZrO}_2$/$\text{Si}_3\text{N}_4$ ceramic or steel balls riding in CNC dimple tracks</td>
+        <td>304SS helical compression springs + Ø2.5mm–Ø3.0mm ZrO<sub>2</sub>/Si<sub>3</sub>N<sub>4</sub> ceramic or steel balls riding in CNC dimple tracks</td>
         <td>3.2 N – 5.8 N per detent; rapid staccato machine-gun cadence</td>
         <td>60 – 68 dBA (Sharp, metallic clockwork tick)</td>
         <td><a href="/products/cnc-aluminum-dual-spring-ratchet-edc">FS-085</a>, <a href="/products/bamboo-joint-aluminum-ratchet-edc">FS-092</a>, <a href="/products/arachnid-8-spring-mechanical-slider">FS-117</a>, <a href="/products/bionic-bunny-ptfe-spring-mechanical-slider">FS-127</a>, <a href="/products/cnc-stainless-12-bead-spring-bearing-edc">FS-130</a></td>
@@ -82,7 +82,7 @@ To help sourcing teams select the exact tactile profile for their target demogra
 ### Deep Dive: Why We Use Ceramic Detent Balls Over Plain Carbon Steel Balls
 In linear and rotary spring-detent sliders—such as <a href="/products/arachnid-8-spring-mechanical-slider">FS-117 (Arachnid 8-Spring Mechanical Slider)</a> and <a href="/products/cnc-stainless-12-bead-spring-bearing-edc">FS-130 (CNC Stainless 12-Bead Spring Bearing EDC)</a>—a tiny sphere is pressed under continuous spring preload against a machined metal detent track. If a factory uses cheap carbon steel balls against an aluminum or stainless track, adhesive micro-welding (galling) scores the track within `5,000 cycles`, turning a smooth click into a gritty scrape.
 
-By upgrading the detent spheres to **Vickers 1,400–1,600 HV Zirconia ($\text{ZrO}_2$) or Silicon Nitride ($\text{Si}_3\text{N}_4$) ceramic beads**—or pairing hardened GCr15 bearing steel balls with self-lubricating **virgin PTFE (Teflon) guide blocks** as in <a href="/products/bionic-bunny-ptfe-spring-mechanical-slider">FS-127 (Bionic Bunny PTFE Spring Mechanical Slider)</a>—friction coefficient drops below $\mu = 0.08$, guaranteeing **100,000+ cycles** without track galling.
+By upgrading the detent spheres to **Vickers 1,400–1,600 HV Zirconia (ZrO<sub>2</sub>) or Silicon Nitride (Si<sub>3</sub>N<sub>4</sub>) ceramic beads**—or pairing hardened GCr15 bearing steel balls with self-lubricating **virgin PTFE (Teflon) guide blocks** as in <a href="/products/bionic-bunny-ptfe-spring-mechanical-slider">FS-127 (Bionic Bunny PTFE Spring Mechanical Slider)</a>—friction coefficient drops below &mu; = 0.08, guaranteeing **100,000+ cycles** without track galling.
 
 <h2 id="spring-metallurgy-fatigue-life-and-modular-tuning">3. Spring Metallurgy & Modular Tunability: 304 Stainless vs. Piano Wire</h2>
 
@@ -90,7 +90,7 @@ The heart of every mechanical ratchet or bolt-action fidget is its helical compr
 
 Every mechanical SKU in our <a href="/collections/cnc-stainless-steel-pei-edc">CNC Stainless &amp; Exotic Metals collection</a> and <a href="/collections/mechanical-edc-fidgets">Mechanical EDC collection</a> is built around **cold-drawn SUS304 stainless steel** or **SWP-B music wire** springs that undergo factory shot-peening and heat-stabilization:
 
-- **Wire Diameter & Spring Rate ($k$)**: Our standard detent springs use `Ø0.35mm to Ø0.50mm` wire wound to a `Ø2.8mm` outer diameter with 6 to 8 active coils, delivering a consistent spring rate of `1.8 N/mm to 3.4 N/mm`.
+- **Wire Diameter & Spring Rate (<em>k</em>)**: Our standard detent springs use `Ø0.35mm to Ø0.50mm` wire wound to a `Ø2.8mm` outer diameter with 6 to 8 active coils, delivering a consistent spring rate of `1.8 N/mm to 3.4 N/mm`.
 - **User-Customizable Spring & Bead Counts**: Models like <a href="/products/arachnid-8-spring-mechanical-slider">FS-117 (Arachnid 8-Spring Mechanical Slider)</a> and <a href="/products/cnc-aluminum-dual-spring-ratchet-edc">FS-085 (CNC Aluminum Dual-Spring Ratchet EDC)</a> are engineered with removable M1.6/M2.0 Torx or hex screws. End-users can populate 2, 4, 6, or all 8 spring-and-bead chambers to dial in their exact preferred actuation force and acoustic volume—a huge selling point for enthusiast communities!
 - **Spare Parts Hardware Pack Included**: Because tiny `3mm` springs and detent beads can jump across a room if a customer disassembles the slider on an uncarpeted desk, our factory automatically includes a heat-sealed **spare spring & ceramic bead maintenance pack** inside the retail box of every serviceable mechanical SKU.
 
