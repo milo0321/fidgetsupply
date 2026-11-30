@@ -121,7 +121,7 @@ relatedSkus: ["FS-009", "FS-059", "FS-006", "FS-001", "FS-047", "FS-125", "FS-02
 
 <h2 id="trade-show-leadtime-and-logistics">5. Event Deadline Scheduling, Multi-SKU Swag Kits &amp; Non-Magnetic Venues</h2>
 
-<p>For fixed conference dates, plan around verified Fuzhou Hub milestones: <strong>12 hours</strong> for free digital proof, <strong>10–15 business days</strong> for in-house custom laser engraving and QC inspection (or 3–7 business days for blank stock), plus carrier-governed international transit via DHL, FedEx, UPS, or DDP freight.</p>
+<p>For fixed conference dates, plan around verified Fuzhou Hub milestones: <strong>12 hours</strong> for free digital proof, <strong>10–15 business days</strong> for in-house custom laser engraving and QC inspection (or 5–7 business days dispatch prep for blank stock), plus carrier-governed international transit via DHL, FedEx, UPS, or DDP freight.</p>
 
 <p>Never lock event printing schedules on unverified fixed courier guarantees. Approve vector proofs early, confirm paid physical sampling ($50 USD for 50W fiber laser or $80–$150 USD for deep laser + color fill, 10–15 days prep plus buyer-paid courier shipping) when physical sign-off is needed, and trigger bulk runs immediately.</p>
 

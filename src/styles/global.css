@@ -920,6 +920,16 @@ img {
   font-size: 0.78rem;
   font-weight: 700;
 }
+.inline-qrfq-wa-link {
+  color: #6ee7b7;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.inline-qrfq-wa-link:hover {
+  color: #a7f3d0;
+}
 .inline-qrfq-controls {
   display: flex;
   align-items: center;

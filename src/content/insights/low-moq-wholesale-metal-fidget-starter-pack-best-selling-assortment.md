@@ -161,11 +161,11 @@ Follow our 3-stage risk-controlled scaling path across all <a href="/collections
 
 <ol>
   <li><strong>Stage 1 — Order a 1-Piece Sample Kit + Free 12-Hour Digital Logo Proof (Days 1–3):</strong> Before placing even a 50-piece order, request a 1-piece physical evaluation sample of your top 2–3 candidate SKUs (such as <a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a>, <a href="/products/compact-20-magnet-acoustic-tuning-fork-slider">FS-150</a>, or <a href="/products/304ss-12-magnet-haptic-fidget-coin">FS-013</a>) and receive a free 1:1 digital vector mockup showing your logo on the hardware.</li>
-  <li><strong>Stage 2 — Launch a 50-Piece Blank Trial Batch With Custom Barcoded EVA Cases (Days 4–10):</strong> Order 50 unbranded units per SKU paired with black EVA zipper pouches and free Amazon FNSKU / retail barcode stickers to validate live ad ROAS and organic TikTok ASMR engagement.</li>
+  <li><strong>Stage 2 — Launch a 50-Piece Blank Trial Batch With Custom Barcoded EVA Cases (Days 4–10):</strong> Order 50 unbranded units per SKU paired with black EVA zipper pouches and Amazon FNSKU / retail barcode stickers to validate live ad ROAS and organic TikTok ASMR engagement.</li>
   <li><strong>Stage 3 — Scale Winning SKUs to 100–500 Pieces With Permanent 50W Fiber Laser or Deep Color-Fill Branding:</strong> Once your top 1 or 2 SKUs sell through, re-order at the 100-piece custom logo tier (+$0.15–$0.30/pc for 50W fiber laser or +$0.35–$0.60/pc for deep laser + enamel color fill) and unlock 200-to-500 piece volume discounts.</li>
 </ol>
 
-<h2 id="master-carton-consolidation-ddp-shipping-and-fba-prep">5. Master-Carton Consolidation, Door-to-Door DDP Freight &amp; Free Amazon FNSKU / Retail Barcode Prep</h2>
+<h2 id="master-carton-consolidation-ddp-shipping-and-fba-prep">5. Master-Carton Consolidation, Door-to-Door DDP Freight &amp; Amazon FNSKU Custom Packaging / Retail Barcode Prep</h2>
 
 One of the biggest hidden costs for small-batch importers is paying separate minimum shipping fees to three different trading vendors. When you order a multi-SKU Starter Pack Assortment from FidgetSupply, all 3 to 5 SKUs are consolidated, inspected, and packed under one roof at our **Fuzhou Industrial Zone Export Hub**:
 

@@ -2396,7 +2396,17 @@ const faqSchema = {
         >
           <div class="inline-qrfq-text">
             <strong>{microHooks.getFullSheetPdf}</strong>
-            <span>{microHooks.mixMoqBadge}</span>
+            <span>
+              {microHooks.mixMoqBadge} ·{' '}
+              <a
+                class="inline-qrfq-wa-link"
+                href={`https://wa.me/8618750126315?text=${encodeURIComponent(`Hello FidgetSupply, I am reading "${guide.data.slug}" (${relatedProducts.slice(0, 4).map((rp: any) => rp.data.sku).join(', ')}) and would like the wholesale price sheet & 1-pc sample options.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                💬 WhatsApp {t('nav.requestQuote')} →
+              </a>
+            </span>
           </div>
           <div class="inline-qrfq-controls">
             <input

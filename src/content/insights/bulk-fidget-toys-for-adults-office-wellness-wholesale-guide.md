@@ -132,7 +132,7 @@ relatedSkus: ["FS-125", "FS-047", "FS-135", "FS-014", "FS-009", "FS-064", "FS-01
 <ul>
   <li><strong>Acoustic Matching:</strong> Reserve whisper-quiet sliders (&lt;35 dBA such as <a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a> and <a href="/products/minimalist-smooth-6063-aluminum-slider">FS-047</a>) or wearable spinner rings (<a href="/products/aluminum-brass-16-magnet-spinner-ring">FS-135</a>, <a href="/products/m-profile-aluminum-16-magnet-ring">FS-140</a>) for open-plan desks.</li>
   <li><strong>Material Safety:</strong> Choose RoHS-compliant steel, aluminum, or Zamak #3 over painted plastics, verify magnet-free options (<a href="/products/knurled-finger-twist-spinner-top">FS-009</a>) for clinics, and compare acoustics using our paid 1-pc samples before 50-pc orders.</li>
-  <li><strong>Split Warehouse Prep:</strong> Pair Stock Black EVA Zipper Cases (+$0.75+/pc, MOQ 100) or Custom Rigid Boxes (+$1.45+/pc, MOQ 500) with free Amazon FNSKU barcodes and 14+ warning stickers for organized wellness distribution.</li>
+  <li><strong>Split Warehouse Prep:</strong> Pair Stock Black EVA Zipper Cases (+$0.75+/pc, MOQ 100) or Custom Rigid Boxes (+$1.45+/pc, MOQ 500) with Amazon FNSKU barcodes and 14+ warning stickers for organized wellness distribution.</li>
 </ul>
 
 <p>Ordering one quiet aluminum slider beside a CNC 304 stainless steel coin lets adult neurodiversity teams test lightweight 38g pocket carry against grounded 75g desk tension before scaling reorders across regional departments.</p>

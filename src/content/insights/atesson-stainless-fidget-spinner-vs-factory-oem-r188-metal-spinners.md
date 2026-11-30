@@ -172,7 +172,7 @@ relatedSkus: ["FS-063", "FS-134", "FS-137", "FS-076", "FS-072", "FS-009", "FS-07
   <li><strong>Paid Pre-Production &amp; 1-Pc Samples:</strong> Buyers order paid 1-piece blank evaluation samples across multiple molds (sample cost plus non-refundable international courier shipping). Paid custom logo pre-production samples take 10–15 days ($50 USD fiber laser / $80–$150 USD deep laser + color fill, plus shipping) after approving our free 12-hour CAD vector proof.</li>
 </ul>
 
-<p>For packaging, every spinner ships standard inside an individual anti-oxidation vacuum pouch ($0.00 included at MOQ 50) to guard R188 steel bearings against ocean-freight humidity. Upgrades include Stock Black EVA Zipper Cases (+$0.75+/pc, MOQ 100), Custom Rigid Gift Boxes (+$1.45+/pc, MOQ 500), and Made-to-Order Window Tin Boxes (MOQ 1,000+), with free Amazon FNSKU and 14+ compliance sticker application.</p>
+<p>For packaging, every spinner ships standard inside an individual anti-oxidation vacuum pouch ($0.00 included at MOQ 50) to guard R188 steel bearings against ocean-freight humidity. Upgrades include Stock Black EVA Zipper Cases (+$0.75+/pc, MOQ 100), Custom Rigid Gift Boxes (+$1.45+/pc, MOQ 500), and Made-to-Order Window Tin Boxes (MOQ 1,000+), with Amazon FNSKU and 14+ compliance sticker application.</p>
 
 <p>Blank unbranded bulk runs (50+ pcs) complete factory dispatch prep in 5–7 business days, while custom laser batches (100+ pcs) finish production in 10–15 business days; international courier transit speed is governed by DHL, FedEx, UPS, or DDP customs clearance.</p>
 

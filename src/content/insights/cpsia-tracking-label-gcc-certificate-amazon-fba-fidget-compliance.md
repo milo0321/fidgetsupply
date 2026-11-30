@@ -150,6 +150,6 @@ relatedSkus: ["FS-001", "FS-075", "FS-125", "FS-047", "FS-013", "FS-005", "FS-00
 
 <div class="sourcing-cta-box">
   <h3>Build an Audit-Proof Amazon FBA or Retail Metal Fidget Line</h3>
-  <p>Request our 140-SKU catalog with 16 CFR 1262 captive-magnet flags, 30+ zero-magnet mechanical SKUs, and free Amazon FNSKU + 14+ warning label printing on custom packaging.</p>
+  <p>Request our 140-SKU catalog with 16 CFR 1262 captive-magnet flags, 30+ zero-magnet mechanical SKUs, and Amazon FNSKU + 14+ warning label printing on custom packaging.</p>
   <a href="/compliance-safety" class="btn btn-primary">Review Full Compliance &amp; Safety Architecture →</a>
 </div>
