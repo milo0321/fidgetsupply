@@ -410,8 +410,7 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
             "where": {
               "and": [
                 { "selector_matches": "a[href^='/']" },
-                { "not": { "selector_matches": "a[href*='/contact']" } },
-                { "not": { "selector_matches": "a[href^='/api/']" } }
+                { "not": { "selector_matches": "a[href*='/contact']" } }
               ]
             },
             "eagerness": "moderate"

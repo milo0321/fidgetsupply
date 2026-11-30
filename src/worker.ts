@@ -175,6 +175,18 @@ export default {
       needsRedirect = true;
     }
 
+    // Avoid 301-to-404 redirect chain on bare /api or /api/; return direct noindex 404
+    if (path === '/api' || path === '/api/') {
+      return new Response(JSON.stringify({ error: 'Not Found' }), {
+        status: 404,
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Cache-Control': 'no-store',
+        },
+      });
+    }
+
     if (path !== '/' && path.endsWith('/')) {
       path = path.replace(/\/+$/, '');
       needsRedirect = true;
