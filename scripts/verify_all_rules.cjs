@@ -144,9 +144,14 @@ for (const file of guideFiles) {
   }
 }
 
-for (let i = 1; i <= 4; i++) {
-  const sc = `/images/factory/showcase-${i}.webp`;
-  const info = checkWebpImage(sc, `Showcase:${i}`);
+const factoryShowcaseImages = [
+  '/images/factory/cnc-die-cast-metal-edc-components.webp',
+  '/images/factory/magnet-bearing-assembly-metal-fidgets.webp',
+  '/images/factory/fiber-laser-engraving-eva-packaging-consolidation.webp',
+  '/images/factory/fuzhou-metal-edc-fidget-factory-supply-hub.webp'
+];
+for (const sc of factoryShowcaseImages) {
+  const info = checkWebpImage(sc, `Showcase:${path.basename(sc)}`);
   if (info) {
     if (md5Map.has(info.md5)) {
       fail(`Showcase image ${sc} shares MD5 with ${md5Map.get(info.md5)}`);
@@ -156,8 +161,26 @@ for (let i = 1; i <= 4; i++) {
 }
 checkWebpImage('/images/hero-metal-edc-showcase.webp', 'HeroShowcase');
 
+// Enforce descriptive SEO/GEO image filenames across all files under public/images/
+function walkImagesDir(dir) {
+  let out = [];
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) out = out.concat(walkImagesDir(full));
+    else out.push(full);
+  }
+  return out;
+}
+const nonDescriptiveRe = /^(fs-\d+|showcase-\d+|img[-_]?\d+|image[-_]?\d+|photo[-_]?\d+)(?:[-_.]|$)|^\d+\./i;
+for (const absImg of walkImagesDir(path.join(ROOT, 'public/images'))) {
+  const bn = path.basename(absImg);
+  if (nonDescriptiveRe.test(bn)) {
+    fail(`Non-descriptive non-SEO image filename forbidden: ${path.relative(ROOT, absImg)}`);
+  }
+}
+
 if (errors === 0) {
-  pass(`All ${prodFiles.length} product featuredImages (800x600), ${galleryCount} extra galleryImages (800x600), ${guideFiles.length} guide featuredImages (800x600), ${guideFiles.length * 2} inline figures, and 5 showcase images have unique paths, unique MD5 hashes, .webp format, and <150KB size.`);
+  pass(`All ${prodFiles.length} product featuredImages (800x600), ${galleryCount} extra galleryImages (800x600), ${guideFiles.length} guide featuredImages (800x600), ${guideFiles.length * 2} inline figures, and 5 showcase images have descriptive SEO slugs, unique paths, unique MD5 hashes, .webp format, and <150KB size.`);
 }
 
 // ---------------------------------------------------------------------------
@@ -394,6 +417,22 @@ for (const k of redirectKeys) {
   }
   seenRedirects.add(k);
 }
+const publicRedirectsPath = path.join(ROOT, 'public/_redirects');
+let staticRedirectCount = 0;
+if (fs.existsSync(publicRedirectsPath)) {
+  const pubLines = fs.readFileSync(publicRedirectsPath, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  staticRedirectCount = pubLines.length;
+  for (const line of pubLines) {
+    const src = line.split(/\s+/)[0];
+    if (src.length > 1 && src.endsWith('/')) {
+      fail(`Trailing slash redirect source in public/_redirects: ${src}`);
+    }
+    if (seenRedirects.has(src)) {
+      fail(`Duplicate redirect source in public/_redirects: ${src}`);
+    }
+    seenRedirects.add(src);
+  }
+}
 const sitemapFile = path.join(ROOT, 'dist/sitemap-0.xml');
 if (fs.existsSync(sitemapFile)) {
   const smXml = fs.readFileSync(sitemapFile, 'utf8');
@@ -403,7 +442,7 @@ if (fs.existsSync(sitemapFile)) {
     fail(`Found ${badSlashLocs.length} sitemap <loc> URLs with trailing slash (causes Cloudflare 301 redirects): e.g. ${badSlashLocs[0]}`);
   }
 }
-pass(`All ${redirectKeys.length} redirects in astro.config.mjs and all sitemap <loc> URLs are clean with 0 trailing-slash 301 redirects.`);
+pass(`All ${redirectKeys.length} Astro redirects, ${staticRedirectCount} public/_redirects rules, and all sitemap <loc> URLs are clean with 0 duplicates or trailing-slash 301 loops.`);
 
 // ---------------------------------------------------------------------------
 // RULE 7: 18-Language Full-Site Route Parity & Zero English Link Fallback
