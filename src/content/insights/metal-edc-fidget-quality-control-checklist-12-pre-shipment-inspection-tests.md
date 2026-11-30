@@ -4,7 +4,7 @@ slug: "metal-edc-fidget-quality-control-checklist-12-pre-shipment-inspection-tes
 category: "Quality Control & Engineering Standards"
 summary: "The complete 12-point pre-shipment quality control (QC) protocol executed at FidgetSupply.com's Fuzhou Export Hub—covering Tesla gaussmeter magnet verification, 1.5m concrete drop tests, R188 bearing spin-time & decibel auditing, and ASTM B3359 cross-hatch adhesion testing."
 publishDate: "2026-11-07"
-updatedDate: "2026-11-07"
+updatedDate: "2026-11-30"
 readTime: "11 min read"
 author: "FidgetSupply Quality Assurance & Metrology Team"
 featuredImage: "/images/insights/metal-edc-quality-control-12-tests-hero.webp"
@@ -32,6 +32,8 @@ tags:
 <p>At <strong>FidgetSupply.com</strong>, we do not rely on random statistical spot-checks that let defective units slip into retail boxes. Every production batch across our <a href="/collections/magnetic-fidget-sliders">Magnetic Haptic Sliders</a>, <a href="/collections/tuning-fork-fidget-sliders">Acoustic Tuning Fork Sliders</a>, and <a href="/collections/metal-fidget-spinners-gyros">Metal Fidget Spinners &amp; Desktop Gyros</a> passes through a standardized <strong>12-Point Pre-Shipment Inspection Checklist</strong> at our Fuzhou Export Logistics Hub before packing photos and QC videos are sent to the buyer for final dispatch sign-off.</p>
 
 <h2>1. Domain A: Magnetic Flux Density, Polarity Array &amp; Captive Retention Tests (Tests #1 to #3)</h2>
+
+<p><strong>Direct Answer (What Tests Prevent Returns on Wholesale Metal EDC Fidgets?):</strong> Pre-shipment QC verifies Gauss flux consistency, &gt;22 MPa epoxy magnet retention under 1.5m concrete drops (16 CFR 1262), R188 bearing dry spin duration (&gt;180s), 3M PTFE peel strength, decibel acoustics, and IATA PI-953 magnetic shielding (&lt;0.00525 Gauss at 2.1m).</p>
 
 <p>Magnetic sliders, clicker coins, and spinner rings depend on precise magnetic attraction and repulsion curves. When assembling high-density models such as the <a href="/products/heart-matrix-26-magnet-unlimited-slider">FS-056 Heart-Matrix 26-Magnet N50 PTFE Unlimited Slider</a> ($4.56–$5.62), <a href="/products/abalone-inlay-56-magnet-stainless-slider">FS-091 Abalone Shell Inlay 56-Magnet N52 Stainless Acoustic Slider</a> ($22.96–$28.34), or <a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125 Smooth Soap-Box 20-Magnet N52 Unlimited Haptic Slider</a> ($3.53–$4.36), our metrology technicians execute three mandatory magnetic inspections:</p>
 

@@ -116,7 +116,7 @@ When importing under your own corporate EORI / EIN bond (or reviewing commercial
       </tr>
       <tr>
         <td><strong>7326.90 / 7907.00 / 7616.99</strong></td>
-        <td>Other articles of Iron/Steel (`7326`), Zinc (`7907`), or Aluminum (`7616`) — Executive desk accessories</td>
+        <td>Other articles of Iron/Steel (<code>7326</code>), Zinc (<code>7907</code>), or Aluminum (<code>7616</code>) — Executive desk accessories</td>
         <td>CNC 304/316 Stainless (<a href="/products/304ss-12-magnet-haptic-fidget-coin">FS-013</a>, <a href="/products/304ss-akq-triple-layer-24-magnet-slider">FS-075</a>), 6063 Aluminum (<a href="/products/anodized-aluminum-12-magnet-gourd-edc">FS-096</a>), or Zinc Alloy desk pieces</td>
         <td>Used for corporate executive desk paperweights, keychains &amp; industrial gifts</td>
       </tr>

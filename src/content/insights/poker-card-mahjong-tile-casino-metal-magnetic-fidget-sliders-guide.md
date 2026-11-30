@@ -2,7 +2,7 @@
 title: "Poker Card, Tile & Casino Gaming Metal Fidget Sliders: Why Card Ergonomics Lead Wholesale Sales"
 slug: "poker-card-mahjong-tile-casino-metal-magnetic-fidget-sliders-guide"
 publishDate: "2026-11-04"
-updatedDate: "2026-11-28"
+updatedDate: "2026-11-30"
 author: "FidgetSupply Engineering Team"
 category: "Pocket Ergonomics & Form Factors"
 summary: "Why playing-card and tile-proportioned metal fidget sliders (FS-001, FS-024, FS-025, FS-033, FS-062, FS-075, FS-097) consistently rank #1 in unit reorder volume across Amazon, TikTok Shop, and casino/gaming promotions."
@@ -14,7 +14,9 @@ tags: ["Poker Fidget Sliders", "Tile Sliders", "Casino Promotional Gifts", "Card
 relatedSkus: ["FS-001", "FS-024", "FS-025", "FS-033", "FS-062", "FS-075", "FS-083", "FS-097", "FS-138"]
 ---
 
-<h2 id="why-playing-card-and-tile-proportions-dominate-global-fidget-sales">1. Why Playing-Card &amp; Tile Proportions (`50 × 36 × 10 mm`) Dominate Global Fidget Reorders</h2>
+<h2 id="why-playing-card-and-tile-proportions-dominate-global-fidget-sales">1. Why Playing-Card &amp; Tile Proportions (<code>50 × 36 × 10 mm</code>) Dominate Global Fidget Reorders</h2>
+
+<p><strong>Direct Answer (Why Do Poker Card &amp; Mahjong Tile Sliders Lead Impulse EDC Sales?):</strong> Familiar King/Queen/Ace poker reliefs (<a href="/products/poker-king-magnetic-slider">FS-001</a>, $3.18+; <a href="/products/304ss-akq-triple-layer-24-magnet-slider">FS-075</a>) and recessed baked-enamel tile sliders deliver instant shelf appeal and 8–12 magnet tactile indexing—ready in MOQ 50 blank (5–7 business days prep) or MOQ 100 deep-laser logo (10–15 business days).</p>
 
 Look at the top-selling metal fidget SKUs on Amazon North America, TikTok Shop UK/US, and European gift marketplaces over the past 36 months, and one unmistakable pattern emerges: **playing-card and tile-proportioned sliders account for more than 40% of total retail unit volume**.
 
@@ -121,7 +123,7 @@ Compare all 10 card, tile, and casino-inspired production molds across our <a hr
   </table>
 </div>
 
-<h2 id="two-layer-vs-three-layer-poker-card-stack-mechanics">3. 2-Card vs. 3-Card (`Q-K-A`) Telescoping Stack Mechanics: From $1.96 Entry to $14.70 CNC Stainless</h2>
+<h2 id="two-layer-vs-three-layer-poker-card-stack-mechanics">3. 2-Card vs. 3-Card (<code>Q-K-A</code>) Telescoping Stack Mechanics: From $1.96 Entry to $14.70 CNC Stainless</h2>
 
 One of the smartest merchandising ladders in our entire catalog is the **3-tier Poker Card progression** (`FS-001` &rarr; `FS-062` &rarr; `FS-075`):
 - **Entry Volume King (<a href="/products/poker-king-magnetic-slider">FS-001 at $1.96</a>)**: A slim `8mm` 2-layer slider with a captive 10-magnet linear track. Because it wholesales under `$2.00` at 500+ units and retails effortlessly at `$14.99–$19.99`, e-commerce brands use `FS-001` as their front-end customer acquisition leader or free-gift-with-purchase incentive.
@@ -157,7 +159,7 @@ How do poker rooms, esports tournaments, and gift brands customize these gaming 
     <tbody>
       <tr>
         <td><strong>FS-001 / FS-024 / FS-025 Poker Sliders</strong></td>
-        <td>Smooth internal stainless track plate (`38 × 25 mm`) or rear flat</td>
+        <td>Smooth internal stainless track plate (<code>38 × 25 mm</code>) or rear flat</td>
         <td>50W Fiber Laser Engraving (+$0.15–$0.30/pc) or Silk-Screen Print</td>
         <td>Custom Logo Stock-Mold Black EVA Zipper Case (+$0.75+/pc, MOQ 100)</td>
       </tr>
@@ -169,7 +171,7 @@ How do poker rooms, esports tournaments, and gift brands customize these gaming 
       </tr>
       <tr>
         <td><strong>FS-033 Poker Coin &amp; FS-097 Tile</strong></td>
-        <td>Center `Ø18mm` medallion cap (`FS-033`) or flat anodized back (`FS-097`)</td>
+        <td>Center <code>Ø18mm</code> medallion cap (<code>FS-033</code>) or flat anodized back (<code>FS-097</code>)</td>
         <td>High-Contrast Fiber Laser or Multi-Color Silk-Screen</td>
         <td>Velvet-Flocked Collector Gift Box</td>
       </tr>

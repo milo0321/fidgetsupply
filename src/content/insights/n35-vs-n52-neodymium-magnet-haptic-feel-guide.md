@@ -101,8 +101,8 @@ A common mistake made by first-time buyers is assuming that *"N52 is always bett
 Let's examine why:
 
 <ul>
-  <li><strong>Mechanical Track Sliders (<a href="/products/triple-layer-32-magnet-slider">FS-002</a>, <a href="/products/elongated-32-magnet-piano-track-slider">FS-048</a>):</strong> The top and bottom plates are already held together mechanically by precision guide rails and spring-loaded detent balls. Using **N35 or N38 magnets** keeps longitudinal shear resistance between **3.5 N and 5.0 N**, allowing effortless, rapid one-handed thumb flicking without joint fatigue.</li>
-  <li><strong>Unlimited Free-Floating PTFE Sliders (<a href="/products/heart-matrix-26-magnet-unlimited-slider">FS-056</a>, <a href="/products/304ss-akq-triple-layer-24-magnet-slider">FS-075</a>, <a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a>, <a href="/products/chocolate-grid-20-magnet-n52-unlimited-slider">FS-128</a>):</strong> Unlimited sliders have **zero mechanical rails**—the two metal halves float freely on PTFE Teflon wear pads and can slide and pivot 360 degrees. They rely 100% on **20 to 26 high-flux N50/N52 magnets** to clamp the two plates together so the top shell never flies off during fast rotational tricks.</li>
+  <li><strong>Mechanical Track Sliders (<a href="/products/triple-layer-32-magnet-slider">FS-002</a>, <a href="/products/elongated-32-magnet-piano-track-slider">FS-048</a>):</strong> The top and bottom plates are already held together mechanically by precision guide rails and spring-loaded detent balls. Using <strong>N35 or N38 magnets</strong> keeps longitudinal shear resistance between <strong>3.5 N and 5.0 N</strong>, allowing effortless, rapid one-handed thumb flicking without joint fatigue.</li>
+  <li><strong>Unlimited Free-Floating PTFE Sliders (<a href="/products/heart-matrix-26-magnet-unlimited-slider">FS-056</a>, <a href="/products/304ss-akq-triple-layer-24-magnet-slider">FS-075</a>, <a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a>, <a href="/products/chocolate-grid-20-magnet-n52-unlimited-slider">FS-128</a>):</strong> Unlimited sliders have <strong>zero mechanical rails</strong>—the two metal halves float freely on PTFE Teflon wear pads and can slide and pivot 360 degrees. They rely 100% on <strong>20 to 26 high-flux N50/N52 magnets</strong> to clamp the two plates together so the top shell never flies off during fast rotational tricks.</li>
 </ul>
 
 <figure class="article-figure">
@@ -170,8 +170,8 @@ Beyond the material grade (N35 vs. N52), the **cylinder diameter, thickness, and
 Magnetic pull force follows an inverse-square relationship with air-gap distance. Even a **0.25 mm change** in plate separation noticeably alters both sliding friction and acoustic decibels:
 
 <ul>
-  <li><strong>Tuning Air Gap with PTFE Pads:</strong> Applying a **0.30 mm self-adhesive PTFE Teflon pad** over the stainless track plate increases the magnetic air gap by 0.60 mm total (0.30 mm per side). This reduces sliding friction by **40%**, prevents surface scratches, and lowers acoustic snap from ~68 dB to a quiet ~48 dB for office environments.</li>
-  <li><strong>Automated Gaussmeter Polarity Verification:</strong> In a 26-magnet slider like **FS-128**, a single inverted magnet pole ruins the corner-lock geometry. Our assembly benches use pneumatic polarity-indexing jigs followed by a digital multi-sensor Gaussmeter scan before the cover plate is torqued down.</li>
+  <li><strong>Tuning Air Gap with PTFE Pads:</strong> Applying a <strong>0.30 mm self-adhesive PTFE Teflon pad</strong> over the stainless track plate increases the magnetic air gap by 0.60 mm total (0.30 mm per side). This reduces sliding friction by <strong>40%</strong>, prevents surface scratches, and lowers acoustic snap from ~68 dB to a quiet ~48 dB for office environments.</li>
+  <li><strong>Automated Gaussmeter Polarity Verification:</strong> In a 26-magnet slider like <strong>FS-128</strong>, a single inverted magnet pole ruins the corner-lock geometry. Our assembly benches use pneumatic polarity-indexing jigs followed by a digital multi-sensor Gaussmeter scan before the cover plate is torqued down.</li>
 </ul>
 
 <h2 id="custom-magnet-upgrades-and-air-freight">6. Customizing Magnet Grades at 100 pcs MOQ &amp; IATA Air-Freight Shielding</h2>
@@ -179,9 +179,9 @@ Magnetic pull force follows an inverse-square relationship with air-gap distance
 Because magnet counterbore pockets (`Ø4×2mm` and `Ø5×2mm`) are standardized across our molds, wholesale buyers can customize tactile feedback without paying for new mold tooling:
 
 <ul>
-  <li><strong>On-Demand N45 / N52 Magnet Upgrades:</strong> On any 100-piece custom order, you can request an upgrade from standard N38 magnets to N45 or N52 magnets for **+$0.35 to +$0.80 per unit**.</li>
-  <li><strong>Ni-Cu-Ni Triple Coating &amp; 80°C Thermal Stability:</strong> Every NdFeB magnet is plated with Nickel-Copper-Nickel corrosion protection and rated for continuous operation up to **80°C (176°F)**, preventing flux loss inside hot summer sea/air containers.</li>
-  <li><strong>IATA DGR PI-953 Magnetic Shielding for DHL/FedEx:</strong> High-flux N52/N54 bulk cartons are lined with high-permeability iron shielding sheets at our Fuzhou Export Hub so external stray magnetic fields stay below **0.00525 gauss at 4.6 meters**, guaranteeing smooth air courier clearance.</li>
+  <li><strong>On-Demand N45 / N52 Magnet Upgrades:</strong> On any 100-piece custom order, you can request an upgrade from standard N38 magnets to N45 or N52 magnets for <strong>+$0.35 to +$0.80 per unit</strong>.</li>
+  <li><strong>Ni-Cu-Ni Triple Coating &amp; 80°C Thermal Stability:</strong> Every NdFeB magnet is plated with Nickel-Copper-Nickel corrosion protection and rated for continuous operation up to <strong>80°C (176°F)</strong>, preventing flux loss inside hot summer sea/air containers.</li>
+  <li><strong>IATA DGR PI-953 Magnetic Shielding for DHL/FedEx:</strong> High-flux N52/N54 bulk cartons are lined with high-permeability iron shielding sheets at our Fuzhou Export Hub so external stray magnetic fields stay below <strong>0.00525 gauss at 4.6 meters</strong>, guaranteeing smooth air courier clearance.</li>
 </ul>
 
 <h2 id="ni-cu-ni-coating-and-humidity-corrosion-resistance">7. Ni-Cu-Ni Triple Electroplating vs. Epoxy Coating: Preventing Magnet Oxidation in Humid Climates</h2>

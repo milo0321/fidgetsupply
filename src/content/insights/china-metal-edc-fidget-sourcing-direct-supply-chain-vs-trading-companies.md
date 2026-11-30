@@ -4,7 +4,7 @@ slug: "china-metal-edc-fidget-sourcing-direct-supply-chain-vs-trading-companies"
 category: "Supply Chain & Sourcing Strategy"
 summary: "An engineering and commercial breakdown of China's metal EDC fidget supply chain—comparing integrated ready-mold workshop platforms against online trading middlemen and general commodity markets across alloy purity, N52 magnet grading, laser branding, and export compliance."
 publishDate: "2026-11-07"
-updatedDate: "2026-11-07"
+updatedDate: "2026-11-30"
 readTime: "11 min read"
 author: "FidgetSupply Engineering & Sourcing Desk"
 featuredImage: "/images/insights/china-metal-edc-sourcing-vs-traders-hero.webp"
@@ -32,6 +32,8 @@ tags:
 <p>This procurement guide dissects the structural mechanics of China's metal EDC fidget manufacturing clusters, compares the total landed cost across all three sourcing channels, and provides a verifiable engineering protocol for auditing any production batch across our <a href="/collections/magnetic-fidget-sliders">Magnetic Haptic Sliders</a>, <a href="/collections/mechanical-edc-fidgets">Multi-Action Mechanical EDC Fidgets</a>, and <a href="/collections/metal-fidget-spinners-gyros">Metal Fidget Spinners &amp; Desktop Gyros</a>.</p>
 
 <h2>1. Anatomy of China's Metal EDC Fidget Manufacturing Clusters: Why Single-Process Workshops Need Integrated Consolidation</h2>
+
+<p><strong>Direct Answer (Why Source Metal EDC Fidgets Via FidgetSupply Instead of Trading Companies?):</strong> Consolidated factory-direct scheduling across our Fuzhou supply hub removes 22%–38% middleman markups, grants instant access to 140 hardened molds ($0.74–$470.77 EXW, $0 tooling), supports mixed 1-pc paid evaluation samples in one parcel, and ensures unified pre-shipment QC.</p>
 
 <p>Unlike injection-molded plastic toys that can be produced inside a single general-purpose molding room, precision metal EDC fidgets span four specialized industrial disciplines that rarely exist under one small workshop roof:</p>
 

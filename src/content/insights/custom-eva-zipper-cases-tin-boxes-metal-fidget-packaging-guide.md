@@ -2,7 +2,7 @@
 title: "Custom EVA Zipper Cases, Windowed Tin Boxes & Collector Gift Packaging for Wholesale Metal Fidgets"
 slug: "custom-eva-zipper-cases-tin-boxes-metal-fidget-packaging-guide"
 publishDate: "2026-11-03"
-updatedDate: "2026-11-28"
+updatedDate: "2026-11-30"
 author: "FidgetSupply Packaging & QC Desk"
 category: "Packaging & Retail Presentation"
 summary: "A complete packaging engineering guide for wholesale metal EDC fidgets—comparing 75-Shore-C EVA foam inserts, hard-shell PU/nylon zipper cases, matte tin presentation boxes, Amazon FNSKU barcoding, and magnetic air-freight shielding."
@@ -14,7 +14,9 @@ tags: ["Custom Packaging", "EVA Zipper Cases", "Tin Presentation Boxes", "Privat
 relatedSkus: ["FS-001", "FS-013", "FS-043", "FS-047", "FS-067", "FS-097", "FS-125", "FS-148", "FS-150"]
 ---
 
-<h2 id="why-heavy-metal-edc-destroys-standard-paper-packaging">1. Why Heavy Metal EDC Hardware (`60g–160g`) Requires Structural Foam & Rigid Packaging</h2>
+<h2 id="why-heavy-metal-edc-destroys-standard-paper-packaging">1. Why Heavy Metal EDC Hardware (<code>60g–160g</code>) Requires Structural Foam & Rigid Packaging</h2>
+
+<p><strong>Direct Answer (What Wholesale Packaging Tiers Are Available for 60g–160g Metal Fidgets?):</strong> Every unit ships standard in an individual Vacuum Anti-Oxidation Pouch ($0.00 included, MOQ 50), with direct factory upgrades to a Stock-Mold Black EVA Zipper Case (+$0.75+/pc, MOQ 100), Custom Rigid Gift Box (+$1.45+/pc, MOQ 500), or Window Tin Box (MOQ 1,000+ MTO).</p>
 
 A precision CNC stainless steel or zinc alloy fidget slider is essentially a dense block of solid metal weighing between **60 grams and 160 grams** packed into a footprint smaller than a credit card.
 
@@ -97,7 +99,7 @@ Our factory exclusively specifies **45 to 60 kg/m³ high-density closed-cell EVA
 
 If you are launching a private-label EDC brand on Amazon North America, Amazon Europe, or specialty brick-and-mortar retail chains (see our <a href="/insights/zero-tooling-ready-mold-private-label-fidget-sop">100-Piece Ready-Mold Private Label SOP</a>), your outer packaging must arrive at the fulfillment center 100% shelf-ready without requiring costly third-party prep services:
 
-1. **Direct FNSKU & UPC/EAN Thermal Labeling**: Send us your Amazon FNSKU or GS1 UPC/EAN `.pdf` barcode stickers during production. Our packing line applies smudge-proof thermal labels directly onto the outer polybag or box base at **zero extra labor charge** on orders of 100+ units.
+1. **Direct FNSKU & UPC/EAN Thermal Labeling**: Send us your Amazon FNSKU or GS1 UPC/EAN `.pdf` barcode stickers during production. Our packing line applies smudge-proof thermal labels directly onto the outer vacuum anti-oxidation pouch or box base at **zero extra labor charge** on orders of 100+ units.
 2. **Mandatory Age-Grading & Compliance Typography**: To comply with <a href="/insights/us-cpsc-16-cfr-1262-magnet-fidget-safety-compliance">US CPSC 16 CFR Part 1262 & EU EN71/CE safety standards</a>, all retail packaging clearly displays *"For Adult Executive & Collector Use Only (Ages 14+)"* alongside batch tracking codes and country-of-origin markings.
 3. **ISTA-3A Carton Drop Protection**: Individual EVA cases or tin boxes are packed into 5-ply double-wall corrugated master export cartons (`BC-flute`, edge-crush tested to `44 ECT`) lined with `10mm` EPE pearl-cotton perimeter buffers, keeping gross carton weight strictly under `15.0 kg` (`33 lbs`) to meet Amazon FBA warehouse safety limits.
 

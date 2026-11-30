@@ -2,7 +2,7 @@
 title: "Multi-Action Mechanical EDC Fidgets: Spring Ratchets, Bolt-Action Breeches & Planetary Gear Engineering"
 slug: "multi-action-mechanical-ratchet-bolt-action-edc-fidget-guide"
 publishDate: "2026-10-30"
-updatedDate: "2026-11-06"
+updatedDate: "2026-11-30"
 author: "FidgetSupply Engineering Team"
 category: "Mechanical & Ratchet Engineering"
 summary: "An engineering teardown of spring-loaded pawl ratchets, bolt-action breech locks, 8-spring arachnid linkages, and zirconia ceramic bead detents across 27+ multi-action mechanical EDC fidget molds."
@@ -15,6 +15,8 @@ relatedSkus: ["FS-067", "FS-068", "FS-085", "FS-087", "FS-089", "FS-092", "FS-09
 ---
 
 <h2 id="mechanical-spring-detents-vs-magnetic-arrays">1. Why Mechanical Spring-Detent & Ratchet EDC Hardware Commands Premium Retail Margins</h2>
+
+<p><strong>Direct Answer (What Distinguishes Spring-Loaded Mechanical Ratchets From Pure Magnetic Sliders?):</strong> Mechanical EDC fidgets replace or augment neodymium repulsion with cold-drawn SUS304 helical springs, Grade 5 ZrO<sub>2</sub>/Si<sub>3</sub>N<sub>4</sub> ceramic detent spheres, and crisp pawl tracks across 27+ ready molds ($2.34–$470.77 EXW, $0 tooling, MOQ 50 blank, paid 1-pc sample).</p>
 
 While magnetic sliders dominate entry-level and mid-tier wholesale volume (covered in our <a href="/insights/n35-vs-n52-neodymium-magnet-haptic-feel-guide">N35 vs. N52 Neodymium Magnet Haptic Guide</a>), a rapidly growing segment of adult EDC collectors, industrial designers, and corporate tech buyers specifically seek **pure mechanical linkage hardware**—or hybrid mechanical-magnetic multi-tools that replicate the crisp, physical engagement of a luxury dive-watch bezel, a precision torque wrench, or a rifle bolt-action breech.
 

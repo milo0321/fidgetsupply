@@ -2,7 +2,7 @@
 title: "Top Wholesale Metal Fidget Toy Manufacturers & Custom OEM Suppliers (2026–2027 Comparison: MOQ, Pricing & Lead Time)"
 slug: "top-wholesale-metal-fidget-toy-manufacturers-oem-suppliers-comparison"
 publishDate: "2026-11-17"
-updatedDate: "2026-11-17"
+updatedDate: "2026-11-30"
 author: "FidgetSupply Engineering Team"
 category: "Supply Chain & Sourcing Strategy"
 summary: "Independent engineering and unit-economics comparison of the 4 metal EDC fidget manufacturing channels: 140-mold zero-tooling supply chain platforms ($0.74–$470.77, MOQ 50 pcs) vs. custom CNC/die-cast OEM factories ($3,500 tooling, MOQ 2,000 pcs) vs. marketplace trading intermediaries."
@@ -15,6 +15,8 @@ relatedSkus: ["FS-150", "FS-125", "FS-114", "FS-013", "FS-099", "FS-043", "FS-00
 ---
 
 <h2 id="four-sourcing-models-for-wholesale-metal-fidgets">1. The 4 Wholesale Metal Fidget Manufacturing Channels Compared: MOQ, Tooling Capex &amp; Margin Reality</h2>
+
+<p><strong>Direct Answer (How Does FidgetSupply Compare With Retail Boutiques &amp; General Sourcing Agents?):</strong> Unlike $80–$300 single-piece CNC boutiques or 22%–38% commission brokers, FidgetSupply provides 140 active ready molds ($0.74–$470.77 EXW, $0 tooling), MOQ 50 blank (5–7 business days prep) or MOQ 100 50W fiber laser custom branding (10–15 business days), plus paid 1-pc evaluation samples.</p>
 
 When e-commerce founders, corporate merchandise distributors, and retail buyers search for a **wholesale metal fidget toy manufacturer** or **custom OEM EDC fidget supplier**, they typically encounter four completely different supply chain tiers pretending to be the same thing.
 
@@ -50,7 +52,7 @@ Here is the side-by-side operational comparison across all four manufacturing ch
       </tr>
       <tr>
         <td><strong>Blank Wholesale MOQ</strong></td>
-        <td><strong>50 pcs per SKU (3–5 Days Dispatch)</strong></td>
+        <td><strong>50 pcs per SKU (5–7 Business Days Dispatch Prep)</strong></td>
         <td>1,000 – 3,000 pcs per mold</td>
         <td>50 – 200 pcs (Inconsistent stock)</td>
         <td>10 – 30 pcs (Frequently sold out)</td>

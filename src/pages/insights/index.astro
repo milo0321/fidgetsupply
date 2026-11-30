@@ -2,12 +2,13 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
-import { getLanguageFromURL, getLocalizedPath, useTranslations } from '../../i18n/utils';
+import { getLanguageFromURL, getLocalizedPath, useTranslations, getMicroHookLabels } from '../../i18n/utils';
 import { localizeInsightMeta } from '../../i18n/insightAndCollectionLocalization';
 import { getLocalizedPageFaqs } from '../../i18n/pageContentLocalization';
 
 const currentLang = getLanguageFromURL(Astro.url);
 const t = useTranslations(currentLang);
+const microHooks = getMicroHookLabels(currentLang);
 
 const guides = (await getCollection('insights')).sort(
   (a, b) => new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime()
@@ -192,6 +193,26 @@ const pageDescription = INSIGHTS_META_DESC_MAP[currentLang] || INSIGHTS_META_DES
       title={t('guides.geoTitle')}
       answer={t('guides.geoAnswer')}
     />
+
+    <form class="inline-quick-sheet-form" data-inline-sku="All 140 Ready Metal Molds (Insights Hub · Full Price Sheet & 1-Pc Sample)" novalidate>
+      <div class="inline-qrfq-text">
+        <strong>{microHooks.getFullSheetPdf}</strong>
+        <span>{microHooks.mixMoqBadge}</span>
+      </div>
+      <div class="inline-qrfq-controls">
+        <input
+          type="email"
+          class="inline-qrfq-input"
+          placeholder={`${t('contact.workEmail')} (name@company.com)`}
+          aria-label={t('contact.workEmail')}
+          required
+        />
+        <button type="submit" class="inline-qrfq-btn">
+          ⚡ {microHooks.sheet140} &rarr;
+        </button>
+      </div>
+      <div class="inline-qrfq-status" hidden></div>
+    </form>
 
     <section class="section">
       <div class="grid-3" id="insightsGrid">

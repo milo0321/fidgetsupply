@@ -2,7 +2,7 @@
 title: "PVD Coating, Type-III Hard Anodizing, Stonewashing & Antique Patina on Metal EDC Fidgets"
 slug: "pvd-coating-hard-anodizing-stonewash-antique-metal-fidget-finishes"
 publishDate: "2026-11-04"
-updatedDate: "2026-11-06"
+updatedDate: "2026-11-30"
 author: "FidgetSupply Engineering Team"
 category: "Materials & Manufacturing"
 summary: "A surface metallurgy guide comparing Vacuum PVD (TiN/DLC), Type-II/III Sulfuric Acid Anodizing, Ceramic Media Stonewashing, and Relieved Antique Electroplating across Vickers hardness, ASTM B117 sweat/salt-spray corrosion resistance, and custom logo contrast."
@@ -15,6 +15,8 @@ relatedSkus: ["FS-001", "FS-010", "FS-017", "FS-047", "FS-074", "FS-086", "FS-09
 ---
 
 <h2 id="why-surface-metallurgy-determines-long-term-edc-value">1. Why Surface Metallurgy Determines Whether an EDC Fidget Ages Like a Luxury Watch or Peels in 30 Days</h2>
+
+<p><strong>Direct Answer (Which Metal Surface Finish Resists Pocket Scratches &amp; Lasers Best?):</strong> Vacuum PVD Titanium Nitride (2,200+ HV) and Type-III Hard Anodizing on 6063 aluminum (350–500 HV, high-contrast chalk-white 50W laser etch) maximize daily carry wear resistance, while stonewashed 304SS and antique brass hide micro-scratches naturally across our 140 ready molds.</p>
 
 An everyday carry (EDC) fidget slider, coin, or spinner endures one of the harshest tribological environments of any consumer product: **2,000+ thumb cycles per day**, constant exposure to **human palmar sweat (`pH 4.5–6.8` with sodium chloride and lactic acid)**, and direct pocket abrasion against steel house keys and titanium pocket-knife clips.
 
@@ -63,7 +65,7 @@ Use the engineering specification table below to compare our five factory surfac
       <tr>
         <td><strong>3. Ceramic Media Stonewash &amp; Satin Brush</strong></td>
         <td>303 / 304 / 316 CNC Stainless Steel</td>
-        <td>Bare Metal Passivated (`Cr2O3` film) · <strong>200 – 240 HV</strong></td>
+        <td>Bare Metal Passivated (<code>Cr2O3</code> film) · <strong>200 – 240 HV</strong></td>
         <td>96+ Hours (Surgical-grade corrosion immunity)</td>
         <td><strong>10 / 10</strong> (Isotropic matte tumble pattern makes new scratches invisible)</td>
         <td><a href="/products/304ss-knuckle-roller-begleri-beads">FS-005</a>, <a href="/products/304ss-12-magnet-haptic-fidget-coin">FS-013</a>, <a href="/products/316ss-bionics-goose-fidget-spinner">FS-063</a>, <a href="/products/304ss-akq-triple-layer-24-magnet-slider">FS-075</a>, <a href="/products/harmonic-rhythm-cnc-stainless-slider">FS-086</a></td>
@@ -77,7 +79,7 @@ Use the engineering specification table below to compare our five factory surfac
         <td><a href="/products/poker-king-magnetic-slider">FS-001</a>, <a href="/products/gothic-skull-relief-push-slider">FS-010</a>, <a href="/products/ancient-bronze-mask-haptic-coin">FS-017</a>, <a href="/products/3d-tiger-totem-relief-magnetic-slider">FS-023</a>, <a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a></td>
       </tr>
       <tr>
-        <td><strong>5. Thermal Flame Oxidation (`600°C`)</strong></td>
+        <td><strong>5. Thermal Flame Oxidation (<code>600°C</code>)</strong></td>
         <td>Zr702 Exotic CNC Zirconium</td>
         <td>5 – 12 &mu;m · <strong>1,200+ HV</strong> (Natural ZrO<sub>2</sub> black ceramic skin)</td>
         <td>100+ Hours (Chemically inert aerospace oxide)</td>

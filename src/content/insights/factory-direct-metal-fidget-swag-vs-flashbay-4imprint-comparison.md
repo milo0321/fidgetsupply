@@ -63,7 +63,7 @@ relatedSkus: ["FS-009", "FS-059", "FS-047", "FS-125", "FS-001", "FS-013", "FS-02
       </tr>
       <tr>
         <td><strong>Custom Packaging Options</strong></td>
-        <td>Generic polybag or white tuck box</td>
+        <td>Generic plastic sleeve or white tuck box</td>
         <td>Custom-branded Black EVA Zipper Case (+$0.75), Window Tin (+$0.85), Rigid Gift Box (+$1.10)</td>
       </tr>
       <tr>

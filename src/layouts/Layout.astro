@@ -53,7 +53,8 @@ function htmlEncodedLen(s: string): number {
   return (
     s.length +
     (s.match(/&/g) || []).length * 4 +
-    (s.match(/[<>]/g) || []).length * 3
+    (s.match(/[<>]/g) || []).length * 3 +
+    (s.match(/"/g) || []).length * 5
   );
 }
 
@@ -145,10 +146,12 @@ function calibrateSeoDescription(raw: string, langCode: SupportedLanguage): stri
         break;
       }
     }
-    clean = (acc || full.slice(0, maxLen))
-      .replace(/[\s:,\-–—/+|&.]+$/, '')
-      .replace(/\s+(vs\.?|u|på|i|e|et|und|en|og|och|ja|para|per|pour|für|voor|til|de|del|di|da|do|la|le|les|el|a|à|mit|von|zu|in|on|at|for|with|and|or)$/i, '')
-      .replace(/[\s:,\-–—/+|&.]+$/, '');
+    const stripTail = (str: string) =>
+      str
+        .replace(/[\s:,\-–—/+|&.]+$/, '')
+        .replace(/\s+(?:vs\.?|od|por|al|av|za|z|w|för|eller|med|och|con|na|do|ze|po|om|v|s|k|o|u|på|i|e|et|und|en|og|och|ja|para|per|pour|für|voor|til|de|del|di|da|do|la|le|les|el|a|à|mit|von|zu|in|on|at|for|with|and|or)$/i, '')
+        .replace(/[\s:,\-–—/+|&.]+$/, '');
+    clean = stripTail(stripTail(acc || full.slice(0, maxLen)));
   } else {
     clean = full.slice(0, maxLen).replace(/[\s:,\-–—/+|&.、。]+$/, '');
   }

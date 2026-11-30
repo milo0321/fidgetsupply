@@ -2,7 +2,7 @@
 title: "Unlimited Free-Floating PTFE Sliders vs. Mechanical Track Fidget Sliders: Kinematics & Sourcing Guide"
 slug: "unlimited-free-floating-ptfe-vs-mechanical-track-fidget-sliders"
 publishDate: "2026-11-02"
-updatedDate: "2026-11-18"
+updatedDate: "2026-11-30"
 author: "FidgetSupply Engineering Team"
 category: "Magnetics & Tactile Engineering"
 summary: "An engineering breakdown of 360-degree free-floating PTFE unlimited magnetic sliders versus captive mechanical rail track sliders—comparing N52 clamping force, laddering trick mechanics, beginner usability, and wholesale return rates."
@@ -15,6 +15,8 @@ relatedSkus: ["FS-001", "FS-048", "FS-050", "FS-056", "FS-073", "FS-075", "FS-12
 ---
 
 <h2 id="why-slider-constraint-architecture-defines-your-target-audience">1. Why Constraint Kinematics Is the #1 Decision When Sourcing Metal Magnetic Sliders</h2>
+
+<p><strong>Direct Answer (Track-Guided vs. Free-Floating Unlimited Magnetic Fidget Sliders?):</strong> Constrained track/detent sliders (30+ molds) prevent plate separation during rapid flicking, whereas 20–26 magnet N50/N52 unlimited PTFE sliders (<a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a>, <a href="/products/chocolate-grid-20-magnet-n52-unlimited-slider">FS-128</a>) allow full 360&deg; circular spin and multi-axis free floating ($0 mold, MOQ 50).</p>
 
 Within our <a href="/collections/magnetic-fidget-sliders">Magnetic Fidget Sliders collection</a> (`69+ active factory molds`), every slider falls into one of two fundamental mechanical architectures: **Unlimited Free-Floating Sliders** (`PTFE-plate constrained only by magnetic flux`) and **Captive Mechanical Track Sliders** (`physically locked together by internal guide rails, T-slots, or pivot pins`).
 
