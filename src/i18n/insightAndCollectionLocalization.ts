@@ -2066,7 +2066,7 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
     },
     "no": {
         "title": "Ultralett 6063 Anodisert Aluminium (<55g) vs. Tung Messing & Rustfritt Stål (120g–185g) Vektguide",
-        "summary": "Sammenlign ultralette 6061/6063 aluminium-fidgets (<55g) med tunge messing- og stålmodeller (120g–185g, FS-047 vs. FS-142)."
+        "summary": "Sammenlign ultralette 6061/6063 aluminiumsfidgeter (<55g) med tunge messing- og rustfrie stålmodeller (120g–185g, FS-047 vs. FS-142)."
     },
     "fi": {
         "title": "Ultrakevyt 6063 Anodisoitu Alumiini (<55g) vs. Raskas Messinki & Teräs (120g–185g) Paino-opas",

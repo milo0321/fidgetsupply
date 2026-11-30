@@ -7,7 +7,7 @@ author: "FidgetSupply Engineering Team"
 category: "Kinetic Bearing & Gyro Engineering"
 summary: "A deep-dive engineering guide into 10-ball stainless and hybrid Si3N4 ceramic R188 bearings, rotational inertia, threaded retention caps, and multi-axis CNC gimbal gyros across 30+ kinetic metal spinner molds."
 metaTitle: "R188 Bearing Metal Spinners & Desktop Gyros ($1.95+ Guide)"
-metaDescription: "10-ball stainless vs hybrid Si3N4 ceramic R188 bearings & multi-axis CNC desktop gyros across 30+ metal spinner molds ($1.95+, $0 mold fee, MOQ 50)."
+metaDescription: "10-ball stainless vs Si3N4 ceramic R188 bearings & CNC desktop gyros: 30+ molds ($1.95+, $0 mold, MOQ 50, 50W laser logo, paid 1-pc sample OK)."
 featuredImage: "/images/insights/r188-spinners-gyros-hero.webp"
 readTime: "12 min read"
 tags: ["R188 Bearings", "Metal Fidget Spinners", "Desktop Gyros", "Kinetic Engineering"]

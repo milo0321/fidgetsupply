@@ -117,8 +117,7 @@ function calibrateSeoDescription(raw: string, langCode: SupportedLanguage): stri
   }
 
   clean = clean.replace(/\s&\s/g, ' + ');
-  const prefix = `[${langCode.toUpperCase()}] `;
-  let full = clean.startsWith('[') ? clean : `${prefix}${clean}`;
+  let full = clean.replace(/^\[[A-Z]{2}\]\s+/, '');
   const minLen = ['ja', 'ko'].includes(langCode) ? 45 : 80;
   if (full.length < minLen) {
     const localizedFallback =

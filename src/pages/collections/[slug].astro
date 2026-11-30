@@ -252,22 +252,22 @@ const breadcrumbSchema = {
 };
 
 const COLLECTION_SEO_TITLES: Record<string, string> = {
-  'magnetic-fidget-sliders': `Magnetic Textured Fidget Sliders Wholesale ($${minColPrice}+)`,
+  'magnetic-fidget-sliders': `Magnetic Textured Fidget Sliders ($${minColPrice}+ · 1-Pc Sample)`,
   'metal-fidget-spinners-gyros': `Wholesale Metal Fidget Spinners & R188 Gyros ($${minColPrice}+)`,
   'mechanical-edc-fidgets': `Mechanical Fidget Toys & Ratchet EDC ($${minColPrice}+ · 1-Pc Sample)`,
   'edc-gourds-hand-pieces': `Wholesale Metal EDC Gourds & Hand Pieces ($${minColPrice}+ · MOQ 50)`,
-  'haptic-fidget-coins': `Haptic Fidget Coins & Clickers Wholesale ($${minColPrice}+ · 1-Pc)`,
-  'magnetic-fidget-rings': `Magnetic Fidget Rings Wholesale & Spinner Rings ($${minColPrice}+)`,
+  'haptic-fidget-coins': `Haptic Coins & Fidget Coin Wholesale ($${minColPrice}+ · 1-Pc)`,
+  'magnetic-fidget-rings': `Magnetic Fidget Rings & Spinner Rings ($${minColPrice}+ · 1-Pc)`,
   'custom-logo-metal-fidgets': `Custom Logo Fidget Toys & Spinners ($${minColPrice}+ · MOQ 100)`,
-  'tuning-fork-fidget-sliders': `Tuning Fork Slider Wholesale & Acoustic Fidgets ($${minColPrice}+)`,
+  'tuning-fork-fidget-sliders': `Tuning Fork Slider & Acoustic Fidgets ($${minColPrice}+ · 1-Pc)`,
   'cnc-stainless-steel-pei-edc': `PEI EDC, 5-Axis CNC Stainless & Zr702 ($${minColPrice}+ · 1-Pc)`
 };
 const COLLECTION_SEO_DESCS: Record<string, string> = {
-  'magnetic-fidget-sliders': `Magnetic textured fidget sliders (knurled, poker, dragon-scale, grooved CNC & alloy): ${products.length} molds ($${minColPrice}+), $0 mold, MOQ 50, 1-pc sample.`,
-  'haptic-fidget-coins': `Wholesale fidget coin, haptic coins & magnetic clicker coins: ${products.length} metal molds ($${minColPrice}–$${maxColPrice}). $0 mold, MOQ 50, 1-pc paid sample.`,
-  'magnetic-fidget-rings': `Wholesale magnetic fidget ring, magnetic fidget rings & magnet fidget rings: ${products.length} molds ($${minColPrice}–$${maxColPrice}). $0 mold, MOQ 50, 1-pc sample.`,
+  'magnetic-fidget-sliders': `Magnetic textured fidget sliders, magnet slides & N52 CNC blocks: ${products.length} molds ($${minColPrice}+), $0 mold, MOQ 50, 50W laser logo, 1-pc paid sample.`,
+  'haptic-fidget-coins': `Wholesale haptic coins, haptic coin clickers & magnetic fidget coins: ${products.length} metal molds ($${minColPrice}–$${maxColPrice}), $0 mold, MOQ 50, 1-pc paid sample.`,
+  'magnetic-fidget-rings': `Magnetic fidget ring, magnetic fidget rings & magnet fidget rings: ${products.length} CNC molds ($${minColPrice}–$${maxColPrice}), $0 mold, MOQ 50, 1-pc paid sample OK.`,
   'metal-fidget-spinners-gyros': `Metal fidget spinner, magnetic fidget spinners & stainless R188 gyros: ${products.length} bulk molds ($${minColPrice}–$${maxColPrice}), $0 mold, MOQ 50, 1-pc sample.`,
-  'tuning-fork-fidget-sliders': `Wholesale tuning fork slider & acoustic resonance chamber EDC: ${products.length} ready molds ($${minColPrice}–$${maxColPrice}). 2040–4200Hz chime, $0 mold, MOQ 50, 1-pc sample.`,
+  'tuning-fork-fidget-sliders': `Tuning fork slider & acoustic resonance fidget sliders (2040–4200Hz): ${products.length} ready molds ($${minColPrice}–$${maxColPrice}), $0 mold, MOQ 50, 1-pc sample OK.`,
   'custom-logo-metal-fidgets': `Logo fidget toys, fidget toys with logo & custom fidget spinners: ${products.length} molds ($${minColPrice}–$${maxColPrice}, $0 mold, MOQ 100, 50W laser +$0.15/pc).`,
   'edc-gourds-hand-pieces': `Wholesale metal EDC gourds, Baoding hand pieces & stash capsules: ${products.length} ready molds ($${minColPrice}–$${maxColPrice}). $0 mold fee, MOQ 50 pcs, 50W laser logo.`,
   'mechanical-edc-fidgets': `Wholesale mechanical EDC fidgets, ratchet sliders & bolt-action desk toys: ${products.length} molds ($${minColPrice}–$${maxColPrice}). $0 mold fee, MOQ 50 pcs, 1-pc sample.`,
@@ -447,26 +447,6 @@ const COLLECTION_META_DESC_MAP: Record<string, string> = {
               <span>${fp.data.tier500}+</span>
             </a>
           ))}
-          <a
-            href={getLocalizedPath('/contact', currentLang)}
-            class="hero-sku-chip"
-            data-rfq-sku={products.slice(0, 3).map((fp) => fp.data.sku).join(', ')}
-            data-rfq-mode="Sample / Prototype Evaluation"
-            data-rfq-qty="1"
-          >
-            <strong>{microHooks.sample1Pc}</strong>
-            <span>{microHooks.freeLogoProof}</span>
-          </a>
-          <a
-            href={getLocalizedPath('/contact', currentLang)}
-            class="hero-sku-chip"
-            data-rfq-sku="All 140 Ready Molds (Full Catalog & Price List)"
-            data-rfq-mode="Blank Unbranded Stock"
-            data-rfq-qty="50"
-          >
-            <strong>{microHooks.sheet140}</strong>
-            <span>PDF / Excel</span>
-          </a>
         </div>
       </div>
 
@@ -507,21 +487,22 @@ const COLLECTION_META_DESC_MAP: Record<string, string> = {
             <a href="#engineering-comparison-matrix">{t('col.matrixBadge')} ↓</a>
           </p>
         </div>
-        <a
-          href={getLocalizedPath('/contact', currentLang)}
-          data-rfq-sku={`${products.length} Models in ${cleanShortName} ($${minColPrice}–$${maxColPrice})`}
-          data-rfq-mode="Blank Stock (MOQ 50 pcs)"
-          data-rfq-qty="50"
-          class="btn btn-primary"
-        >
-          ⚡ {t('nav.requestQuote')}
-        </a>
       </div>
 
       <form class="inline-quick-sheet-form" data-inline-sku={`${cleanShortName} (${products.length} Models · $${minColPrice}–$${maxColPrice})`} novalidate>
         <div class="inline-qrfq-text">
           <strong>{microHooks.getFullSheetPdf}</strong>
-          <span>{microHooks.mixMoqBadge}</span>
+          <span>
+            {microHooks.mixMoqBadge} ·{' '}
+            <a
+              class="inline-qrfq-wa-link"
+              href={`https://wa.me/8618750126315?text=${encodeURIComponent(`Hello FidgetSupply, please send me the ${cleanShortName} (${products.length} molds, $${minColPrice}–$${maxColPrice} USD) wholesale price sheet & 1-pc sample options.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              💬 WhatsApp {t('nav.requestQuote')} →
+            </a>
+          </span>
         </div>
         <div class="inline-qrfq-controls">
           <input
@@ -789,6 +770,16 @@ const COLLECTION_META_DESC_MAP: Record<string, string> = {
     color: #0369a1;
     text-decoration: underline;
     font-weight: 800;
+  }
+  .inline-qrfq-wa-link {
+    color: #6ee7b7;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+  }
+  .inline-qrfq-wa-link:hover {
+    color: #a7f3d0;
   }
   .col-guides-grid {
     display: grid;
