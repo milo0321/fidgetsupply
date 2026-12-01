@@ -2474,7 +2474,7 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
   "2027-tiktok-shop-asmr-amazon-fba-fidget-bestseller-forecast": {
     "en": {
       "title": "2027 TikTok Shop ASMR, Amazon FBA & Shopify Metal Fidget Bestseller Forecast: Top 20 Zero-Tooling High-Margin Ready Molds",
-      "summary": "Data-backed 2027 e-commerce bestseller forecast ranking the Top 20 ready-mold metal fidgets ($2.80–$12.50 factory cost → $27.99–$89.99 retail, 68%–82% margin), Day & Night 2-SKU bundles, and free Amazon FNSKU labeling."
+      "summary": "Data-backed 2027 e-commerce bestseller forecast ranking the Top 20 ready-mold metal fidgets ($2.80–$12.50 factory cost → $27.99–$89.99 retail, 68%–82% margin), Day & Night 2-SKU bundles, and buyer-supplied FNSKU prep."
     },
     "de": {
       "title": "TikTok Shop ASMR, Amazon FBA & Shopify Bestseller-Prognose 2027: Top 20 margenstarke Metall-Fidget-Serienformen",

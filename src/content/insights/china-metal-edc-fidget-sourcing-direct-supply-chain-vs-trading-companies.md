@@ -152,7 +152,7 @@ tags:
       </tr>
       <tr>
         <td><strong>Custom EVA Zipper Case &amp; FNSKU Labeling</strong></td>
-        <td>Single standardized 95×65×32mm EVA case run (+$0.75/pc) + $0 free FNSKU labeling</td>
+        <td>Single standardized EVA case run (+$0.75+/pc, MOQ 100) + buyer FNSKU prep support</td>
         <td>Each trader requires 500 pcs packaging MOQ or ships mismatched generic pouches</td>
         <td>Unlocks 100 pcs custom packaging MOQ with uniform retail presentation</td>
       </tr>

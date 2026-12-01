@@ -2,7 +2,7 @@
 title: "Die-Cast Zinc Alloy vs. CNC 304/316 Stainless Steel & PEI (Ultem): Wholesale EDC Cost & Margin Breakdown"
 slug: "zinc-alloy-die-casting-vs-cnc-stainless-steel-edc-cost"
 publishDate: "2026-10-18"
-updatedDate: "2026-11-29"
+updatedDate: "2026-12-01"
 author: "FidgetSupply Engineering Team"
 category: "Materials & Manufacturing"
 summary: "Compare Zamak #3 die-cast zinc alloy, CNC 6063-T6 aluminum, 304/316 stainless steel, Amber PEI (Ultem), 3K carbon fiber, and Zr702 zirconium across unit cost, CNC cycle time, retail positioning, and branding methods."
@@ -22,7 +22,7 @@ In the global everyday carry (EDC) market, a **$19.99 entry-level slider** and a
 
 What separates them is **metallurgy and spindle cycle time**.
 
-Across our 140 production molds, FidgetSupply spans the complete **6-Tier Metallurgy Ladder**—from high-speed hot-chamber **Zamak #3 Zinc Alloy die-casting** ($0.75–$9.00 wholesale) up to 5-axis CNC **304/316 Stainless Steel**, **6063-T6 Anodized Aluminum**, **3K Carbon Fiber**, **Aerospace Amber PEI (Ultem 1000)**, and **Exotic Zr702 Zirconium** ($10.00–$382.00+ wholesale).
+Across our 140 production molds, FidgetSupply spans the complete **6-Tier Metallurgy Ladder**—from high-speed hot-chamber **Zamak #3 Zinc Alloy die-casting** ($0.75–$9.00 wholesale) up to 5-axis and 6-axis CNC machining (such as <a href="/products/6-axis-cnc-stainless-gyro-spinner">FS-043 6-Axis CNC Stainless Gyro</a>) in **304/316 Stainless Steel**, **6063-T6 Anodized Aluminum**, **3K Carbon Fiber**, **Aerospace Amber PEI (Ultem 1000)**, and **Exotic Zr702 Zirconium** ($10.00–$382.00+ wholesale).
 
 <figure class="article-figure">
   <img src="/images/insights/zinc-vs-cnc-metallurgy-fig1.webp" alt="Comparison of 3-material Lake-Light Sword FS-114/115/132 and FS-099 CNC Amber PEI Ultem Gourd" width="800" height="310" loading="lazy" />

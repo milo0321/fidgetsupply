@@ -119,7 +119,7 @@ relatedSkus: ["FS-125", "FS-047", "FS-135", "FS-014", "FS-009", "FS-064", "FS-01
 
 <p>Because direct-from-factory pricing eliminates distributor markups across all 140 <strong>metal fidget toys</strong>, standard blank wholesale batches (50+ pcs per SKU) complete Fuzhou ex-factory dispatch prep in 5–7 business days, while custom 50W fiber laser runs (100+ pcs per SKU) finish production in 10–15 business days after approving our free 12-hour CAD vector proof.</p>
 
-<p>Every unit ships sealed in an individual anti-oxidation vacuum pouch ($0.00 included) to keep brushed metal and R188 bearings spotless during international air or sea transport. Branded upgrades include Stock Black EVA Zipper Cases (+$0.75+/pc, MOQ 100), Rigid Gift Boxes (+$1.45+/pc, MOQ 500), and Window Metal Tin Boxes (MOQ 1,000+ MTO) plus free FNSKU and 14+ warning stickers.</p>
+<p>Every unit ships sealed in an individual anti-oxidation vacuum pouch ($0.00 included) to keep brushed metal and R188 bearings spotless during international air or sea transport. Branded upgrades include Stock Black EVA Zipper Cases (+$0.75+/pc, MOQ 100), Rigid Gift Boxes (+$1.45+/pc, MOQ 500), and Window Metal Tin Boxes (MOQ 1,000+ MTO) plus optional buyer-supplied FNSKU and 14+ CPSC safety labeling upon request.</p>
 
 <p>International transit speed via DHL, FedEx, UPS, or DDP air/sea lines is governed by the selected carrier and destination customs. Bulk magnetic cartons incorporate IATA PI-953 shielding liners, whereas non-magnetic picks like <a href="/products/knurled-finger-twist-spinner-top">FS-009</a> and <a href="/products/anodized-aluminum-spinning-desk-egg">FS-064</a> require zero magnetic freight clearance.</p>
 

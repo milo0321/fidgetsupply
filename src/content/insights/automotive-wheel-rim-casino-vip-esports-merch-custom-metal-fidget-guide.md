@@ -159,7 +159,7 @@ relatedSkus: ["FS-030", "FS-069", "FS-102", "FS-083", "FS-020", "FS-024", "FS-02
         <td><strong>Retail &amp; Collector Packaging</strong></td>
         <td>Standard Protective Box / Acrylic Case</td>
         <td>Custom EVA Zipper Case (+$0.45/pc)</td>
-        <td>Windowed Tin Box (+$0.65/pc) + Free FNSKU</td>
+        <td>Window Metal Tin Box (MOQ 1,000+ MTO) + Buyer FNSKU Prep</td>
       </tr>
       <tr>
         <td><strong>Spare Parts &amp; Accessories</strong></td>

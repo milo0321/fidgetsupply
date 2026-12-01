@@ -48,7 +48,7 @@ const COPY: Record<SupportedLanguage, PrivateLabelOemCopy> = {
     showcasePill: 'ZERO-TOOLING LAUNCH SOP',
     showcaseMeta: ['50W Laser Logo', 'Stock EVA MOQ 100', 'PI-953 Air Freight'],
     geoTitle: 'Direct Answer: How to Launch a Private Label Metal Fidget Line With $0 Mold Fees',
-    geoAnswer: 'Whether launching an Amazon metal fidget spinner line or a DTC magnetic slider store, FidgetSupply lets brands scale across 140 amortized molds ($0.00 tooling fee). Buyers evaluate 1-pc paid blank or custom laser samples ($50/$80–$150 setup + shipping), apply permanent 50W fiber laser (+$0.15–$0.30/pc) or recessed enamel fill (+$0.35–$0.60/pc) at MOQ 100, and pack with stock EVA cases (+$0.75+, MOQ 100), rigid boxes (MOQ 500), and free FNSKU + CPSC 16 CFR 1262 labeling.',
+    geoAnswer: 'Whether launching an Amazon metal fidget spinner line or a DTC magnetic slider store, FidgetSupply lets brands scale across 140 factory-owned open-mold designs cleared for third-party private-label resale ($0.00 tooling fee). Buyers evaluate 1-pc paid blank or custom laser samples ($50/$80–$150 setup + shipping), apply permanent 50W fiber laser (+$0.15–$0.30/pc) or recessed enamel fill (+$0.35–$0.60/pc) at MOQ 100, and pack with stock EVA cases (+$0.75+, MOQ 100) or rigid boxes (MOQ 500) plus buyer-supplied Amazon FNSKU & CPSC 16 CFR 1262 14+ warning labeling support.',
     stageBadge: '5-STAGE LAUNCH ROADMAP',
     stageTitle: 'Ready-Mold Private Label Production Workflow & Factory MOQs',
     tableHeaders: ['Private Label Stage', 'Factory Specification & Real Fees', 'MOQ / Turnaround'],
@@ -56,7 +56,7 @@ const COPY: Record<SupportedLanguage, PrivateLabelOemCopy> = {
       ['1. Ready-Mold SKU Selection', 'Choose from 140 active CNC & Zamak-3 molds ($0.74–$470.77 EXW, $0.00 tooling capex)', '50 pcs Blank Stock (5–7 business days dispatch prep)'],
       ['2. Physical Verification', 'Paid 1-pc blank samples or paid custom laser ($50) / deep color fill ($80–$150) + buyer freight', '1 pc+ Blank / 10–15 days Custom Sample'],
       ['3. Permanent Metal Branding', '50W MOPA Fiber Laser (+$0.15–$0.30/pc) or Deep Laser + Enamel Fill (+$0.35–$0.60/pc)', '100 pcs (10–15 business days production)'],
-      ['4. Retail Packaging & Barcodes', 'Vacuum Pouch ($0.00), Stock EVA (+$0.75+, MOQ 100), Rigid Box (+$1.45+, MOQ 500), Tin (1,000+)', 'Includes free FNSKU & CPSC 14+ labeling'],
+      ['4. Retail Packaging & Barcodes', 'Vacuum Pouch ($0.00), Stock EVA (+$0.75+, MOQ 100), Rigid Box (+$1.45+, MOQ 500), Tin (1,000+)', 'Buyer-supplied FNSKU & CPSC 14+ labeling support'],
       ['5. Compliance & Global Freight', 'US CPSC 16 CFR 1262 drop-tested retention, EU RoHS 3 & IATA PI-953 shielded cartons', 'DHL / FedEx / UPS / DDP Air & Sea']
     ],
     picksBadge: 'FLAGSHIP PRIVATE LABEL PICKS',
@@ -76,7 +76,8 @@ const COPY: Record<SupportedLanguage, PrivateLabelOemCopy> = {
       { question: 'Can we customize surface coatings or colorways on existing ready molds?', answer: 'Yes. At MOQ 300 pieces per SKU, we customize existing-mold finishes including tactical matte black PVD, gunmetal, champagne gold, Type III hard anodizing (6063-T6 aluminum), and ceramic media stonewash.' },
       { question: 'Why are individual vacuum pouches included as standard on every SKU?', answer: 'Metal EDC alloys and precision R188 bearings are sensitive to ocean-transit humidity and salt air. Individual anti-oxidation vacuum pouches ($0.00 included at MOQ 50) protect surface PVD and steel bearings throughout warehousing and FBA storage.' },
       { question: 'What is the production lead time for private label OEM bulk batches?', answer: 'Blank unbranded stock (50+ pcs) completes factory dispatch prep from Fuzhou in 5–7 business days. Custom 50W fiber laser or deep color-fill OEM production (100+ pcs) completes in 10–15 business days after digital vector proof and sample confirmation.' },
-      { question: 'How do magnetic air-freight shipments pass DHL/FedEx security under IATA PI-953?', answer: 'Master export cartons holding high-flux neodymium fidgets are lined with steel magnetic shielding sheets so surface stray magnetic flux measures below IATA PI-953 limits. Transit speed depends on carrier and destination customs.' }
+      { question: 'How do magnetic air-freight shipments pass DHL/FedEx security under IATA PI-953?', answer: 'Master export cartons holding high-flux neodymium fidgets are lined with steel magnetic shielding sheets so surface stray magnetic flux measures below IATA PI-953 limits. Transit speed depends on carrier and destination customs.' },
+      { question: 'Can existing ready-mold designs be legally sold under our own private-label brand without infringing third-party IP?', answer: 'Yes. Our 140 ready-mold designs (FS-001 through FS-150) are open-mold geometric, mechanical, and traditional relief pieces manufactured without any third-party brand trademarks, licensed logos, or unauthorized protected wordmarks. Units are supplied blank or permanently engraved with your own logo for US and EU private-label resale.' }
     ]
   },
   de: {

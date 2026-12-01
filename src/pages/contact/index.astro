@@ -56,7 +56,7 @@ const contactFaqs = [
   },
   {
     question: 'What packaging options are included or available?',
-    answer: 'Every unit ships in an individual protective <strong>anti-oxidation vacuum pouch ($0.00 included)</strong>. Optional upgrades: stock-mold <strong>black EVA zipper case (+$0.75+/pc, MOQ 100)</strong>, custom rigid gift boxes (+$1.45+/pc, MOQ 500), Made-to-Order window tin boxes (MOQ 1,000+), and free Amazon FNSKU barcode stickers.'
+    answer: 'Every unit ships in an individual protective <strong>anti-oxidation vacuum pouch ($0.00 included)</strong>. Optional upgrades: stock-mold <strong>black EVA zipper case (+$0.75+/pc, MOQ 100)</strong>, custom rigid gift boxes (+$1.45+/pc, MOQ 500), Made-to-Order window tin boxes (MOQ 1,000+), and optional buyer-supplied Amazon FNSKU barcode &amp; 14+ warning label application upon request.'
   },
   {
     question: 'What payment methods and commercial terms do you support?',
@@ -218,67 +218,25 @@ const CONTACT_META_DESC_MAP: Record<string, string> = {
                 <label for="rx_bot_trap_hp9">Do not fill this field</label>
                 <input type="text" id="rx_bot_trap_hp9" name="rx_bot_trap_hp9" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-form-type="other" value="" />
               </div>
-              <!-- ROW 1: Contact Identity (Only Work Email is required) -->
-              <div class="form-row">
-                <div class="form-group half">
-                  <label class="form-label" for="fullName">
-                    {t('contact.fullName')} <span class="optional-badge">{t('contact.optional')}</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="fullName"
-                    name="fullName"
-                    class="form-input"
-                    placeholder={t('contact.phName')}
-                  />
-                </div>
-
-                <div class="form-group half">
-                  <label class="form-label" for="workEmail">{t('contact.workEmail')} <span style="color:#dc2626;" aria-hidden="true">*</span></label>
-                  <input
-                    type="email"
-                    id="workEmail"
-                    name="workEmail"
-                    class="form-input"
-                    placeholder={t('contact.phEmail')}
-                    required
-                  />
-                </div>
+              <!-- BLOCK 1: Primary Required Contact Input (Single Mandatory Field) -->
+              <div class="form-group">
+                <label class="form-label" for="workEmail">{t('contact.workEmail')} <span style="color:#dc2626;" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="workEmail"
+                  name="workEmail"
+                  class="form-input"
+                  placeholder={t('contact.phEmail')}
+                  required
+                />
               </div>
 
-              <!-- ROW 2: Organization & Destination -->
-              <div class="form-row">
-                <div class="form-group half">
-                  <label class="form-label" for="companyName">
-                    {t('contact.company')} <span class="optional-badge">{t('contact.optional')}</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="companyName"
-                    name="companyName"
-                    class="form-input"
-                    placeholder={t('contact.phCompany')}
-                  />
-                </div>
-
-                <div class="form-group half">
-                  <label class="form-label" for="destinationCountry">
-                    {t('contact.country')} <span class="optional-badge">{t('contact.optional')}</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="destinationCountry"
-                    name="destinationCountry"
-                    class="form-input"
-                    placeholder={t('contact.phCountry')}
-                  />
-                </div>
-              </div>
-
-              <!-- ROW 3: Target Product / SKU Selector -->
+              <!-- BLOCK 2: Target Product / SKU Selector (Optional — defaults to full 140-mold sheet) -->
               <div class="form-group">
                 <div class="label-with-hint">
-                  <label class="form-label" for="productName">{t('contact.targetProduct')}</label>
+                  <label class="form-label" for="productName">
+                    {t('contact.targetProduct')} <span class="optional-badge">{t('contact.optional')}</span>
+                  </label>
                   <span class="field-micro-badge">{t('top.moldsCount')}</span>
                 </div>
                 <input
@@ -288,7 +246,6 @@ const CONTACT_META_DESC_MAP: Record<string, string> = {
                   list="skuCatalogDatalist"
                   class="form-input"
                   placeholder={t('contact.phProduct')}
-                  required
                 />
                 <datalist id="skuCatalogDatalist">
                   {allProducts.map((p) => (
@@ -301,50 +258,23 @@ const CONTACT_META_DESC_MAP: Record<string, string> = {
                   class="rfq-line-box"
                   data-total-label={microHooks.totalLabel}
                   data-pcs-label={t('unit.pcs')}
+                  hidden
                 >
                   <div id="rfqLineItemsList" class="rfq-line-list" hidden></div>
                   <div id="rfqLineItemsSummary" class="rfq-line-summary" hidden></div>
-                  <div id="rfqAddSkuBar" class="rfq-add-bar">
-                    <select id="rfqAddSkuSelect" class="rfq-add-select" aria-label={microHooks.addSkuPlaceholder}>
-                      <option value="">{microHooks.addSkuPlaceholder}</option>
-                      {allProducts.map((p) => (
-                        <option
-                          value={p.data.skuDisplay}
-                          data-title={localizeTitle(p.data.title, currentLang)}
-                          data-price={p.data.tier500 || p.data.tier50 || ''}
-                        >
-                          {`${p.data.skuDisplay} — ${localizeTitle(p.data.title, currentLang)}`}
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      type="number"
-                      id="rfqAddSkuQty"
-                      class="rfq-add-qty"
-                      min="1"
-                      step="1"
-                      value="50"
-                      aria-label={t('contact.quantity')}
-                    />
-                    <button type="button" id="rfqAddSkuBtn" class="rfq-add-btn">
-                      {microHooks.addSkuBtn}
-                    </button>
-                  </div>
                 </div>
 
                 <div class="quick-product-pills" role="group" aria-label="Popular categories">
                   <span class="pills-label">{t('contact.quickSelect')}</span>
                   <button type="button" class="prod-pill" data-name="All 140 Ready Molds (Full Catalog & Price List)">★ {t('top.moldsCount')}</button>
-                  <button type="button" class="prod-pill" data-name="Logo-Ready Custom Branding Fidgets">{t('card.logoReady')}</button>
+                  <button type="button" class="prod-pill" data-name="1-Pc Paid Evaluation Sample" data-qty="Sample / Prototype Evaluation" data-mode="Blank Unbranded Stock">1-Pc Paid Sample</button>
+                  <button type="button" class="prod-pill" data-name="100-Pc 50W Laser Logo Quote" data-qty="100 - 199 pcs (Custom Logo MOQ)" data-mode="Fiber Laser Engraved Logo">100-Pc 50W Laser Quote</button>
                   <button type="button" class="prod-pill" data-name="Magnetic Haptic Sliders">{t('col.magnetic-fidget-sliders.short')}</button>
-                  <button type="button" class="prod-pill" data-name="Acoustic Tuning Fork Sliders">{t('card.tuningFork')}</button>
-                  <button type="button" class="prod-pill" data-name="CNC Stainless Steel & PEI EDC">{t('card.cncExotic')}</button>
-                  <button type="button" class="prod-pill" data-name="Metal Fidget Spinners & Gyros">{t('col.metal-fidget-spinners-gyros.short')}</button>
-                  <button type="button" class="prod-pill" data-name="Metal Haptic Clicker Coins">{t('col.haptic-fidget-coins.short')}</button>
+                  <button type="button" class="prod-pill" data-name="Metal Spinners & Haptic Coins">{t('col.metal-fidget-spinners-gyros.short')}</button>
                 </div>
               </div>
 
-              <!-- ROW 4: Target Quantity & Branding Mode -->
+              <!-- BLOCK 3: Target Quantity, Branding Mode & Concise Project Notes -->
               <div class="form-row">
                 <div class="form-group half">
                   <div class="label-with-hint">
@@ -372,66 +302,139 @@ const CONTACT_META_DESC_MAP: Record<string, string> = {
                 </div>
               </div>
 
-              <!-- ROW 5: Detailed Specifications -->
               <div class="form-group">
                 <label class="form-label" for="inquiryDetails">
                   {t('contact.notes')} <span class="optional-badge">{t('contact.optional')}</span>
                 </label>
-                <div class="quick-product-pills" role="group" aria-label="Quick inquiry templates" style="margin-bottom: 0.5rem;">
-                  <button type="button" class="prod-pill rfq-preset-btn" data-qty="50 - 99 pcs (Blank Stock)" data-mode="Blank Unbranded Stock" data-note="Please send the wholesale price sheet for 50 pcs blank trial stock ($0 mold fee) and DDP shipping cost.">50 {t('unit.pcs')} ({t('pdp.blankMoq')})</button>
-                  <button type="button" class="prod-pill rfq-preset-btn" data-qty="100 - 199 pcs (Custom Logo MOQ)" data-mode="Fiber Laser Engraved Logo" data-note="We want to customize 100 pcs with 50W Fiber Laser Engraving (+$0.15-$0.30/pc) and order a $50 pre-production laser sample.">100 {t('unit.pcs')} · 50W Laser ($50 Sample)</button>
-                  <button type="button" class="prod-pill rfq-preset-btn" data-qty="100 - 199 pcs (Custom Logo MOQ)" data-mode="Deep Laser + Color Fill (+$0.35-$0.60/pc)" data-note="We want to customize 100-200 pcs with Deep Laser Engraving + Enamel Color Fill (+$0.35-$0.60/pc) and request a color-fill sample ($80-$150).">100 {t('unit.pcs')} · Deep Color-Fill</button>
-                  <button type="button" class="prod-pill rfq-preset-btn" data-qty="100 - 199 pcs (Custom Logo MOQ)" data-mode="Custom Logo + Black EVA Zipper Case" data-note="We need 100 pcs with custom logo plus custom-branded Black EVA Zipper Cases (+$0.75/pc) and DDP delivery.">100 {t('unit.pcs')} + EVA Case</button>
-                </div>
                 <textarea
                   id="inquiryDetails"
                   name="inquiryDetails"
-                  rows="3"
+                  rows="2"
                   class="form-input form-textarea"
                   placeholder={t('contact.phNotes')}
                 ></textarea>
               </div>
 
-              <!-- ROW 6: Logo Artwork / Tech Pack Attachment (Optional, max 15MB) -->
-              <div class="form-group">
-                <label class="form-label" for="artworkFile">
-                  {t('contact.fileLabel')} <span class="optional-badge">{t('contact.fileOptional')}</span>
-                </label>
+              <!-- COLLAPSIBLE OPTIONAL DETAILS DRAWER (Progressive Disclosure) -->
+              <details id="rfqOptionalDetails" class="rfq-optional-details">
+                <summary class="rfq-optional-summary">
+                  + Optional: Add Name, Company, Country, Multi-SKU List or Logo File
+                </summary>
+                <div class="rfq-optional-body">
+                  <div class="form-row">
+                    <div class="form-group half">
+                      <label class="form-label" for="fullName">
+                        {t('contact.fullName')} <span class="optional-badge">{t('contact.optional')}</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        class="form-input"
+                        placeholder={t('contact.phName')}
+                      />
+                    </div>
 
-                <div class="file-dropzone" id="fileDropzone" tabindex="0" role="button" aria-label={t('contact.fileLabel')}>
-                  <input
-                    type="file"
-                    id="artworkFile"
-                    name="artworkFile"
-                    class="file-input-hidden"
-                    accept=".ai,.eps,.pdf,.svg,.cdr,.psd,.png,.jpg,.jpeg,.webp,.zip,.rar,.7z"
-                  />
-                  <div class="dropzone-empty" id="dropzoneEmpty">
-                    <svg class="upload-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                      <polyline points="17 8 12 3 7 8"></polyline>
-                      <line x1="12" y1="3" x2="12" y2="15"></line>
-                    </svg>
-                    <span class="dropzone-text">{t('contact.fileHint')}</span>
+                    <div class="form-group half">
+                      <label class="form-label" for="companyName">
+                        {t('contact.company')} <span class="optional-badge">{t('contact.optional')}</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="companyName"
+                        name="companyName"
+                        class="form-input"
+                        placeholder={t('contact.phCompany')}
+                      />
+                    </div>
                   </div>
 
-                  <div class="dropzone-selected hidden" id="dropzoneSelected">
-                    <div class="selected-file-info">
-                      <span class="file-type-icon">📎</span>
-                      <div class="file-meta">
-                        <span class="file-label-prefix">{t('contact.fileSelected')}</span>
-                        <span class="file-name" id="selectedFileName"></span>
-                        <span class="file-size" id="selectedFileSize"></span>
+                  <div class="form-group">
+                    <label class="form-label" for="destinationCountry">
+                      {t('contact.country')} <span class="optional-badge">{t('contact.optional')}</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="destinationCountry"
+                      name="destinationCountry"
+                      class="form-input"
+                      placeholder={t('contact.phCountry')}
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="rfqAddSkuSelect">
+                      {microHooks.addSkuPlaceholder} <span class="optional-badge">{t('contact.optional')}</span>
+                    </label>
+                    <div id="rfqAddSkuBar" class="rfq-add-bar">
+                      <select id="rfqAddSkuSelect" class="rfq-add-select" aria-label={microHooks.addSkuPlaceholder}>
+                        <option value="">{microHooks.addSkuPlaceholder}</option>
+                        {allProducts.map((p) => (
+                          <option
+                            value={p.data.skuDisplay}
+                            data-title={localizeTitle(p.data.title, currentLang)}
+                            data-price={p.data.tier500 || p.data.tier50 || ''}
+                          >
+                            {`${p.data.skuDisplay} — ${localizeTitle(p.data.title, currentLang)}`}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        type="number"
+                        id="rfqAddSkuQty"
+                        class="rfq-add-qty"
+                        min="1"
+                        step="1"
+                        value="50"
+                        aria-label={t('contact.quantity')}
+                      />
+                      <button type="button" id="rfqAddSkuBtn" class="rfq-add-btn">
+                        {microHooks.addSkuBtn}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="artworkFile">
+                      {t('contact.fileLabel')} <span class="optional-badge">{t('contact.fileOptional')}</span>
+                    </label>
+
+                    <div class="file-dropzone" id="fileDropzone" tabindex="0" role="button" aria-label={t('contact.fileLabel')}>
+                      <input
+                        type="file"
+                        id="artworkFile"
+                        name="artworkFile"
+                        class="file-input-hidden"
+                        accept=".ai,.eps,.pdf,.svg,.cdr,.psd,.png,.jpg,.jpeg,.webp,.zip,.rar,.7z"
+                      />
+                      <div class="dropzone-empty" id="dropzoneEmpty">
+                        <svg class="upload-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                          <polyline points="17 8 12 3 7 8"></polyline>
+                          <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span class="dropzone-text">{t('contact.fileHint')}</span>
+                      </div>
+
+                      <div class="dropzone-selected hidden" id="dropzoneSelected">
+                        <div class="selected-file-info">
+                          <span class="file-type-icon">📎</span>
+                          <div class="file-meta">
+                            <span class="file-label-prefix">{t('contact.fileSelected')}</span>
+                            <span class="file-name" id="selectedFileName"></span>
+                            <span class="file-size" id="selectedFileSize"></span>
+                          </div>
+                        </div>
+                        <button type="button" class="btn-remove-file" id="btnRemoveFile" title={t('contact.fileRemove')}>
+                          ✕
+                        </button>
                       </div>
                     </div>
-                    <button type="button" class="btn-remove-file" id="btnRemoveFile" title={t('contact.fileRemove')}>
-                      ✕
-                    </button>
+
+                    <div class="file-error-msg hidden" id="fileErrorMsg"></div>
                   </div>
                 </div>
-
-                <div class="file-error-msg hidden" id="fileErrorMsg"></div>
-              </div>
+              </details>
 
               <!-- Cloudflare Turnstile Anti-Bot Widget -->
               <div id="turnstileWidgetContainer" class="turnstile-widget-wrap" data-build-sitekey={turnstileSiteKey}>
@@ -838,6 +841,7 @@ const CONTACT_META_DESC_MAP: Record<string, string> = {
       function renderRfqLineItems() {
         if (!rfqLineListEl || !rfqLineSummaryEl) return;
         if (rfqLineItems.length === 0) {
+          if (rfqLineBox) rfqLineBox.hidden = true;
           rfqLineListEl.hidden = true;
           rfqLineListEl.innerHTML = '';
           rfqLineSummaryEl.hidden = true;
@@ -849,6 +853,7 @@ const CONTACT_META_DESC_MAP: Record<string, string> = {
           return;
         }
 
+        if (rfqLineBox) rfqLineBox.hidden = false;
         rfqLineListEl.hidden = false;
         rfqLineSummaryEl.hidden = false;
         rfqLineListEl.innerHTML = '';
@@ -1001,6 +1006,10 @@ const CONTACT_META_DESC_MAP: Record<string, string> = {
       if (rfqLineItems.length > 0) {
         renderRfqLineItems();
       }
+      var optionalDetailsEl = document.getElementById('rfqOptionalDetails');
+      if (optionalDetailsEl && (skuParam || rfqLineItems.length > 0)) {
+        optionalDetailsEl.open = true;
+      }
 
       var shouldJumpToForm = false;
       try {
@@ -1141,32 +1150,26 @@ const CONTACT_META_DESC_MAP: Record<string, string> = {
 
     pills.forEach(function (pill) {
       pill.addEventListener('click', function () {
-        if (pill.classList.contains('rfq-preset-btn')) {
-          var presetQty = pill.getAttribute('data-qty') || '';
-          var presetMode = pill.getAttribute('data-mode') || '';
-          var presetNote = pill.getAttribute('data-note') || '';
-          var qtyEl = document.getElementById('estimatedQuantity');
-          var detailsEl = document.getElementById('inquiryDetails');
-          if (presetQty && qtyEl) qtyEl.value = presetQty;
-          if (presetMode && brandingSelect) brandingSelect.value = presetMode;
-          if (presetNote && detailsEl) detailsEl.value = presetNote;
-          if (productInput && !productInput.value.trim()) {
-            productInput.value = 'All 140 Ready Molds (Full Catalog & Price List)';
-          }
-          if (typeof window.gtag === 'function') {
-            window.gtag('event', 'rfq_preset_click', { preset_mode: presetMode, preset_qty: presetQty });
-          }
-          return;
-        }
+        markFormStarted();
         var name = pill.getAttribute('data-name') || '';
-        if (!name || !productInput) return;
-        var curr = productInput.value.trim();
-        if (curr.indexOf(name) === -1) {
-          productInput.value = curr ? curr + ', ' + name : name;
+        var pillQty = pill.getAttribute('data-qty') || '';
+        var pillMode = pill.getAttribute('data-mode') || '';
+        var qtyEl = document.getElementById('estimatedQuantity');
+        if (pillQty && qtyEl) qtyEl.value = pillQty;
+        if (pillMode && brandingSelect) brandingSelect.value = pillMode;
+        if (name && productInput) {
+          var curr = productInput.value.trim();
+          if (curr.indexOf(name) === -1) {
+            productInput.value = curr ? curr + ', ' + name : name;
+          }
         }
         pill.classList.toggle('active');
+        var emailFocusEl = document.getElementById('workEmail');
+        if (emailFocusEl && !emailFocusEl.value.trim()) {
+          emailFocusEl.focus({ preventScroll: true });
+        }
         if (typeof window.gtag === 'function') {
-          window.gtag('event', 'rfq_pill_select', { category_name: name });
+          window.gtag('event', 'rfq_pill_select', { category_name: name || pillQty });
         }
       });
     });
@@ -1945,6 +1948,43 @@ const CONTACT_META_DESC_MAP: Record<string, string> = {
     background: #e0f2fe;
     border-color: #38bdf8;
     color: #0369a1;
+  }
+
+  /* Collapsible Optional Details Drawer */
+  .rfq-optional-details {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+  }
+
+  .rfq-optional-summary {
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0f172a;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+
+  .rfq-optional-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .rfq-optional-details[open] .rfq-optional-summary {
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid #e2e8f0;
+    color: #0369a1;
+  }
+
+  .rfq-optional-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
   }
 
   /* File Upload Dropzone */

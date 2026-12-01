@@ -75,7 +75,7 @@ export const COLLECTIONS: CollectionMeta[] = [
       },
       {
         question: 'How are magnetic fidget sliders packaged for Amazon FBA and retail distribution?',
-        answer: 'Each slider is individually sealed in an anti-oxidation vacuum pouch ($0.00 included). Optional upgrades include stock-mold black EVA zipper cases (+$0.75+, MOQ 100), custom rigid gift boxes (+$1.45+, MOQ 500), and Made-to-Order window tin boxes (MOQ 1,000+), with free Amazon FNSKU barcode labeling.'
+        answer: 'Each slider is individually sealed in an anti-oxidation vacuum pouch ($0.00 included). Optional upgrades include stock-mold black EVA zipper cases (+$0.75+, MOQ 100), custom rigid gift boxes (+$1.45+, MOQ 500), and Made-to-Order window tin boxes (MOQ 1,000+), with optional buyer-supplied Amazon FNSKU barcode & 14+ warning labeling support.'
       },
       {
         question: 'How are magnetic sliders shipped internationally by air courier (DHL/FedEx/UPS)?',

@@ -2,12 +2,12 @@
 title: "N35 vs. N45 vs. N52 Neodymium Magnets in Metal Fidget Sliders: Tactile Force & Acoustic Guide"
 slug: "n35-vs-n52-neodymium-magnet-haptic-feel-guide"
 publishDate: "2026-10-15"
-updatedDate: "2026-11-30"
+updatedDate: "2026-12-01"
 author: "FidgetSupply Engineering Team"
 category: "Magnetics & Tactile Engineering"
 summary: "An engineering comparison of N30, N35, N40, N45, N50, N52, and N54 NdFeB rare-earth magnets across 140 metal fidget molds—measuring pull force, acoustic decibels, PTFE wear, and wholesale cost impact."
-metaTitle: "N35 vs N45 vs N52 Magnets: Pull Force & Gauss Chart"
-metaDescription: "N35 vs N45 vs N52 neodymium magnets compared: N52 is +48.6% stronger than N35 (14,500 vs 12,100 Gauss). Pull-force table & haptic slider guide."
+metaTitle: "N52 vs N35 & N45 Magnets: Pull Force & Gauss Chart"
+metaDescription: "N52 vs N35 & N45 vs N52 neodymium magnets: N52 is +48.6% stronger than N35 (14,500 vs 12,100 Gauss) & +15.6% over N45. Pull-force chart & slider guide."
 featuredImage: "/images/insights/n35-vs-n52-magnets-hero.webp"
 readTime: "12 min read"
 tags: ["Neodymium Magnets", "N35 vs N52", "Haptic Sliders", "Magnetics Engineering"]
@@ -16,7 +16,7 @@ relatedSkus: ["FS-001", "FS-047", "FS-125", "FS-128", "FS-150"]
 
 <h2 id="why-magnet-grade-dictates-perceived-value">1. Why NdFeB Magnet Grade Dictates 80% of a Fidget Slider's Tactile Quality</h2>
 
-<p><strong>Direct Answer (Which is Stronger, N35, N45, or N52 Magnet? N35 vs N45 Magnet &amp; N35 vs N52):</strong> When comparing <strong>N35 vs N45 magnet</strong> or <strong>neodymium magnet N52 vs N35</strong> (<strong>N35 magnet vs N52</strong>), sintered <strong>N45 magnets</strong> (45 MGOe, 13,500 Gauss) are <strong>+28.6% stronger than N35 magnets</strong> (35 MGOe, 12,100 Gauss), while <strong>N52 magnets</strong> (52 MGOe, 14,500 Gauss) are <strong>+48.6% stronger than N35</strong> and <strong>+15.6% stronger than N45</strong>. In metal fidget engineering, N35–N40 magnets suit low-friction mechanical track sliders (<a href="/products/poker-king-magnetic-slider">FS-001</a>, $3.18+), N45 magnets drive resonant <a href="/collections/tuning-fork-fidget-sliders">tuning fork sliders</a> (<a href="/products/compact-20-magnet-acoustic-tuning-fork-slider">FS-150</a>, $10.19+), and high-flux N52–N54 magnets lock free-floating PTFE unlimited sliders (<a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a>, $5.94+).</p>
+<p><strong>Direct Answer (N52 vs N35 &amp; N45 vs N52 Magnets — Which Is Stronger?):</strong> Comparing <strong>N52 vs N35 magnets</strong> and <strong>N45 vs N52 neodymium magnets</strong>, sintered <strong>N52 magnets</strong> (52 MGOe, 14,500 Gauss) are <strong>+48.6% stronger than N35</strong> (35 MGOe, 12,100 Gauss) and <strong>+15.6% stronger than N45</strong> (45 MGOe, 13,500 Gauss), while N45 delivers +28.6% more energy density than N35. In metal fidget engineering, N35–N40 magnets suit low-friction mechanical track sliders (<a href="/products/poker-king-magnetic-slider">FS-001</a>, $3.18+), N45 magnets drive resonant <a href="/collections/tuning-fork-fidget-sliders">tuning fork sliders</a> (<a href="/products/compact-20-magnet-acoustic-tuning-fork-slider">FS-150</a>, $10.19+), and high-flux N52–N54 magnets lock free-floating PTFE unlimited sliders (<a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a>, $5.94+).</p>
 
 When wholesale buyers evaluate a metal magnetic slider, the exterior casting or CNC finish creates the first visual impression. However, the **sintered NdFeB (Neodymium-Iron-Boron) magnet array** determines whether end-users leave a 5-star review or return the product as *"mushy and weak."*
 
