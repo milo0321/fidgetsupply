@@ -180,7 +180,17 @@ const pageDescription = COMPLIANCE_META_DESC_MAP[currentLang] || COMPLIANCE_META
     <form class="inline-quick-sheet-form" data-inline-sku="16 CFR 1262 / RoHS 3 / IATA PI-953 Compliance Pack & 140-SKU Price Sheet" novalidate>
       <div class="inline-qrfq-text">
         <strong>{microHooks.getFullSheetPdf}</strong>
-        <span>{microHooks.mixMoqBadge}</span>
+        <span>
+          {microHooks.mixMoqBadge} ·{' '}
+          <a
+            class="inline-qrfq-wa-link"
+            href="https://wa.me/8618750126315?text=Hello%20FidgetSupply%2C%20please%20send%20me%20your%20CPSC%2016%20CFR%201262%20%2F%20RoHS%20compliance%20pack%20%26%20140-SKU%20price%20sheet."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 WhatsApp {t('nav.requestQuote')} →
+          </a>
+        </span>
       </div>
       <div class="inline-qrfq-controls">
         <input

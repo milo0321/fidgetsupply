@@ -262,7 +262,17 @@ const breadcrumbSchema = {
           <form id="calc-sheet-form" class="inline-quick-sheet-form calc-embedded-form" data-inline-sku="Cost Calculator Quote: Core Slider | 200 pcs | 50W Laser | EVA Case ($4.50/pc EXW)" novalidate>
             <div class="inline-qrfq-text">
               <strong>{microHooks.getFullSheetPdf}</strong>
-              <span>{copy.summary.formSubtext}</span>
+              <span>
+                {copy.summary.formSubtext} ·{' '}
+                <a
+                  class="inline-qrfq-wa-link"
+                  href="https://wa.me/8618750126315?text=Hello%20FidgetSupply%2C%20I%20am%20calculating%20landed%20import%20costs%20and%20would%20like%20a%20factory%20EXW%20%2B%20DDP%20freight%20quote."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  💬 WhatsApp {t('nav.requestQuote')} →
+                </a>
+              </span>
             </div>
             <div class="inline-qrfq-controls">
               <input

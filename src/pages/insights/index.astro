@@ -197,7 +197,17 @@ const pageDescription = INSIGHTS_META_DESC_MAP[currentLang] || INSIGHTS_META_DES
     <form class="inline-quick-sheet-form" data-inline-sku="All 140 Ready Metal Molds (Insights Hub · Full Price Sheet & 1-Pc Sample)" novalidate>
       <div class="inline-qrfq-text">
         <strong>{microHooks.getFullSheetPdf}</strong>
-        <span>{microHooks.mixMoqBadge}</span>
+        <span>
+          {microHooks.mixMoqBadge} ·{' '}
+          <a
+            class="inline-qrfq-wa-link"
+            href="https://wa.me/8618750126315?text=Hello%20FidgetSupply%2C%20I%20am%20reading%20your%20Engineering%20%26%20Sourcing%20Guides%20and%20would%20like%20the%20140-SKU%20Price%20Sheet%20%26%201-Pc%20Sample%20details."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 WhatsApp {t('nav.requestQuote')} →
+          </a>
+        </span>
       </div>
       <div class="inline-qrfq-controls">
         <input
