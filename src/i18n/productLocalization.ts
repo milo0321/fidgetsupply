@@ -1284,7 +1284,7 @@ const EDITORIAL_COPY: Record<SupportedLanguage, EditorialCopy> = {
   en: {
     secTitle: (sku, title) => `${sku} ${title} — Mechanical Architecture, Logo Customization & Packaging Guide`,
     p1: (sku, title, mat, size, weight, rowId) =>
-      `Manufactured on our mature ready-to-use production mold #${rowId} ($0.00 tooling investment), the ${sku} ${title} is built from ${mat} with precision outer dimensions of ${size} and a calibrated hand-feel weight of ${weight}. Every unit is assembled and inspected at our Fuzhou Industrial Zone export hub prior to international dispatch.`,
+      `Manufactured on our mature ready-to-use production mold #${rowId} ($0.00 tooling investment), the ${sku} ${title} is built from ${mat} with precision outer dimensions of ${size} and a calibrated hand-feel weight of ${weight}. Every unit is assembled and inspected at our Fuzhou, Fujian, China export hub prior to international dispatch.`,
     h3Mech: '1. Internal Haptic & Acoustic Mechanism Calibration',
     pMech: (mag, acc, colors) =>
       `The internal drive system integrates ${mag} paired with ${acc}. All neodymium magnet pockets and bearing seats are mechanically locked and bonded with industrial structural epoxy (>22 MPa shear strength) to guarantee zero magnet detachment under US CPSC 16 CFR Part 1262 drop tests. Standard factory surface finishes include ${colors}.`,
@@ -1578,7 +1578,7 @@ const EDITORIAL_COPY: Record<SupportedLanguage, EditorialCopy> = {
   ja: {
     secTitle: (sku, title) => `${sku} ${title} — 内部機構設計・カスタムロゴ名入れ・OEMパッケージ仕様ガイド`,
     p1: (sku, title, mat, size, weight, rowId) =>
-      `当社の既存量産金型 #${rowId}（初期金型代 $0.00）を使用して製造される「${sku} ${title}」は、${mat}を採用し、外寸 ${size}・単体重量 ${weight} に精密設計されています。全製品が福州工業区輸出ハブにて出荷前検品を経て世界各国へDDP発送されます。`,
+      `当社の既存量産金型 #${rowId}（初期金型代 $0.00）を使用して製造される「${sku} ${title}」は、${mat}を採用し、外寸 ${size}・単体重量 ${weight} に精密設計されています。全製品が中国福建省福州市にて出荷前検品を経て世界各国へDDP発送されます。`,
     h3Mech: '1. 内部ハプティック（触覚）＆音響機構のキャリブレーション',
     pMech: (mag, acc, colors) =>
       `内部駆動系には ${mag} と ${acc} を搭載。すべてのネオジム磁石ポケットおよびベアリング座面は機械的ロックと工業用構造エポキシ接着剤（せん断強度 >22 MPa）で二重固定され、米国 CPSC 16 CFR Part 1262 落下試験および EU RoHS/REACH 基準をクリアしています。標準表面仕上げ：${colors}。`,
@@ -2123,7 +2123,7 @@ const FAQ_BUILDERS: Partial<Record<SupportedLanguage, FaqBuilder>> = {
     },
     {
       question: `${sku} の量産納期とDDP（関税込）配送スケジュールはどのくらいですか？`,
-      answer: `量産は無地在庫（50個〜）が 3〜5営業日、カスタムロゴ注文（100個〜）が 10〜15営業日で出荷されます。福州工業区ハブよりDDP航空便（5〜7日）またはDDP船便（20〜28日）でお届けします。`
+      answer: `量産は無地在庫（50個〜）が 3〜5営業日、カスタムロゴ注文（100個〜）が 10〜15営業日で出荷されます。中国福建省福州市よりDDP航空便（5〜7日）またはDDP船便（20〜28日）でお届けします。`
     },
     {
       question: `${sku} の大口注文にはどのような品質検査（QC）と予備パーツが含まれますか？`,

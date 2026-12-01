@@ -130,7 +130,7 @@ When listing metal EDC products on Amazon US, UK, or EU, proper age-grading and 
 
 <h2 id="step-by-step-abuse-test-verification">5. Step-by-Step CPSC 16 CFR 1262 Abuse Test Protocol at Our Fuzhou QC Lab</h2>
 
-<p>Before any bulk production lot leaves our Fuzhou Industrial Zone Export Hub, our quality assurance engineers execute a four-stage mechanical and thermal stress audit modeled directly on <strong>16 CFR Part 1262</strong> and <strong>16 CFR 1500.53</strong> abuse testing:</p>
+<p>Before any bulk production lot leaves our Fuzhou, Fujian, China Export Hub, our quality assurance engineers execute a four-stage mechanical and thermal stress audit modeled directly on <strong>16 CFR Part 1262</strong> and <strong>16 CFR 1500.53</strong> abuse testing:</p>
 
 <ol>
   <li><strong>Stage 1 — 48-Hour Thermal Shock Conditioning:</strong> Random sample units from <a href="/collections/magnetic-fidget-sliders">Magnetic Sliders</a>, <a href="/collections/haptic-fidget-coins">Haptic Coins</a>, and <a href="/collections/edc-gourds-hand-pieces">EDC Gourds</a> are cycled between <strong>-20°C (-4°F)</strong> and <strong>+80°C (+176°F)</strong> to verify that differential thermal expansion between metal shells and NdFeB magnets never weakens the structural epoxy bond.</li>

@@ -167,7 +167,7 @@ Follow our 3-stage risk-controlled scaling path across all <a href="/collections
 
 <h2 id="master-carton-consolidation-ddp-shipping-and-fba-prep">5. Master-Carton Consolidation, Door-to-Door DDP Freight &amp; Amazon FNSKU Custom Packaging / Retail Barcode Prep</h2>
 
-One of the biggest hidden costs for small-batch importers is paying separate minimum shipping fees to three different trading vendors. When you order a multi-SKU Starter Pack Assortment from FidgetSupply, all 3 to 5 SKUs are consolidated, inspected, and packed under one roof at our **Fuzhou Industrial Zone Export Hub**:
+One of the biggest hidden costs for small-batch importers is paying separate minimum shipping fees to three different trading vendors. When you order a multi-SKU Starter Pack Assortment from FidgetSupply, all 3 to 5 SKUs are consolidated, inspected, and packed under one roof at our **Fuzhou, Fujian, China Export Hub**:
 
 <ul>
   <li><strong>Single-Carton DDP Air Express Consolidation (Saves 28%–35% on Freight):</strong> Instead of paying three separate DHL/FedEx base charges, your 150-unit (3-SKU, ~11.5 kg gross) or 250-unit (5-SKU, ~19.8 kg gross) starter pack ships in a single IATA PI-953 magnetically shielded export carton—bringing average door-to-door customs-cleared DDP air shipping down to <strong>$0.65–$0.92 USD per unit</strong> to the US, EU, UK, Canada, and Australia.</li>
