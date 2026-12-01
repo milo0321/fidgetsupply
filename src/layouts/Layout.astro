@@ -613,6 +613,11 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
               var journeySnapshot = typeof window.getRxBrowsingJourneySnapshot === 'function' ? window.getRxBrowsingJourneySnapshot() : [];
 
               if (typeof window.gtag === 'function') {
+                window.gtag('event', 'whatsapp_click', {
+                  event_category: 'conversion_intent',
+                  trigger_source: opts.triggerSource || 'WhatsApp Direct Click',
+                  page_path: window.location.pathname
+                });
                 window.gtag('event', 'generate_lead', {
                   event_category: 'engagement',
                   event_label: 'whatsapp_chat_initiated',
@@ -1002,7 +1007,7 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
         var rfqStartSent = false;
         document.addEventListener('focusin', function (e) {
           if (rfqStartSent) return;
-          var inp = e.target && e.target.closest ? e.target.closest('.inline-qrfq-input, #contact-form input, #contact-form textarea, #contact-form select') : null;
+          var inp = e.target && e.target.closest ? e.target.closest('.inline-qrfq-input, #rfqForm input, #rfqForm textarea, #rfqForm select, #contact-form input, #contact-form textarea, #contact-form select') : null;
           if (!inp) return;
           rfqStartSent = true;
           try {
@@ -1103,10 +1108,10 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
           var elapsedSec = (Date.now() - enterTs) / 1000;
           var totalSessionSec = (baseCumMs + (Date.now() - enterTs)) / 1000;
           var isDesktop = window.innerWidth > 768;
-          if (isDesktop && ((elapsedSec >= 20 && maxScrollPct >= 25) || (totalSessionSec >= 24 && pageViewsCount >= 2))) {
-            showProactive(pageViewsCount >= 2 ? 'desktop_multipages_24s' : 'desktop_20s_scroll25');
-          } else if (!isDesktop && ((elapsedSec >= 28 && maxScrollPct >= 45) || (totalSessionSec >= 32 && pageViewsCount >= 2))) {
-            showProactive(pageViewsCount >= 2 ? 'mobile_multipages_32s' : 'mobile_28s_scroll45');
+          if (isDesktop && ((elapsedSec >= 35 && maxScrollPct >= 40) || (totalSessionSec >= 40 && pageViewsCount >= 2))) {
+            showProactive(pageViewsCount >= 2 ? 'desktop_multipages_40s' : 'desktop_35s_scroll40');
+          } else if (!isDesktop && ((elapsedSec >= 40 && maxScrollPct >= 55) || (totalSessionSec >= 45 && pageViewsCount >= 2))) {
+            showProactive(pageViewsCount >= 2 ? 'mobile_multipages_45s' : 'mobile_40s_scroll55');
           }
         }
 
@@ -1115,9 +1120,9 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
           evaluateDwellTrigger();
         }, { passive: true });
 
-        setTimeout(evaluateDwellTrigger, 6500);
-        setTimeout(evaluateDwellTrigger, 20200);
-        setTimeout(evaluateDwellTrigger, 28200);
+        setTimeout(evaluateDwellTrigger, 10500);
+        setTimeout(evaluateDwellTrigger, 35200);
+        setTimeout(evaluateDwellTrigger, 40200);
 
         document.addEventListener('mouseleave', function (e) {
           if (triggered || window.innerWidth <= 768) return;

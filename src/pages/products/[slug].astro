@@ -52,6 +52,15 @@ const t = useTranslations(currentLang);
 const microHooks = getMicroHookLabels(currentLang);
 const lp = localizeProduct(p, currentLang);
 const rfqBaseUrl = getLocalizedPath('/contact', currentLang);
+const defaultVariant = lp.variants && lp.variants.length > 0 ? lp.variants[0] : null;
+const defaultSku = defaultVariant ? defaultVariant.sku : p.sku;
+const defaultTier50 = defaultVariant ? defaultVariant.tier50 : p.tier50;
+const defaultTier200 = defaultVariant ? defaultVariant.tier200 : p.tier200;
+const defaultTier500 = defaultVariant ? defaultVariant.tier500 : p.tier500;
+const isHighTicket = parseFloat(defaultTier50) >= 25;
+const defaultCalcQty = isHighTicket ? 1 : 50;
+const defaultCalcTotalStr = `$${(parseFloat(defaultTier50) * defaultCalcQty).toFixed(2)} USD`;
+const defaultModeLabel = isHighTicket ? 'Sample / Prototype Evaluation' : 'Blank Stock (MOQ 50 pcs)';
 
 const allImages = p.galleryImages && p.galleryImages.length > 0 ? p.galleryImages : [p.featuredImage];
 
@@ -368,12 +377,12 @@ const breadcrumbSchema = {
           </div>
 
           <!-- Instant Ready-Mold Light Customization Quote Calculator -->
-          <div class="instant-calc-bar" id="pdp-instant-calc" data-base50={p.tier50} data-base200={p.tier200} data-base500={p.tier500}>
+          <div class="instant-calc-bar" id="pdp-instant-calc" data-base50={defaultTier50} data-base200={defaultTier200} data-base500={defaultTier500}>
             <div class="calc-qty-row">
               <span class="calc-qty-label">{t('contact.quantity')}:</span>
               <div class="calc-qty-chips" role="group" aria-label={t('contact.quantity')}>
-                <button type="button" class="calc-qty-chip chip-sample" data-qty="1">{microHooks.sample1Pc}</button>
-                <button type="button" class="calc-qty-chip active" data-qty="50">50 {t('unit.pcs')}</button>
+                <button type="button" class:list={['calc-qty-chip', 'chip-sample', { active: isHighTicket }]} data-qty="1">{microHooks.sample1Pc}</button>
+                <button type="button" class:list={['calc-qty-chip', { active: !isHighTicket }]} data-qty="50">50 {t('unit.pcs')}</button>
                 <button type="button" class="calc-qty-chip" data-qty="100">100 {t('unit.pcs')}</button>
                 <button type="button" class="calc-qty-chip" data-qty="200">200 {t('unit.pcs')}</button>
                 <button type="button" class="calc-qty-chip" data-qty="500">500 {t('unit.pcs')}</button>
@@ -383,11 +392,11 @@ const breadcrumbSchema = {
             <div class="calc-summary-row">
               <div class="calc-unit-col">
                 <span class="calc-meta-label">{microHooks.unitPriceLabel}</span>
-                <strong class="calc-unit-val" id="calc-unit-display" data-free-proof={microHooks.freeLogoProof}>${p.tier50}<span>/{t('unit.pc')}</span></strong>
+                <strong class="calc-unit-val" id="calc-unit-display" data-free-proof={microHooks.freeLogoProof}>${defaultTier50}<span>/{t('unit.pc')}</span></strong>
               </div>
               <div class="calc-total-col">
-                <span class="calc-meta-label">{microHooks.estTotalLabel} · <span id="calc-qty-display">50</span> {t('unit.pcs')}</span>
-                <strong class="calc-total-val" id="calc-total-display">${(parseFloat(p.tier50) * 50).toFixed(2)} USD</strong>
+                <span class="calc-meta-label">{microHooks.estTotalLabel} · <span id="calc-qty-display">{defaultCalcQty}</span> {t('unit.pcs')}</span>
+                <strong class="calc-total-val" id="calc-total-display">{defaultCalcTotalStr}</strong>
               </div>
             </div>
           </div>
@@ -397,7 +406,7 @@ const breadcrumbSchema = {
         <form
           class="inline-quick-sheet-form pdp-direct-lead-box"
           id="pdp-inline-lead-form"
-          data-inline-sku={`${p.sku} (${lp.title}) — 50 pcs Blank Stock`}
+          data-inline-sku={`${defaultSku} (${lp.title}) — ${isHighTicket ? '1-Pc Paid Evaluation Sample' : '50 pcs Blank Stock'}`}
           novalidate
         >
           <div class="pdp-direct-input-row">
@@ -409,7 +418,7 @@ const breadcrumbSchema = {
               aria-label={microHooks.pdpInputPlaceholder}
             />
             <button type="submit" class="inline-qrfq-btn pdp-direct-submit" id="pdp-direct-submit-btn">
-              {microHooks.pdpDirectSendBtn} ({p.sku})
+              {microHooks.pdpDirectSendBtn} ({defaultSku})
             </button>
           </div>
           <span class="inline-qrfq-status pdp-direct-status" hidden>{microHooks.pdpSentConfirm}</span>
@@ -419,9 +428,9 @@ const breadcrumbSchema = {
               <button
                 type="button"
                 class="pdp-shortlist-btn shortlist-toggle-btn"
-                data-shortlist-sku={p.sku}
+                data-shortlist-sku={defaultSku}
                 data-shortlist-title={lp.title}
-                data-shortlist-price={p.tier500}
+                data-shortlist-price={defaultTier500}
                 data-label-add={microHooks.addShortlist}
                 data-label-added={microHooks.inShortlist}
                 aria-pressed="false"
@@ -430,7 +439,7 @@ const breadcrumbSchema = {
               </button>
               <a
                 id="pdp-main-wa-btn"
-                href={`https://wa.me/8618750126315?text=${encodeURIComponent(`Hello FidgetSupply, I would like the quote for 50 pcs of ${p.sku} (${lp.title}) or a 1-pc paid evaluation sample.`)}`}
+                href={`https://wa.me/8618750126315?text=${encodeURIComponent(isHighTicket ? `Hello FidgetSupply, I would like to order a 1-pc evaluation sample of ${defaultSku} (${lp.title}) at $${defaultTier50} USD + shipping.` : `Hello FidgetSupply, I would like the quote for 50 pcs of ${defaultSku} (${lp.title}) or a 1-pc paid evaluation sample.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-qrfq-wa-link"
@@ -440,9 +449,9 @@ const breadcrumbSchema = {
               <a
                 id="pdp-rfq-btn"
                 data-rfq-base={rfqBaseUrl}
-                data-rfq-sku={p.sku}
-                data-rfq-mode="Blank Stock (MOQ 50 pcs)"
-                data-rfq-qty="50"
+                data-rfq-sku={defaultSku}
+                data-rfq-mode={defaultModeLabel}
+                data-rfq-qty={String(defaultCalcQty)}
                 href={rfqBaseUrl}
                 class="pdp-full-form-link"
               >
@@ -635,13 +644,13 @@ const breadcrumbSchema = {
   <!-- Mobile Fixed Bottom Instant Conversion Bar -->
   <div class="pdp-mobile-sticky-bar" role="region" aria-label={t('pdp.requestQuote')}>
     <div class="sticky-sku-col">
-      <strong class="sticky-sku-code" id="sticky-sku-code">{p.skuDisplay}</strong>
-      <span class="sticky-sku-price" id="sticky-sku-price">${p.tier500} – ${p.tier50} · MOQ 50</span>
+      <strong class="sticky-sku-code" id="sticky-sku-code">{defaultSku}</strong>
+      <span class="sticky-sku-price" id="sticky-sku-price">${defaultTier500} – ${defaultTier50} · {isHighTicket ? '1-Pc Sample' : 'MOQ 50'}</span>
     </div>
     <div class="sticky-action-col">
       <a
         id="pdp-sticky-wa-btn"
-        href={`https://wa.me/8618750126315?text=${encodeURIComponent(`Hello FidgetSupply, I would like wholesale pricing & sample info for ${p.sku} (${p.title}).`)}`}
+        href={`https://wa.me/8618750126315?text=${encodeURIComponent(isHighTicket ? `Hello FidgetSupply, I would like to order a 1-pc evaluation sample of ${defaultSku} (${p.title}) at $${defaultTier50} USD + shipping.` : `Hello FidgetSupply, I would like wholesale pricing & sample info for ${defaultSku} (${p.title}).`)}`}
         target="_blank"
         rel="noopener noreferrer"
         class="btn-sticky-wa"
@@ -652,9 +661,9 @@ const breadcrumbSchema = {
       <a
         id="pdp-sticky-rfq-btn"
         data-rfq-base={rfqBaseUrl}
-        data-rfq-sku={p.sku}
-        data-rfq-mode="Blank Stock (MOQ 50 pcs)"
-        data-rfq-qty="50"
+        data-rfq-sku={defaultSku}
+        data-rfq-mode={defaultModeLabel}
+        data-rfq-qty={String(defaultCalcQty)}
         href={rfqBaseUrl}
         class="btn-sticky-rfq"
       >
@@ -679,7 +688,7 @@ const breadcrumbSchema = {
     });
 
     // Multi-material variant switching
-    let currentSku = (document.getElementById('display-sku')?.textContent || '').replace('SKU:', '').trim().split('/')[0].trim();
+    let currentSku = document.getElementById('pdp-rfq-btn')?.getAttribute('data-rfq-sku') || (document.getElementById('display-sku')?.textContent || '').replace('SKU:', '').trim().split('/')[0].trim();
     const variantBtns = document.querySelectorAll('.variant-btn');
     const price50 = document.getElementById('price-tier-50');
     const price200 = document.getElementById('price-tier-200');
@@ -697,7 +706,7 @@ const breadcrumbSchema = {
     const calcQtyEl = document.getElementById('calc-qty-display');
     const calcTotalEl = document.getElementById('calc-total-display');
     const qtyChips = document.querySelectorAll('.calc-qty-chip');
-    let currentQty = 50;
+    let currentQty = parseInt(document.querySelector('.calc-qty-chip.active')?.getAttribute('data-qty') || '50', 10) || 50;
 
     function updateRfqHref() {
       if (!rfqBtn) return;
@@ -719,18 +728,17 @@ const breadcrumbSchema = {
         const b500 = parseFloat(calcBox.getAttribute('data-base500') || '0');
         const basePrice = currentQty >= 500 ? b500 : currentQty >= 200 ? b200 : b50;
         const unitTotal = basePrice + addon;
-        const subtotal = currentQty === 1 ? Math.max(unitTotal, 50) : unitTotal * currentQty;
+        const subtotal = currentQty === 1 ? basePrice : unitTotal * currentQty;
         if (calcUnitEl) {
           const unitSuffix = calcUnitEl.getAttribute('data-unit-suffix') || calcUnitEl.querySelector('span')?.outerHTML || '<span>/pc</span>';
           if (!calcUnitEl.getAttribute('data-unit-suffix')) {
             calcUnitEl.setAttribute('data-unit-suffix', unitSuffix);
           }
-          calcUnitEl.innerHTML = currentQty === 1 ? `$${basePrice.toFixed(2)} – $50<span>/pc</span>` : `$${unitTotal.toFixed(2)}${unitSuffix}`;
+          calcUnitEl.innerHTML = currentQty === 1 ? `$${basePrice.toFixed(2)}${unitSuffix}` : `$${unitTotal.toFixed(2)}${unitSuffix}`;
         }
         if (calcQtyEl) calcQtyEl.textContent = currentQty.toLocaleString();
         if (calcTotalEl) {
-          const freeProofLabel = calcUnitEl?.getAttribute('data-free-proof') || 'Free Logo Proof';
-          calcTotalEl.textContent = currentQty === 1 ? `1-Pc + ${freeProofLabel}` : `$${subtotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
+          calcTotalEl.textContent = `$${subtotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
         }
         if (stickyPriceEl) {
           stickyPriceEl.textContent = currentQty === 1 ? `1-Pc Sample (${currentSku}) · Free Logo Proof` : `$${unitTotal.toFixed(2)}/pc × ${currentQty} ($${subtotal.toFixed(0)} USD)`;
