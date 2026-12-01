@@ -246,7 +246,17 @@ const pageDescription = BRANDING_META_DESC_MAP[currentLang] || BRANDING_META_DES
     <form class="inline-quick-sheet-form" data-inline-sku="Custom Logo Branding (50W Fiber Laser / Deep Color Fill · 28 Logo-Ready Molds)" novalidate>
       <div class="inline-qrfq-text">
         <strong>{microHooks.getFullSheetPdf}</strong>
-        <span>{microHooks.mixMoqBadge}</span>
+        <span>
+          {microHooks.mixMoqBadge} ·{' '}
+          <a
+            class="inline-qrfq-wa-link"
+            href="https://wa.me/8618750126315?text=Hello%20FidgetSupply%2C%20I%20would%20like%20a%20custom%2050W%20fiber%20laser%20quote%20%26%2012h%20logo%20proof%20(MOQ%20100)."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 WhatsApp {t('nav.requestQuote')} →
+          </a>
+        </span>
       </div>
       <div class="inline-qrfq-controls">
         <input

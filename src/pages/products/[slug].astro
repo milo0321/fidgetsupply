@@ -429,6 +429,15 @@ const breadcrumbSchema = {
                 {microHooks.addShortlist}
               </button>
               <a
+                id="pdp-main-wa-btn"
+                href={`https://wa.me/8618750126315?text=${encodeURIComponent(`Hello FidgetSupply, I would like the quote for 50 pcs of ${p.sku} (${lp.title}) or a 1-pc paid evaluation sample.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-qrfq-wa-link"
+              >
+                💬 WhatsApp →
+              </a>
+              <a
                 id="pdp-rfq-btn"
                 data-rfq-base={rfqBaseUrl}
                 data-rfq-sku={p.sku}

@@ -186,7 +186,17 @@ const breadcrumbSchema = {
     <form class="inline-quick-sheet-form" data-inline-sku="Full 140-SKU Wholesale Price Sheet (Excel/PDF · 50/200/500 Tiers)" novalidate>
       <div class="inline-qrfq-text">
         <strong>{microHooks.getFullSheetPdf}</strong>
-        <span>{microHooks.mixMoqBadge}</span>
+        <span>
+          {microHooks.mixMoqBadge} ·{' '}
+          <a
+            class="inline-qrfq-wa-link"
+            href="https://wa.me/8618750126315?text=Hello%20FidgetSupply%2C%20please%20send%20me%20the%20140-SKU%20Wholesale%20Catalog%20Price%20Sheet%20(50%2F200%2F500%20tiers)."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 WhatsApp {t('nav.requestQuote')} →
+          </a>
+        </span>
       </div>
       <div class="inline-qrfq-controls">
         <input

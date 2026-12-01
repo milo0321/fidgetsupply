@@ -200,7 +200,17 @@ const pageDescription = PACKAGING_META_DESC_MAP[currentLang] || PACKAGING_META_D
     <form class="inline-quick-sheet-form" data-inline-sku="Custom Packaging (EVA Zipper Case / Window Tin Box / Rigid Gift Box + FNSKU)" novalidate>
       <div class="inline-qrfq-text">
         <strong>{microHooks.getFullSheetPdf}</strong>
-        <span>{microHooks.mixMoqBadge}</span>
+        <span>
+          {microHooks.mixMoqBadge} ·{' '}
+          <a
+            class="inline-qrfq-wa-link"
+            href="https://wa.me/8618750126315?text=Hello%20FidgetSupply%2C%20I%20would%20like%20a%20quote%20for%20custom%20EVA%20cases%20(MOQ%20100)%20%2F%20rigid%20boxes%20(MOQ%20500)%20%2F%20tin%20boxes%20(1000%2B)."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 WhatsApp {t('nav.requestQuote')} →
+          </a>
+        </span>
       </div>
       <div class="inline-qrfq-controls">
         <input

@@ -169,7 +169,17 @@ const breadcrumbSchema = {
     <form class="inline-quick-sheet-form" data-inline-sku="1-Pc Paid Evaluation Sample Request (Specify SKUs & Postal Code)" novalidate>
       <div class="inline-qrfq-text">
         <strong>{microHooks.getFullSheetPdf}</strong>
-        <span>{microHooks.mixMoqBadge}</span>
+        <span>
+          {microHooks.mixMoqBadge} ·{' '}
+          <a
+            class="inline-qrfq-wa-link"
+            href="https://wa.me/8618750126315?text=Hello%20FidgetSupply%2C%20I%20would%20like%20to%20order%201-pc%20paid%20evaluation%20samples%20%26%20request%20shipping%20to%20my%20postal%20code."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 WhatsApp {t('nav.requestQuote')} →
+          </a>
+        </span>
       </div>
       <div class="inline-qrfq-controls">
         <input
