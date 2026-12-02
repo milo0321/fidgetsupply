@@ -270,7 +270,7 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
     },
     es: {
       title: 'Imanes N35 vs. N52 y N45 (+48% Fuerza) en Sliders Fidget Metálicos: Guía',
-      summary: 'Comparativa de imanes N35 vs N52 (+48% fuerza): por qué los sliders de riel (FS-002) usan N35–N40 mientras que los sliders libres de PTFE (FS-125) requieren N50–N52.'
+      summary: 'Imanes N52 vs N45 vs N35 (+48,6% fuerza, 14.500 vs 12.100 Gauss): guía de tracción para sliders de riel (FS-002) y libres PTFE (FS-125).'
     },
     it: {
       title: 'Magneti al Neodimio N35 vs. N45 vs. N52 negli Slider Fidget in Metallo: Forza e Calibrazione Aptica',
@@ -305,8 +305,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'N45 vs N52 a N35 magnety: N52 má o +48 % vyšší tažnou sílu než N35 a +15,6 % oproti N45. Srovnání kolejnicových (FS-002) a PTFE sliderů (FS-125).'
     },
     ru: {
-      title: 'Неодимовые Магниты N35 vs. N45 vs. N52 в Металлических Слайдерах: Сила Сцепления и Тактильный Отклик',
-      summary: 'Почему рельсовые механические слайдеры (FS-002, FS-048) используют магниты N35–N40, а свободные PTFE-слайдеры (FS-125, FS-075) требуют мощных магнитов N50–N52.'
+      title: 'Неодимовые магниты N52 vs N50 и N35: сила и Гаусс',
+      summary: 'Сравнение N52 vs N50, N45 и N35: магнит N52 на +48,6% мощнее N35 (14 500 против 12 100 Гаусс). Сила для PTFE (FS-125) и рельсовых слайдеров.'
     },
     ja: {
       title: '金属フィジェットスライダーにおける N35 vs N45 vs N52 ネオジム磁石：吸着力とクリック感の設計指針',

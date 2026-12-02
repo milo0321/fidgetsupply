@@ -446,6 +446,14 @@ const breadcrumbSchema = {
               >
                 💬 WhatsApp →
               </a>
+              <button
+                type="button"
+                class="pdp-copy-email-btn"
+                data-copy-email="sales@fidgetsupply.com"
+                aria-label="Copy sales@fidgetsupply.com"
+              >
+                📋 Email
+              </button>
               <a
                 id="pdp-rfq-btn"
                 data-rfq-base={rfqBaseUrl}
@@ -1477,6 +1485,28 @@ const breadcrumbSchema = {
   }
   .pdp-shortlist-btn.is-selected:hover {
     background: #047857;
+    border-color: #34d399;
+    color: #ffffff;
+  }
+  .pdp-copy-email-btn {
+    background: rgba(56, 189, 248, 0.14);
+    color: #e0f2fe;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 0.45rem;
+    padding: 0.34rem 0.68rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .pdp-copy-email-btn:hover {
+    background: rgba(56, 189, 248, 0.28);
+    border-color: #7dd3fc;
+    color: #ffffff;
+  }
+  .pdp-copy-email-btn.is-copied {
+    background: rgba(16, 185, 129, 0.24);
     border-color: #34d399;
     color: #ffffff;
   }
