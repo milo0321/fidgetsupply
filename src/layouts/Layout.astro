@@ -336,15 +336,25 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
               {microHooks.pdpDirectSendBtn}
             </button>
           </div>
-          <a
-            id="proactive-wa-link"
-            class="proactive-wa-link"
-            href="https://wa.me/8618750126315?text=Hi%20FidgetSupply%2C%20please%20send%20me%20the%20140-SKU%20Wholesale%20Price%20Sheet%20%26%201-Pc%20Sample%20details."
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            💬 {t('contact.waBtn')} (+86 187 5012 6315) &rarr;
-          </a>
+          <div class="proactive-alt-actions">
+            <a
+              id="proactive-wa-link"
+              class="proactive-wa-link"
+              href="https://wa.me/8618750126315?text=Hi%20FidgetSupply%2C%20please%20send%20me%20the%20140-SKU%20Wholesale%20Price%20Sheet%20%26%201-Pc%20Sample%20details."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              💬 {t('contact.waBtn')} (+86 187 5012 6315) &rarr;
+            </a>
+            <button
+              type="button"
+              class="proactive-copy-email-btn"
+              data-copy-email="sales@fidgetsupply.com"
+              aria-label="Copy sales@fidgetsupply.com"
+            >
+              📋 sales@fidgetsupply.com
+            </button>
+          </div>
           <div class="inline-qrfq-status" hidden>{microHooks.pdpSentConfirm}</div>
         </form>
       </aside>
@@ -1015,6 +1025,34 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
               window.gtag('event', 'rfq_form_start', {
                 event_category: 'conversion_intent',
                 source_page: window.location.pathname
+              });
+            }
+          } catch (_) {}
+        });
+
+        document.addEventListener('click', function (e) {
+          var copyBtn = e.target && e.target.closest ? e.target.closest('[data-copy-email]') : null;
+          if (!copyBtn) return;
+          var emailAddr = copyBtn.getAttribute('data-copy-email') || 'sales@fidgetsupply.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(emailAddr).catch(function () {});
+          }
+          var origTxt = copyBtn.getAttribute('data-orig-label') || copyBtn.textContent;
+          if (!copyBtn.getAttribute('data-orig-label')) {
+            copyBtn.setAttribute('data-orig-label', origTxt || '');
+          }
+          copyBtn.textContent = '✓ Copied ' + emailAddr;
+          copyBtn.classList.add('is-copied');
+          setTimeout(function () {
+            copyBtn.textContent = copyBtn.getAttribute('data-orig-label') || ('📋 ' + emailAddr);
+            copyBtn.classList.remove('is-copied');
+          }, 2200);
+          try {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'direct_email_copy', {
+                email_address: emailAddr,
+                source_path: window.location.pathname,
+                trigger_source: 'inline_or_proactive_copy'
               });
             }
           } catch (_) {}
