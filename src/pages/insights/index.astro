@@ -17,7 +17,7 @@ const guides = (await getCollection('insights')).sort(
 const guidesHubFaqs = [
   {
     question: 'What topics are covered in the FidgetSupply Engineering & Global Sourcing Insights?',
-    answer: 'Our 44 authoritative technical and sourcing insights cover: (1) Zero-Tooling Ready-Mold Private Label SOP, (2) Custom Logo Spinners & Sliders Corporate Buyer Guide ($0.74+), (3) Top Wholesale Metal Fidget Toy Manufacturers & OEM Comparison, (4) N35 vs. N45 vs. N52 Neodymium Magnet Pull Force & Haptic Calibration, (5) Acoustic Tuning Fork Resonance Slider Engineering, and (6) US CPSC 16 CFR 1262 Magnet Safety Compliance.'
+    answer: 'Our 57 authoritative technical and sourcing insights cover: (1) Zero-Tooling Ready-Mold Private Label SOP, (2) Custom Logo Spinners & Sliders Corporate Buyer Guide ($0.74+), (3) Top Wholesale Metal Fidget Toy Manufacturers & OEM Comparison, (4) N35 vs. N45 vs. N52 Neodymium Magnet Pull Force & Haptic Calibration, (5) Acoustic Tuning Fork Resonance Slider Engineering, and (6) US CPSC 16 CFR 1262 Magnet Safety Compliance.'
   },
   {
     question: 'How do I choose between N35, N45, N52, and N54 neodymium magnets when sourcing sliders?',
@@ -33,7 +33,7 @@ const guidesHubFaqs = [
   },
   {
     question: 'How does the "Keep Ready Mold + Add Custom Logo" SOP save $3,000+ for new brands?',
-    answer: 'Opening a custom multi-cavity die-casting mold or dedicated CNC fixture typically costs $3,000–$4,500 and takes 35–45 days. By selecting from our 28 Logo-Ready existing molds and adding Fiber Laser or UV branding at 100 pcs MOQ, you launch in 7–10 days with $0 tooling investment.'
+    answer: 'Opening a custom multi-cavity die-casting mold or dedicated CNC fixture typically costs $3,000–$4,500 and takes 35–45 days. By selecting from our 28 Logo-Ready existing molds and adding 50W Fiber Laser or Deep Laser + Color Fill branding at 100 pcs MOQ, production completes in 10–15 business days with $0 tooling investment.'
   },
   {
     question: 'Which logo branding method lasts longest on everyday-carry metal surfaces?',
@@ -90,30 +90,30 @@ const insightsCollectionSchema = {
 };
 
 const INSIGHTS_META_DESC_MAP: Record<string, string> = {
-  en: '44 wholesale metal fidget engineering guides ($0.74+): N35 vs N52 magnets, custom logo spinners, starter packs, tuning fork sliders & 16 CFR 1262 safety.',
-  es: '44 guías técnicas mayoristas sobre imanes N35 vs N52, aleación de zinc vs acero CNC, sliders de diapasón, grabado láser 50W y seguridad CPSC 16 CFR 1262.',
-  de: '44 Engineering-Leitfäden zu N35- vs. N52-Magneten, Zinkdruckguss vs. CNC-Edelstahl, Stimmgabel-Slidern, 50W-Lasergravur & CPSC 16 CFR 1262 Magnetsicherheit.',
-  fr: '44 guides techniques grossistes : aimants N35 vs N52, coûts alliage de zinc vs inox CNC, sliders diapason, gravure laser 50W et conformité CPSC 16 CFR 1262.',
-  ja: 'N35対N52ネオジム磁石、亜鉛合金対CNCステンレス原価比較、音叉共鳴スライダー、50Wレーザー刻印、米国CPSC 16 CFR 1262安全基準を解説する44本の技術ガイド。',
-  ko: 'N35 대 N52 네오디뮴 자석, 아연합금 대 CNC 스테인리스 원가 비교, 극성중공 소리굽쇠 슬라이더, 50W 레이저 각인 및 CPSC 16 CFR 1262 안전 기준 44편 가이드.',
-  ar: '44 دليلاً هندسياً بالجملة حول مغناطيس N35 مقابل N52، تكلفة سبائك الزنك مقابل الفولاذ CNC، سلايدرات الشوكة الرنانة، الحفر بالليزر، وسلامة CPSC 16 CFR 1262.',
-  pt: '44 guias técnicos grossistas sobre ímanes N35 vs N52, custos de liga de zinco vs inox CNC, sliders de diapasão, gravação a laser 50W e segurança CPSC 16 CFR 1262.',
-  ru: '44 инженерных руководства оптом: магниты N35 против N52, цинковый сплав против стали ЧПУ, камертонные слайдеры, лазерная гравировка 50 Вт и CPSC 16 CFR 1262.',
-  it: '44 guide tecniche ingrosso su magneti N35 vs N52, costi lega di zinco vs acciaio inox CNC, slider a diapason, incisione laser 50W e sicurezza CPSC 16 CFR 1262.',
-  nl: '44 engineeringgidsen over N35 vs. N52 magneten, zinklegering vs. CNC RVS kosten, stemvork-sliders, 50W lasergravure en CPSC 16 CFR 1262 magneetveiligheid.',
-  pl: '44 poradniki inżynieryjne: magnesy N35 vs N52, koszty stopu cynku vs stali CNC, slidery kamertonowe, grawer laserowy 50W oraz normy CPSC 16 CFR 1262.',
-  id: '44 panduan rekayasa fidget logam grosir: magnet N35 vs N52, biaya paduan seng vs baja CNC, slider garpu tala, laser 50W & standar keamanan CPSC 16 CFR 1262.',
-  sv: '44 ingenjörsguider om N35 vs N52-magneter, zinklegering vs CNC rostfritt stål, stämgaffel-sliders, 50W lasergravyr och US CPSC 16 CFR 1262 magnetsäkerhet.',
-  no: '44 ingeniørguider om N35 vs N52-magneter, sinklegering vs CNC rustfritt stål, stemmegaffel-sliders, 50W lasergravering og US CPSC 16 CFR 1262 sikkerhet.',
-  da: '44 ingeniørguider om N35 vs N52-magneter, zinklegering vs CNC rustfrit stål, stemmegaffel-sliders, 50W lasergravering og US CPSC 16 CFR 1262 sikkerhed.',
-  fi: '44 suunnitteluopasta: N35 vs N52 -magneetit, sinkkiseos vs CNC-teräs, äänirautasliderit, 50W-laserkaiverrus ja US CPSC 16 CFR 1262 -magneettiturvallisuus.',
-  cs: '44 inženýrských průvodců: magnety N35 vs N52, zinková slitina vs CNC nerez, ladičkové slidery, 50W laserové gravírování a bezpečnost CPSC 16 CFR 1262.'
+  en: '57 wholesale metal fidget engineering guides ($0.74+): N35 vs N52 magnets, custom logo spinners, starter packs, tuning fork sliders & 16 CFR 1262 safety.',
+  es: '57 guías técnicas mayoristas sobre imanes N35 vs N52, aleación de zinc vs acero CNC, sliders de diapasón, grabado láser 50W y seguridad CPSC 16 CFR 1262.',
+  de: '57 Engineering-Leitfäden zu N35- vs. N52-Magneten, Zinkdruckguss vs. CNC-Edelstahl, Stimmgabel-Slidern, 50W-Lasergravur & CPSC 16 CFR 1262 Magnetsicherheit.',
+  fr: '57 guides techniques grossistes : aimants N35 vs N52, coûts alliage de zinc vs inox CNC, sliders diapason, gravure laser 50W et conformité CPSC 16 CFR 1262.',
+  ja: 'N35対N52ネオジム磁石、亜鉛合金対CNCステンレス原価比較、音叉共鳴スライダー、50Wレーザー刻印、米国CPSC 16 CFR 1262安全基準を解説する57本の技術ガイド。',
+  ko: 'N35 대 N52 네오디뮴 자석, 아연합금 대 CNC 스테인리스 원가 비교, 극성중공 소리굽쇠 슬라이더, 50W 레이저 각인 및 CPSC 16 CFR 1262 안전 기준 57편 가이드.',
+  ar: '57 دليلاً هندسياً بالجملة حول مغناطيس N35 مقابل N52، تكلفة سبائك الزنك مقابل الفولاذ CNC، سلايدرات الشوكة الرنانة، الحفر بالليزر، وسلامة CPSC 16 CFR 1262.',
+  pt: '57 guias técnicos grossistas sobre ímanes N35 vs N52, custos de liga de zinco vs inox CNC, sliders de diapasão, gravação a laser 50W e segurança CPSC 16 CFR 1262.',
+  ru: '57 инженерных руководства оптом: магниты N35 против N52, цинковый сплав против стали ЧПУ, камертонные слайдеры, лазерная гравировка 50 Вт и CPSC 16 CFR 1262.',
+  it: '57 guide tecniche ingrosso su magneti N35 vs N52, costi lega di zinco vs acciaio inox CNC, slider a diapason, incisione laser 50W e sicurezza CPSC 16 CFR 1262.',
+  nl: '57 engineeringgidsen over N35 vs. N52 magneten, zinklegering vs. CNC RVS kosten, stemvork-sliders, 50W lasergravure en CPSC 16 CFR 1262 magneetveiligheid.',
+  pl: '57 poradniki inżynieryjne: magnesy N35 vs N52, koszty stopu cynku vs stali CNC, slidery kamertonowe, grawer laserowy 50W oraz normy CPSC 16 CFR 1262.',
+  id: '57 panduan rekayasa fidget logam grosir: magnet N35 vs N52, biaya paduan seng vs baja CNC, slider garpu tala, laser 50W & standar keamanan CPSC 16 CFR 1262.',
+  sv: '57 ingenjörsguider om N35 vs N52-magneter, zinklegering vs CNC rostfritt stål, stämgaffel-sliders, 50W lasergravyr och US CPSC 16 CFR 1262 magnetsäkerhet.',
+  no: '57 ingeniørguider om N35 vs N52-magneter, sinklegering vs CNC rustfritt stål, stemmegaffel-sliders, 50W lasergravering og US CPSC 16 CFR 1262 sikkerhet.',
+  da: '57 ingeniørguider om N35 vs N52-magneter, zinklegering vs CNC rustfrit stål, stemmegaffel-sliders, 50W lasergravering og US CPSC 16 CFR 1262 sikkerhed.',
+  fi: '57 suunnitteluopasta: N35 vs N52 -magneetit, sinkkiseos vs CNC-teräs, äänirautasliderit, 50W-laserkaiverrus ja US CPSC 16 CFR 1262 -magneettiturvallisuus.',
+  cs: '57 inženýrských průvodců: magnety N35 vs N52, zinková slitina vs CNC nerez, ladičkové slidery, 50W laserové gravírování a bezpečnost CPSC 16 CFR 1262.'
 };
 const pageDescription = INSIGHTS_META_DESC_MAP[currentLang] || INSIGHTS_META_DESC_MAP.en;
 ---
 
 <Layout
-  title={currentLang === 'en' ? '44 Metal Fidget Engineering & Sourcing Guides ($0 Mold)' : `${t('guides.heroTitle')} (44) | FidgetSupply`}
+  title={currentLang === 'en' ? '57 Metal Fidget Engineering & Sourcing Guides ($0 Mold)' : `${t('guides.heroTitle')} (57) | FidgetSupply`}
   description={pageDescription}
   activePage="insights"
   jsonLd={[insightsCollectionSchema, faqSchema]}

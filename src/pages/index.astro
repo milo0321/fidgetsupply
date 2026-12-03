@@ -18,52 +18,35 @@ const allGuides = await getCollection('insights');
 
 const priorityGuideSlugs = [
   'top-wholesale-metal-fidget-toy-manufacturers-oem-suppliers-comparison',
-  'low-moq-wholesale-metal-fidget-starter-pack-best-selling-assortment',
-  'custom-logo-metal-fidget-spinners-sliders-corporate-promotional-guide',
-  'wholesale-metal-haptic-fidget-coins-magnetic-clicker-coins-guide',
-  'wholesale-magnetic-fidget-rings-spinner-rings-bulk-sourcing-guide',
-  'tiktok-shop-asmr-amazon-fba-shopify-metal-fidget-reseller-margin-guide',
-  '2027-corporate-vip-swag-custom-laser-metal-fidget-trends',
-  'folding-fan-pivot-sliders-magnetic-capsules-knuckle-roller-begleri-guide',
-  'retro-gamepad-arcade-piano-pea-pod-biscuit-novelty-metal-fidgets',
-  'tactical-pistol-slide-spring-sword-katana-shield-metal-edc-guide',
-  'china-metal-edc-fidget-sourcing-direct-supply-chain-vs-trading-companies',
-  'how-to-launch-private-label-metal-edc-fidget-brand-zero-mold-tooling'
+  'folding-hub-spinner-mechanical-fidget-gun-customs-wholesale-guide',
+  'umburry-haptic-coin-vs-factory-oem-magnetic-clicker-coins',
+  'factory-direct-metal-fidget-swag-vs-flashbay-4imprint-comparison',
+  'atesson-stainless-fidget-spinner-vs-factory-oem-r188-metal-spinners',
+  'mechforce-edc-gyroscope-alternative-cnc-stainless-multi-axis-gyros',
+  'magnus-aura-sand-style-vs-ready-mold-stainless-titanium-fidget-sliders',
+  'aluminum-alloy-vs-zinc-stainless-fidget-spinner-wholesale-guide',
+  'fidget-spinner-bearings-r188-hybrid-ceramic-skf-parts-guide',
+  'magnetic-pill-capsule-fidget-sliders-wholesale-sourcing-guide',
+  'promotional-branded-fidget-toys-trade-show-swag-buyer-guide',
+  'stainless-steel-vs-brass-heavy-metal-fidget-spinners-wholesale'
 ];
 const featuredCrawlGuides = priorityGuideSlugs
   .map((slug) => allGuides.find((g) => g.data.slug === slug))
   .filter(Boolean);
 
 const priorityCrawlProductSlugs = [
-  'smooth-soap-box-20-magnet-unlimited-slider',
-  'wood-tone-acoustic-resonance-slider',
   '18-magnet-silicone-bumper-fidget-spinner',
-  '3d-multi-axis-stainless-gimbal-gyro',
-  '6-axis-cnc-stainless-gyro-spinner',
   '6-ball-orbit-rainbow-aluminum-spinner',
-  'aluminum-brass-16-magnet-spinner-ring',
-  'asymmetric-swept-wing-stainless-spinner',
   'bullseye-target-27-magnet-slider',
   'championship-trophy-magnetic-slider',
-  'dual-mecha-4-bearing-ratchet-edc',
-  'everlasting-floral-r188-kinetic-spinner',
-  'excalibur-ring-magnet-spring-sword-slider',
   'folding-fan-pivot-20-magnet-slider',
-  'heavy-chrome-crab-claw-cracker-grip',
-  'infinity-cube-26-magnet-unlimited-slider',
-  'interlocking-planetary-gear-spinner',
-  'luminous-graphic-spring-promo-slider',
   'mechanical-pumpkin-n54-haptic-coin',
-  'pea-pod-ergonomic-magnetic-slider',
-  'qka-royal-triple-layer-magnetic-slider',
-  'racetrack-triple-layer-magnetic-slider',
-  'retro-camera-ptfe-magnetic-slider',
   'split-blade-spring-press-sword-edc',
-  'tiger-crest-ceramic-bead-haptic-coin',
-  'tiger-totem-ceramic-detent-slider',
-  'triple-claw-ridge-magnetic-slider',
-  'triple-layer-32-magnet-slider',
-  'triple-layer-wave-32-magnet-slider'
+  'smooth-soap-box-20-magnet-unlimited-slider',
+  'minimalist-smooth-6063-aluminum-slider',
+  '304ss-knuckle-roller-begleri-beads',
+  'lake-light-sword-multi-metal-mechanical-edc',
+  'compact-20-magnet-acoustic-tuning-fork-slider'
 ];
 const priorityCrawlProducts = priorityCrawlProductSlugs
   .map((slug) => sortedProducts.find((p) => p.data.slug === slug))

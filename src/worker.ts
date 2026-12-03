@@ -211,10 +211,22 @@ export default {
       lowerPath === '/collections' ||
       lowerPath === '/collections/all' ||
       lowerPath === '/catalog' ||
+      lowerPath === '/shop' ||
+      lowerPath.startsWith('/shop/') ||
       lowerPath === '/product' ||
       lowerPath.startsWith('/product/')
     ) {
       url.pathname = '/products';
+      url.search = '';
+      return Response.redirect(url.toString(), 301);
+    }
+    if (lowerPath === '/sitemap.xml') {
+      url.pathname = '/sitemap-index.xml';
+      url.search = '';
+      return Response.redirect(url.toString(), 301);
+    }
+    if (lowerPath === '/blog' || lowerPath.startsWith('/blog/')) {
+      url.pathname = '/insights';
       url.search = '';
       return Response.redirect(url.toString(), 301);
     }
@@ -224,7 +236,14 @@ export default {
       url.search = '';
       return Response.redirect(url.toString(), 301);
     }
-    if (lowerPath === '/account' || lowerPath.startsWith('/account/') || lowerPath === '/password' || lowerPath === '/orders' || lowerPath === '/admin') {
+    if (
+      lowerPath === '/account' ||
+      lowerPath.startsWith('/account/') ||
+      lowerPath === '/password' ||
+      lowerPath === '/orders' ||
+      lowerPath === '/admin' ||
+      lowerPath.startsWith('/pages/')
+    ) {
       url.pathname = '/';
       url.search = '';
       return Response.redirect(url.toString(), 301);
