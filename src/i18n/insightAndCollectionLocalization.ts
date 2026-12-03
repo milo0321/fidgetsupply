@@ -203,7 +203,7 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Perché la nostra fabbrica sconsiglia serigrafia e stampa UV su metallo liscio (l’inchiostro si sfoglia con l’uso) e raccomanda l’incisione laser fibra 50W (+$0,15–$0,30/pz., campione $50) o l’incisione profonda con smalto (+$0,35–$0,60/pz., campione $80–$150).'
     },
     pt: {
-      title: 'Benefícios da Máquina Laser de Fibra 50W (Fiber ZLF 50W) & Laser Profundo + Cor vs. Serigrafia / UV',
+      title: 'Benefícios da Máquina Laser Fibra 50W (ZLF-50W)',
       summary: 'Benefícios da máquina laser de fibra 50W (Fiber ZLF-50W, +$0,15–$0,30/un., amostra $50) e laser profundo + esmalte (+$0,35–$0,60/un., amostra $80–$150) vs. serigrafia ou impressão UV que descasca em metal liso.'
     },
     sv: {
@@ -297,8 +297,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Miksi mekaaniset kiskosliderit (FS-002, FS-048) käyttävät N35–N40 magneetteja, kun taas vapaat PTFE-sliderit (FS-125, FS-075) vaativat voimakkaat N50–N52 magneetit.'
     },
     pl: {
-      title: 'Magnesy Neodymowe N35 vs. N45 vs. N52 w Metalowych Sliderach Fidget: Siła i Kalibracja Dotykowa',
-      summary: 'Dlaczego mechaniczne slidery szynowe (FS-002, FS-048) wykorzystują magnesy N35–N40, a swobodne slidery PTFE (FS-125, FS-075) wymagają silnych magnesów N50–N52.'
+      title: 'Magnesy Neodymowe N52 vs N45 i N35: Siła +48% i Gauss',
+      summary: 'Magnesy neodymowe N52 (14 500 Gauss, +48,6% siły) vs N45 i N35 w metalowych sliderach fidget (FS-002, FS-125, FS-075): dobór siły, $0 forma, MOQ 50.'
     },
     cs: {
       title: 'N45 vs N52 & N35 Neodymové Magnety (+48% Síla): Průvodce',
@@ -1100,7 +1100,7 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
     },
     da: {
       title: 'Hårdanodisering (Type-III), PVD & Stonewash Guide',
-      summary: 'Metallurgisk sammenligning af vakuum-PVD, Type-II/III aluminiumanodisering, tromlet stonewash og håndpoleret antik bronze/sølv-belægning.'
+      summary: 'Hårdanodisering (Type-III 25–50 µm) vs. PVD og stonewash på metal-fidgets: slidstyrke, 96t salttågetest og fabrikskvalitet ($0 form, MOQ 50, prøve OK).'
     },
     no: {
       title: 'PVD-Belegg vs. Hardanodisering & Stonewash (MOQ 50)',

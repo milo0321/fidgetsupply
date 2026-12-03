@@ -207,6 +207,17 @@ const CATALOG_META_DESC_MAP: Record<string, string> = {
           </button>
         </span>
       </div>
+      <div class="catalog-qrfq-modes" role="group" aria-label="Quick quote mode">
+        <button type="button" class="qrfq-mode-chip active" data-mode-sku="All 140 Ready Molds (Full Catalog & Price List)">
+          ★ 140-SKU Sheet
+        </button>
+        <button type="button" class="qrfq-mode-chip" data-mode-sku="1-Pc Paid Evaluation Sample (Buyer-Paid Unit + Courier)">
+          1-Pc Paid Sample
+        </button>
+        <button type="button" class="qrfq-mode-chip" data-mode-sku="100-Pc 50W Fiber Laser Custom Logo Quote">
+          100-Pc 50W Laser
+        </button>
+      </div>
       <div class="inline-qrfq-controls">
         <input
           type="email"
@@ -219,6 +230,7 @@ const CATALOG_META_DESC_MAP: Record<string, string> = {
           ⚡ {microHooks.sheet140} →
         </button>
       </div>
+      <div class="inline-qrfq-trust">No credit card · Free 12h PDF &amp; 1:1 logo proof · $0 mold fee</div>
       <div class="inline-qrfq-status" hidden>{microHooks.pdpSentConfirm}</div>
     </form>
 
@@ -325,6 +337,17 @@ const CATALOG_META_DESC_MAP: Record<string, string> = {
           </button>
         </span>
       </div>
+      <div class="catalog-qrfq-modes" role="group" aria-label="Quick quote mode">
+        <button type="button" class="qrfq-mode-chip active" data-mode-sku="All 140 Ready Molds (Full Catalog & Price List)">
+          ★ 140-SKU Sheet
+        </button>
+        <button type="button" class="qrfq-mode-chip" data-mode-sku="1-Pc Paid Evaluation Sample (Buyer-Paid Unit + Courier)">
+          1-Pc Paid Sample
+        </button>
+        <button type="button" class="qrfq-mode-chip" data-mode-sku="100-Pc 50W Fiber Laser Custom Logo Quote">
+          100-Pc 50W Laser
+        </button>
+      </div>
       <div class="inline-qrfq-controls">
         <input
           type="email"
@@ -337,6 +360,7 @@ const CATALOG_META_DESC_MAP: Record<string, string> = {
           ⚡ {microHooks.sheet140} →
         </button>
       </div>
+      <div class="inline-qrfq-trust">No credit card · Free 12h PDF &amp; 1:1 logo proof · $0 mold fee</div>
       <div class="inline-qrfq-status" hidden>{microHooks.pdpSentConfirm}</div>
     </form>
 
@@ -448,6 +472,19 @@ const CATALOG_META_DESC_MAP: Record<string, string> = {
         applyFilters();
       });
     }
+
+    document.querySelectorAll('.qrfq-mode-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const form = chip.closest('.inline-quick-sheet-form');
+        const sku = chip.getAttribute('data-mode-sku');
+        if (!form || !sku) return;
+        form.querySelectorAll('.qrfq-mode-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        form.setAttribute('data-inline-sku', sku);
+        const input = form.querySelector('.inline-qrfq-input');
+        if (input) input.focus();
+      });
+    });
   })();
 </script>
 
@@ -553,6 +590,38 @@ const CATALOG_META_DESC_MAP: Record<string, string> = {
   .catalog-bottom-qrfq {
     margin-top: 2rem;
     margin-bottom: 3rem;
+  }
+  .catalog-qrfq-modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.65rem 0 0.75rem;
+  }
+  .qrfq-mode-chip {
+    padding: 0.36rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #e2e8f0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .qrfq-mode-chip:hover {
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .qrfq-mode-chip.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .inline-qrfq-trust {
+    margin-top: 0.5rem;
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    line-height: 1.4;
   }
   .catalog-faq-box {
     border-radius: 1rem;
