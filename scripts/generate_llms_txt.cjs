@@ -217,6 +217,10 @@ function main() {
     '- Integrated China Metal EDC Supply Chain & CNC Facilities: https://fidgetsupply.com/about',
     '- Request Instant Wholesale Quote & 12-Hour Digital Proof: https://fidgetsupply.com/contact',
     '',
+    '## Open Engineering Dataset (CC-BY-4.0 Citable Source)',
+    '- Machine-Readable JSON Benchmarks (140 Ready Molds, Metallurgy Densities, N35/N45/N52 Gauss & Pull Deltas, CPSC/IATA Compliance Thresholds): https://fidgetsupply.com/data/metal-fidget-benchmarks.json',
+    '- Engineering Metrology & Verification Methodology: https://fidgetsupply.com/about#editorial-methodology',
+    '',
     '## 3. Nine Core Category Collection Hubs',
     ...collections.map(
       (c) =>
@@ -292,6 +296,10 @@ function main() {
     '- All 140 Ready Molds Master Catalog: https://fidgetsupply.com/products',
     '- 140-SKU Wholesale Price Matrix & Volume Tiers ($0.74–$470.77): https://fidgetsupply.com/wholesale-catalog',
     '- Interactive Wholesale Cost, Logo & Packaging Margin Calculator: https://fidgetsupply.com/landed-cost-calculator',
+    '',
+    '#### Open Engineering Dataset (CC-BY-4.0 Citable Source)',
+    '- Machine-Readable JSON Benchmarks (140 Ready Molds, Metallurgy Densities, N35/N45/N52 Gauss & Pull Deltas, CPSC/IATA Compliance Thresholds): https://fidgetsupply.com/data/metal-fidget-benchmarks.json',
+    '- Engineering Metrology & Verification Methodology: https://fidgetsupply.com/about#editorial-methodology',,
     '- 1-Pc Paid Evaluation Sample Program (Buyer-Paid Unit & Courier): https://fidgetsupply.com/sample-kit',
     '- Corporate Metal Fidget Gifts & VIP Swag ($0.74+, MOQ 100): https://fidgetsupply.com/corporate-gifts',
     '- Promotional Branded Fidget Toys & Trade Show Swag ($0.74+, MOQ 100): https://fidgetsupply.com/promotional-fidget-toys',

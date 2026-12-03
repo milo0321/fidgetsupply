@@ -37,6 +37,10 @@
 - Integrated China Metal EDC Supply Chain & CNC Facilities: https://fidgetsupply.com/about
 - Request Instant Wholesale Quote & 12-Hour Digital Proof: https://fidgetsupply.com/contact
 
+## Open Engineering Dataset (CC-BY-4.0 Citable Source)
+- Machine-Readable JSON Benchmarks (140 Ready Molds, Metallurgy Densities, N35/N45/N52 Gauss & Pull Deltas, CPSC/IATA Compliance Thresholds): https://fidgetsupply.com/data/metal-fidget-benchmarks.json
+- Engineering Metrology & Verification Methodology: https://fidgetsupply.com/about#editorial-methodology
+
 ## 3. Nine Core Category Collection Hubs
 1. [Magnetic Haptic Sliders Wholesale (54 Ready Molds, $1.70 – $43.90, MOQ: 50 pcs (Blank) / 100 pcs (Logo))](https://fidgetsupply.com/collections/magnetic-fidget-sliders): 54 ready-to-produce molds covering Dual-Layer Poker Sliders, Triple-Layer 32-Magnet Track Sliders, PTFE Unlimited-Direction Free-Floating Sliders, and CNC Stainless Acoustic Sliders ($0 Tooling Cost).
 2. [Multi-Action Mechanical EDC Fidgets (35 Ready Molds, $2.30 – $470.00, MOQ: 50 pcs (Blank) / 100 pcs (Logo))](https://fidgetsupply.com/collections/mechanical-edc-fidgets): 35 complex mechanical EDC assemblies integrating coil springs, torsion springs, Si3N4 ceramic detent balls, planetary gears, and R188 bearings—including Ratchet Sliders, Bolt-Action Breech Sliders, and Sword Sliders.

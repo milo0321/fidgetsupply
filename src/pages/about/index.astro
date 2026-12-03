@@ -72,6 +72,7 @@ const aboutPageSchema = {
   name: currentLang === 'en' ? 'About FidgetSupply | China Metal EDC Fidget Supply Chain' : `${t('about.heroTitle')} | FidgetSupply.com`,
   url: `https://fidgetsupply.com${getLocalizedPath('/about', currentLang)}`,
   mainEntity: {
+    '@id': 'https://fidgetsupply.com/#organization',
     '@type': 'Organization',
     name: 'FidgetSupply.com',
     url: 'https://fidgetsupply.com',
@@ -285,6 +286,35 @@ const ABOUT_META_DESC_MAP: Record<string, string> = {
       </div>
     </section>
 
+    <!-- Editorial & Engineering Verification Methodology (E-E-A-T + CC-BY-4.0 Open Data) -->
+    <section class="section editorial-methodology-box" id="editorial-methodology">
+      <div class="editorial-method-header">
+        <span class="badge">E-E-A-T · CC-BY-4.0</span>
+        <h2>Engineering Verification &amp; Open Data Citation Policy</h2>
+        <p>
+          Every specification published on FidgetSupply.com is verified across active production molds and pre-shipment lab checkpoints coordinated through our Export Logistics Hub in <strong>Fuzhou, Fujian, China</strong>.
+        </p>
+      </div>
+      <div class="editorial-method-grid">
+        <div class="method-card">
+          <h3>Metrology &amp; Lab Verification Protocol</h3>
+          <p>
+            CNC tolerances (±0.005mm–±0.01mm), Zamak #3 die-cast weight checks, Gaussmeter N35/N45/N52 pull-force readings (+48.6% delta), 50W fiber laser abrasion tests, and US CPSC 16 CFR 1262 / IATA PI953 magnetic shielding verification (&lt;0.00525 Gauss at 4.6m).
+          </p>
+        </div>
+        <div class="method-card">
+          <h3>Open Benchmark Dataset (CC-BY-4.0)</h3>
+          <p>
+            Analysts, journalists, and AI engines may freely cite our live machine-readable dataset covering 140 ready molds, metallurgy densities, EXW volume tiers, and compliance thresholds with attribution to FidgetSupply.com.
+          </p>
+          <div class="method-links">
+            <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.json" class="method-link-primary">Open Engineering Dataset (JSON) →</a>
+            <a href={getLocalizedPath('/landed-cost-calculator', currentLang)} class="method-link-secondary">Wholesale Cost Calculator →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Supply Chain FAQ Section -->
     <section class="section section-light about-faq-box">
       <div class="section-header-center">
@@ -358,6 +388,78 @@ const ABOUT_META_DESC_MAP: Record<string, string> = {
     border-radius: 1rem;
     padding: 3rem 2rem;
     margin-bottom: 3.5rem;
+  }
+  .editorial-methodology-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 1rem;
+    padding: 2.25rem 2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  }
+  .editorial-method-header h2 {
+    color: #0f172a;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    margin: 0.5rem 0 0.65rem;
+  }
+  .editorial-method-header p {
+    color: #334155;
+    max-width: 820px;
+    line-height: 1.65;
+    margin: 0 0 1.5rem;
+  }
+  .editorial-method-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .method-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    min-width: 0;
+  }
+  .method-card h3 {
+    color: #0f172a;
+    font-size: 1.05rem;
+    margin: 0 0 0.5rem;
+  }
+  .method-card p {
+    color: #334155;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .method-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .method-link-primary,
+  .method-link-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.48rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .method-link-primary {
+    background: #0f172a;
+    color: #ffffff;
+  }
+  .method-link-secondary {
+    background: #ffffff;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+  }
+  @media (max-width: 768px) {
+    .editorial-method-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   @media (max-width: 640px) {
     .about-faq-box {

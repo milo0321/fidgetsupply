@@ -236,10 +236,19 @@ export default {
       url.search = '';
       return Response.redirect(url.toString(), 301);
     }
+    if (lowerPath === '/password' || lowerPath.startsWith('/password/')) {
+      return new Response('410 Gone - Legacy storefront password route permanently removed.', {
+        status: 410,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Cache-Control': 'public, max-age=86400',
+        },
+      });
+    }
     if (
       lowerPath === '/account' ||
       lowerPath.startsWith('/account/') ||
-      lowerPath === '/password' ||
       lowerPath === '/orders' ||
       lowerPath === '/admin' ||
       lowerPath.startsWith('/pages/')

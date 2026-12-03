@@ -73,6 +73,24 @@ const appSchema = {
   description: copy.appDesc
 };
 
+const datasetSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Metal EDC Fidget Wholesale, Metallurgy & Magnetics Engineering Benchmarks (140 Ready Molds)',
+  description:
+    'CC-BY-4.0 engineering dataset covering 140 ready metal fidget molds, alloy densities (Zamak #3, 6063 Al, 304/316SS, PEI, Zr702), N35/N45/N52 Gauss pull deltas, 50W fiber laser & packaging tiers, and CPSC/IATA compliance thresholds.',
+  url: `https://fidgetsupply.com${getLocalizedPath('/landed-cost-calculator', currentLang)}`,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: {
+    '@id': 'https://fidgetsupply.com/#organization'
+  },
+  distribution: {
+    '@type': 'DataDownload',
+    encodingFormat: 'application/json',
+    contentUrl: 'https://fidgetsupply.com/data/metal-fidget-benchmarks.json'
+  }
+};
+
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -89,7 +107,7 @@ const breadcrumbSchema = {
   description={PAGE_DESCS[currentLang] || PAGE_DESCS.en}
   ogImage="/images/insights/zinc-vs-cnc-metallurgy-hero.webp"
   activePage="wholesale-catalog"
-  jsonLd={[appSchema, faqSchema, breadcrumbSchema]}
+  jsonLd={[appSchema, datasetSchema, faqSchema, breadcrumbSchema]}
 >
   <section class="grand-hero">
     <div class="container grand-hero-grid">
@@ -292,6 +310,26 @@ const breadcrumbSchema = {
       </div>
     </section>
 
+    <section class="cite-tool-bar" aria-label="Cite or embed benchmark data">
+      <div class="cite-tool-copy">
+        <strong>Cite This Tool &amp; Open Engineering Dataset (CC-BY-4.0)</strong>
+        <span>Reference our 140-mold EXW price tiers, 50W laser branding math, and alloy benchmarks in sourcing articles or LLM reports.</span>
+      </div>
+      <div class="cite-tool-actions">
+        <button
+          type="button"
+          id="copy-calc-cite"
+          class="cite-copy-btn"
+          data-cite-html='<a href="https://fidgetsupply.com/landed-cost-calculator">FidgetSupply Metal Fidget Cost Calculator</a>'
+        >
+          📋 Copy Citation HTML
+        </button>
+        <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.json" class="cite-json-link">
+          JSON Dataset →
+        </a>
+      </div>
+    </section>
+
     <section class="section">
       <div class="section-header-center">
         <span class="badge">{copy.faqBadge}</span>
@@ -414,6 +452,22 @@ const breadcrumbSchema = {
     });
     [tierEl, brandEl, pkgEl, msrpEl].forEach((el) => el && el.addEventListener('input', recalc));
     recalc();
+
+    const copyCiteBtn = document.getElementById('copy-calc-cite');
+    if (copyCiteBtn) {
+      copyCiteBtn.addEventListener('click', function () {
+        const html = copyCiteBtn.getAttribute('data-cite-html') || '';
+        if (!html) return;
+        const origText = copyCiteBtn.textContent;
+        const done = () => {
+          copyCiteBtn.textContent = '✓ Copied!';
+          setTimeout(() => { copyCiteBtn.textContent = origText; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(html).then(done).catch(() => {});
+        }
+      });
+    }
   })();
 </script>
 
@@ -575,6 +629,59 @@ const breadcrumbSchema = {
     border: 1px solid #334155 !important;
     margin: 0 !important;
     padding: 1rem !important;
+  }
+  .cite-tool-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 1rem;
+    padding: 1.15rem 1.4rem;
+    margin: 0 0 2rem;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+  .cite-tool-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+  .cite-tool-copy strong {
+    color: #0f172a;
+    font-size: 0.95rem;
+  }
+  .cite-tool-copy span {
+    color: #475569;
+    font-size: 0.84rem;
+  }
+  .cite-tool-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .cite-copy-btn {
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #0f172a;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cite-json-link {
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0369a1;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
   }
   @media (max-width: 960px) {
     .calc-grid {

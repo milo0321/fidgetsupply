@@ -2227,6 +2227,8 @@ const articleSchema = {
   publisher: {
     '@id': 'https://fidgetsupply.com/#organization'
   },
+  isBasedOn: 'https://fidgetsupply.com/data/metal-fidget-benchmarks.json',
+  publishingPrinciples: 'https://fidgetsupply.com/about#editorial-methodology',
   mentions: relatedProducts.map((rp: any) => ({
     '@type': 'Product',
     sku: rp.data.sku,
@@ -2509,6 +2511,22 @@ const faqSchema = {
             <p class="author-bio">
               {t('guide.authorBio')}
             </p>
+            <div class="author-cite-row">
+              <a href={`${getLocalizedPath('/about', currentLang)}#editorial-methodology`} class="author-cite-link">
+                Editorial &amp; Lab Methodology →
+              </a>
+              <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.json" class="author-cite-link">
+                Open Engineering Dataset (JSON) →
+              </a>
+              <button
+                type="button"
+                class="author-cite-btn"
+                id="copy-article-cite"
+                data-cite-html={`<a href="https://fidgetsupply.com${getLocalizedPath(`/insights/${guide.data.slug}`, currentLang)}">${locGuideMeta.title} — FidgetSupply Engineering Data</a>`}
+              >
+                📋 Copy Citation HTML
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -2681,6 +2699,22 @@ const faqSchema = {
               copyBtn.classList.remove('copied');
               if (iconLink) iconLink.style.display = 'block';
               if (iconCheck) iconCheck.style.display = 'none';
+            }, 2000);
+          });
+        }
+      });
+    }
+    var copyCiteBtn = document.getElementById('copy-article-cite');
+    if (copyCiteBtn) {
+      copyCiteBtn.addEventListener('click', function () {
+        var citeHtml = copyCiteBtn.getAttribute('data-cite-html') || '';
+        if (!citeHtml) return;
+        var origLabel = copyCiteBtn.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(citeHtml).then(function () {
+            copyCiteBtn.textContent = '✓ Copied';
+            setTimeout(function () {
+              copyCiteBtn.textContent = origLabel;
             }, 2000);
           });
         }
@@ -3128,6 +3162,39 @@ const faqSchema = {
     font-size: 0.88rem;
     line-height: 1.65;
     margin: 0;
+  }
+  .author-cite-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid #334155;
+  }
+  .author-cite-link {
+    color: #38bdf8;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .author-cite-link:hover {
+    color: #7dd3fc;
+  }
+  .author-cite-btn {
+    padding: 0.38rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #475569;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .author-cite-btn:hover {
+    background: #0284c7;
+    border-color: #38bdf8;
   }
 
   @media (max-width: 1180px) {
