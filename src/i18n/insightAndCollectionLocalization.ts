@@ -165,8 +165,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: '片持ち音叉プロングと共鳴チャンバーが 2,800〜4,200 Hz の澄んだ金属音「チーン！」を生み出す仕組みと、音叉シリーズ全7モデル（FS-150・FS-129・FS-148等、金型代$0・MOQ 50個）の徹底比較。'
     },
     ko: {
-      title: '극성중공(극성 중공) 소리굽쇠 피젯 도매·공장 직거래 구매처 ($5.62+)',
-      summary: '극성중공(극성 중공) 소리굽쇠·튜닝포크 피젯 공장 직거래 구매처 — FS-150($10.19+), FS-129($22.29+), FS-148($42.46+) 7종 도매가, MOQ 50, 유료 샘플 안내.'
+      title: '극성중공 소리굽쇠 피젯 슬라이더 7종 공장가·1개 샘플 ($5.52+)',
+      summary: '극성중공(극성 중공) 2,800Hz 소리굽쇠·튜닝포크 피젯 7종 공장 직거래 스펙·가격표: FS-150($10.19+), FS-129($22.29+), FS-148($42.46+), 금형비 $0, 1개 유료 샘플 및 MOQ 50.'
     },
     id: {
       title: 'Slider Fidget Garpu Tala Akustik: Rekayasa Ruang Resonansi & Panduan Grosir 2026–2027',
@@ -491,8 +491,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Waarom exact hetzelfde EDC-ontwerp $1,20–$6,00 kost in zinklegering tegenover $15–$380+ in 5-assig CNC roestvrij staal, Amber PEI of Zr702 zirkonium.'
     },
     es: {
-      title: '¿Aleación de Zinc es Acero Inoxidable? Costos y Peso',
-      summary: '¿Es lo mismo aleación de zinc que acero inoxidable? No: fundición Zamak #3 ($0.74–$6.00) vs CNC acero 304/316 ($7.43–$35.67, $0 molde).'
+      title: 'Aleación de Zinc vs Acero Inoxidable: ¿Es Igual? (No)',
+      summary: '¿Aleación de zinc es lo mismo que acero inoxidable? No: diferencias de oxidación, peso y precio (Zamak #3 $0.74–$6 vs CNC 304/316 $7.43+, $0 molde).'
     },
     it: {
       title: 'Lega di Zinco Pressofusa vs. Acciaio Inox 304/316 CNC a 5 Assi, PEI e Zirconio: Analisi dei Costi',

@@ -57,7 +57,7 @@ const defaultSku = defaultVariant ? defaultVariant.sku : p.sku;
 const defaultTier50 = defaultVariant ? defaultVariant.tier50 : p.tier50;
 const defaultTier200 = defaultVariant ? defaultVariant.tier200 : p.tier200;
 const defaultTier500 = defaultVariant ? defaultVariant.tier500 : p.tier500;
-const isHighTicket = parseFloat(defaultTier50) >= 25;
+const isHighTicket = parseFloat(defaultTier50) >= 10;
 const defaultCalcQty = isHighTicket ? 1 : 50;
 const defaultCalcTotalStr = `$${(parseFloat(defaultTier50) * defaultCalcQty).toFixed(2)} USD`;
 const defaultModeLabel = isHighTicket ? 'Sample / Prototype Evaluation' : 'Blank Stock (MOQ 50 pcs)';

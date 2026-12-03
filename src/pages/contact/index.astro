@@ -234,6 +234,25 @@ const CONTACT_META_DESC_MAP: Record<string, string> = {
               {t('contact.formDesc')}
             </p>
 
+            <div class="mobile-direct-escape">
+              <a
+                href={waBaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mobile-escape-wa"
+              >
+                💬 WhatsApp (+86 187 5012 6315)
+              </a>
+              <button
+                type="button"
+                class="mobile-escape-copy"
+                data-copy-email="sales@fidgetsupply.com"
+                aria-label="Copy sales@fidgetsupply.com"
+              >
+                📋 sales@fidgetsupply.com
+              </button>
+            </div>
+
             <form id="rfqForm" class="rfq-form" action="/api/contact" method="POST" enctype="multipart/form-data" novalidate>
               <!-- Anti-bot Honeypot Field -->
               <div style="position: absolute; left: -9999px; top: -9999px; opacity: 0; height: 0; width: 0; overflow: hidden; pointer-events: none;" aria-hidden="true">
@@ -2382,8 +2401,41 @@ const CONTACT_META_DESC_MAP: Record<string, string> = {
     border: 1px solid rgba(8, 145, 178, 0.15);
   }
 
+  .mobile-direct-escape {
+    display: none;
+  }
+
   /* RESPONSIVE BREAKPOINTS */
   @media (max-width: 1024px) {
+    .mobile-direct-escape {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+    .mobile-escape-wa,
+    .mobile-escape-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 38px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .mobile-escape-wa {
+      background-color: #15803d;
+      color: #ffffff;
+    }
+    .mobile-escape-copy {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
     .contact-card-container {
       flex-direction: column-reverse;
       border-radius: 20px;

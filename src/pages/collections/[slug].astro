@@ -533,6 +533,45 @@ const COLLECTION_META_DESC_MAP: Record<string, string> = {
           <ProductCard product={p} />
         ))}
       </div>
+
+      <form class="inline-quick-sheet-form collection-bottom-qrfq" data-inline-sku={`${cleanShortName} (${products.length} Models · $${minColPrice}–$${maxColPrice})`} novalidate>
+        <div class="inline-qrfq-text">
+          <strong>{microHooks.getFullSheetPdf}</strong>
+          <span>
+            {microHooks.mixMoqBadge} ·{' '}
+            <a
+              class="inline-qrfq-wa-link"
+              href={`https://wa.me/8618750126315?text=${encodeURIComponent(`Hello FidgetSupply, please send me the ${cleanShortName} (${products.length} molds, $${minColPrice}–$${maxColPrice} USD) wholesale price sheet & 1-pc sample options.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              💬 WhatsApp {t('nav.requestQuote')} →
+            </a>
+            {' · '}
+            <button
+              type="button"
+              class="inline-qrfq-copy-btn"
+              data-copy-email="sales@fidgetsupply.com"
+              aria-label="Copy sales@fidgetsupply.com"
+            >
+              📋 sales@fidgetsupply.com
+            </button>
+          </span>
+        </div>
+        <div class="inline-qrfq-controls">
+          <input
+            type="email"
+            class="inline-qrfq-input"
+            placeholder={microHooks.pdpInputPlaceholder}
+            aria-label={t('contact.workEmail')}
+            required
+          />
+          <button type="submit" class="inline-qrfq-btn">
+            ⚡ {microHooks.sheet140} →
+          </button>
+        </div>
+        <div class="inline-qrfq-status" hidden data-sent-msg={microHooks.pdpSentConfirm}>{microHooks.pdpSentConfirm}</div>
+      </form>
     </section>
 
     <GeoDirectAnswer
@@ -789,6 +828,10 @@ const COLLECTION_META_DESC_MAP: Record<string, string> = {
   }
   .inline-qrfq-wa-link:hover {
     color: #a7f3d0;
+  }
+  .collection-bottom-qrfq {
+    margin-top: 2rem;
+    margin-bottom: 0;
   }
   .col-guides-grid {
     display: grid;
