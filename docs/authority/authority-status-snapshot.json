@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-04T07:00:24.484Z",
+  "auditedAt": "2026-12-04T09:07:02.882Z",
   "datasets": {
     "moldCount": 140,
     "csvRows": 25
@@ -16,6 +16,7 @@
     "embed/cost-calculator/index.html": true
   },
   "sameAsUrls": [
+    "https://github.com/FidgetSupply",
     "https://ruixinggifts.com",
     "https://carrysourcing.com",
     "https://ecopacksourcing.com",
@@ -23,12 +24,14 @@
     "https://medalpinsupply.com",
     "https://towelsourcing.com"
   ],
-  "registeredExternalProfiles": [],
-  "missingExternalProfiles": [
+  "registeredExternalProfiles": [
     {
       "name": "GitHub Organization",
+      "url": "https://github.com/FidgetSupply",
       "estimatedDa": 96
-    },
+    }
+  ],
+  "missingExternalProfiles": [
     {
       "name": "YouTube Official Channel",
       "estimatedDa": 100
