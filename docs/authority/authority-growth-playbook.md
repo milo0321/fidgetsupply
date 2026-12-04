@@ -135,3 +135,27 @@ If you ever feature factory OEM pricing comparisons or acoustic resonance teardo
 Best,
 FidgetSupply Media & Sourcing Desk
 Fuzhou, Fujian, China | sales@fidgetsupply.com
+
+---
+
+## 已自动化落地的站内引链资产与运维脚本（A1–A6 工程清单）
+
+1. **A1 可嵌入成本计算器组件（支持 18 语言 + Dofollow 署名回链）**
+   - 独立无框 Widget：`https://fidgetsupply.com/embed/cost-calculator`（及 `/[lang]/embed/cost-calculator`，边沿头部已启用 `frame-ancestors *` 与 `noindex, follow`，排除出 `sitemap.xml`）。
+   - 完整计算器页复制按钮：`/landed-cost-calculator` 页内 `#copy-calc-embed` 一键生成带 `Powered by FidgetSupply Metal Fidget Cost Calculator` Dofollow 链接的 `<iframe>` 代码。
+2. **A2 《2026 金属 EDC 供应链与材质基准研究》白皮书页 + 双格式开放数据**
+   - 18 语言研究报告页：`https://fidgetsupply.com/research`（含 `Dataset` + `TechArticle` Schema、两条静态 SVG 数据对比图与一键引用复制）。
+   - CC-BY-4.0 机读数据：`https://fidgetsupply.com/data/metal-fidget-benchmarks.json` 与 `https://fidgetsupply.com/data/metal-fidget-benchmarks.csv`（由 `node scripts/generate_benchmarks_json.cjs` 确定性同步生成）。
+3. **A3 官方媒体、新闻与博主素材中心（18 语言）**
+   - 页面地址：`https://fidgetsupply.com/press-kit`（含 NAP 统一英文 Bio 一键复制、7 组官方 Logo/工厂实拍下载与 `Copy Credit HTML` 按钮、博主合规样品政策）。
+4. **A4 全站 RSS 2.0 订阅源与 5 篇外部高权重平台即发稿**
+   - RSS Feed：`https://fidgetsupply.com/rss.xml`（已在 `Layout.astro` `<head>` 与全站页脚声明）。
+   - 即发草稿目录：`docs/authority/distribution-pack/`
+     - `01-github-metal-fidget-benchmarks-README.md`
+     - `02-medium-zinc-diecast-vs-cnc-stainless-2026.md`
+     - `03-substack-n35-vs-n52-magnetics-iata-pi953.md`
+     - `04-linkedin-zero-tooling-corporate-metal-edc.md`
+     - `05-devto-open-supply-chain-dataset-embed-widget.md`
+5. **A5/A6 权威资产与垃圾外链监控脚本**
+   - 常规审计：`node scripts/audit_authority_and_disavow.cjs`（生成 `docs/authority/authority-status-snapshot.json` 并列出待注册的 `sameAs` 高权重档案）。
+   - 追加新发现垃圾域：`node scripts/audit_authority_and_disavow.cjs --add-spam-domains=spam1.com,spam2.com` 或 `--from-json=path/to/backlinks.json` 自动去重追加至 `docs/authority/disavow-fidgetsupply.txt`。

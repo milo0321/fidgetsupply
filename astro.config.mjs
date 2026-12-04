@@ -139,7 +139,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !page.includes('/api/'),
+      filter: (page) => !page.includes('/api/') && !page.includes('/embed/'),
       serialize(item) {
         if (item.url.endsWith('/')) {
           item.url = item.url.replace(/\/+$/, '');

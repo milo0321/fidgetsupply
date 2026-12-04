@@ -11,6 +11,15 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const PRODUCTS_DIR = path.join(ROOT, 'src/content/products');
 const OUTPUT_PATH = path.join(ROOT, 'public/data/metal-fidget-benchmarks.json');
+const CSV_OUTPUT_PATH = path.join(ROOT, 'public/data/metal-fidget-benchmarks.csv');
+
+function csvCell(val) {
+  const s = String(val ?? '');
+  if (/[",\r\n]/.test(s)) {
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
 
 function toNum(v) {
   const n = Number.parseFloat(String(v || '').replace(/[^0-9.]/g, ''));
@@ -98,6 +107,10 @@ function main() {
       license: 'CC-BY-4.0',
       licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
       citationUrl: 'https://fidgetsupply.com/data/metal-fidget-benchmarks.json',
+      csvDatasetUrl: 'https://fidgetsupply.com/data/metal-fidget-benchmarks.csv',
+      researchReportUrl: 'https://fidgetsupply.com/research',
+      pressKitUrl: 'https://fidgetsupply.com/press-kit',
+      embedCalculatorUrl: 'https://fidgetsupply.com/embed/cost-calculator',
       methodologyUrl: 'https://fidgetsupply.com/about#editorial-methodology',
       interactiveCalculatorUrl: 'https://fidgetsupply.com/landed-cost-calculator'
     },
@@ -222,7 +235,92 @@ function main() {
 
   fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
   fs.writeFileSync(OUTPUT_PATH, JSON.stringify(dataset, null, 2) + '\n', 'utf8');
-  console.log(`✅ Generated public/data/metal-fidget-benchmarks.json (${products.length} molds, $${dataset.catalogSummary.globalExwPriceRangeUsd.minUsd}–$${dataset.catalogSummary.globalExwPriceRangeUsd.maxUsd})`);
+
+  const csvRows = [
+    ['Section', 'Category_Or_Material', 'Metric_Or_Process', 'Value_Or_EXW_USD', 'Ready_Mold_Count', 'Unit_Or_MOQ', 'Reference_URL_Or_Note']
+  ];
+  for (const col of dataset.catalogSummary.collections) {
+    csvRows.push([
+      'Collection Distribution',
+      col.name,
+      `EXW Tier Range ($${col.minUsd.toFixed(2)} - $${col.maxUsd.toFixed(2)})`,
+      `${col.minUsd.toFixed(2)} - ${col.maxUsd.toFixed(2)}`,
+      col.readyMoldCount,
+      'MOQ 50 blank / 100 laser',
+      col.url
+    ]);
+  }
+  for (const mat of dataset.catalogSummary.materialBreakdown) {
+    csvRows.push([
+      'Catalog Material Breakdown',
+      mat.materialFamily,
+      'Active Production Molds',
+      `${mat.minUsd.toFixed(2)} - ${mat.maxUsd.toFixed(2)}`,
+      mat.readyMoldCount,
+      '$0 tooling fee',
+      'https://fidgetsupply.com/research'
+    ]);
+  }
+  for (const mb of dataset.metallurgyBenchmarks) {
+    csvRows.push([
+      'Metallurgy & Process Benchmark',
+      mb.material,
+      mb.process,
+      mb.typicalExwRangeUsd,
+      `Density ${mb.densityGcm3} g/cm3`,
+      'USD EXW',
+      mb.bestUseCase
+    ]);
+  }
+  csvRows.push([
+    'Magnetics & Acoustics',
+    'N35 vs N52 Neodymium Pull Force',
+    'N35 (11700-12100 Gauss) vs N52 (14300-14800 Gauss)',
+    '+48.6% pull force delta',
+    'Blind cavity drop-in',
+    'Gauss / %',
+    dataset.magneticsAndAcoustics.neodymiumPullComparison.note
+  ]);
+  csvRows.push([
+    'Magnetics & Acoustics',
+    'Acoustic Tuning-Fork Resonance',
+    'Cantilevered 304/316 SS & Zr702 fork prongs',
+    dataset.magneticsAndAcoustics.acousticTuningForkWindowHz,
+    '140-mold spec band',
+    'Hz',
+    'R188 Steel / Hybrid Si3N4 Ceramic / Full Ceramic bearings'
+  ]);
+  csvRows.push([
+    'Branding & Packaging',
+    '50W Fiber Laser vs Deep Laser Enamel Fill',
+    'Monochrome oxide mark vs 0.15-0.30mm engraved color fill',
+    '+$0.15-$0.30/pc (50W) | +$0.35-$0.60/pc (Deep)',
+    '$0 mold fee',
+    'MOQ 100-200 pcs',
+    'Standard vacuum pouch $0.00 | Stock EVA +$0.75+ (MOQ 100) | Rigid box +$1.45+ (MOQ 500) | Metal tin MOQ 1000+'
+  ]);
+  csvRows.push([
+    'Paid Evaluation Samples',
+    'Factory Sample Verification Policy',
+    'Ready-mold 1-pc blank + optional 50W/deep laser sample',
+    '1-pc paid cost + buyer-paid courier | $50 50W | $80-$150 deep',
+    '12-24h free vector proof',
+    'Non-refundable',
+    'EX-factory prep: 5-7 business days blank / 10-15 business days custom logo'
+  ]);
+  csvRows.push([
+    'Export Compliance Thresholds',
+    'CPSC 16 CFR 1262 & IATA PI953',
+    'Captive magnet lock + steel-sheet carton shielding',
+    '<0.00525 Gauss at 4.6m (15 ft)',
+    'HS 9503.00.0000 / 8306.29.0000',
+    'Age 14+ target',
+    'EU EN71 + RoHS 3 (2015/863) + REACH SVHC'
+  ]);
+
+  const csvContent = csvRows.map((r) => r.map(csvCell).join(',')).join('\n') + '\n';
+  fs.writeFileSync(CSV_OUTPUT_PATH, csvContent, 'utf8');
+  console.log(`✅ Generated public/data/metal-fidget-benchmarks.json & .csv (${products.length} molds, $${dataset.catalogSummary.globalExwPriceRangeUsd.minUsd}–$${dataset.catalogSummary.globalExwPriceRangeUsd.maxUsd}, ${csvRows.length - 1} CSV rows)`);
 }
 
 main();

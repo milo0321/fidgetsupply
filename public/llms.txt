@@ -38,7 +38,11 @@
 - Request Instant Wholesale Quote & 12-Hour Digital Proof: https://fidgetsupply.com/contact
 
 ## Open Engineering Dataset (CC-BY-4.0 Citable Source)
+- 2026 Metal EDC Supply Chain & Metallurgy Benchmarks Study (SVG Charts + Tables): https://fidgetsupply.com/research
 - Machine-Readable JSON Benchmarks (140 Ready Molds, Metallurgy Densities, N35/N45/N52 Gauss & Pull Deltas, CPSC/IATA Compliance Thresholds): https://fidgetsupply.com/data/metal-fidget-benchmarks.json
+- Machine-Readable CSV Benchmarks Table: https://fidgetsupply.com/data/metal-fidget-benchmarks.csv
+- Official Media, Press & Creator Kit: https://fidgetsupply.com/press-kit
+- Engineering & Supply Chain RSS 2.0 Feed: https://fidgetsupply.com/rss.xml
 - Engineering Metrology & Verification Methodology: https://fidgetsupply.com/about#editorial-methodology
 
 ## 3. Nine Core Category Collection Hubs

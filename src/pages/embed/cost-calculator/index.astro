@@ -1,0 +1,425 @@
+---
+import { getLanguageFromURL, getLocalizedPath, getDirection, useTranslations } from '../../../i18n/utils';
+import { languages, type SupportedLanguage } from '../../../i18n/config';
+import { getCalculatorCopy } from '../../../i18n/landing/landedCostCalculator';
+import { getUiElementsCopy } from '../../../i18n/uiElementsLocalization';
+import { getEmbedCalcMeta } from '../../../i18n/authorityPagesLocalization';
+
+const currentLang = getLanguageFromURL(Astro.url) as SupportedLanguage;
+const currentDir = getDirection(currentLang);
+const langConfig = languages[currentLang];
+const t = useTranslations(currentLang);
+const copy = getCalculatorCopy(currentLang);
+const ui = getUiElementsCopy(currentLang);
+const meta = getEmbedCalcMeta(currentLang);
+
+const fullCalcUrl = `https://fidgetsupply.com${getLocalizedPath('/landed-cost-calculator', currentLang)}`;
+---
+<!doctype html>
+<html lang={langConfig.hreflang} dir={currentDir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.desc} />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={fullCalcUrl} />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        -webkit-font-smoothing: antialiased;
+      }
+      .ew-shell {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 14px;
+      }
+      .ew-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 14px;
+        align-items: stretch;
+      }
+      .ew-card-light {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 14px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        min-width: 0;
+      }
+      .ew-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .ew-title-tag {
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        color: #0369a1;
+        text-transform: uppercase;
+      }
+      .ew-mold-tag {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #065f46;
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        padding: 2px 8px;
+        border-radius: 9999px;
+        white-space: nowrap;
+      }
+      .ew-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .ew-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .ew-select, .ew-input {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 8px;
+        background: #f8fafc;
+        color: #0f172a;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .ew-qty-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .ew-qty-btn {
+        padding: 6px 10px;
+        border-radius: 9999px;
+        border: 1.5px solid #cbd5e1;
+        background: #f8fafc;
+        color: #0f172a;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .ew-qty-btn.active, .ew-qty-btn:hover {
+        background: #0369a1;
+        border-color: #0369a1;
+        color: #ffffff;
+      }
+      .ew-alert {
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #fffbeb;
+        border: 1px solid #f59e0b;
+        color: #92400e;
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
+      .ew-card-dark {
+        background: linear-gradient(155deg, #0f172a 0%, #1e293b 100%);
+        color: #ffffff;
+        border: 1px solid #334155;
+        border-radius: 14px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        min-width: 0;
+        transform: translateZ(0);
+      }
+      .ew-main-metric {
+        padding-bottom: 10px;
+        border-bottom: 1px solid #334155;
+      }
+      .ew-metric-lbl {
+        display: block;
+        font-size: 0.76rem;
+        color: #cbd5e1;
+      }
+      .ew-metric-val {
+        font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+        font-weight: 900;
+        color: #ffffff;
+        line-height: 1.15;
+      }
+      .ew-kpis {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .ew-kpi {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 0.8rem;
+        border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+        padding-bottom: 4px;
+      }
+      .ew-kpi span { color: #cbd5e1; }
+      .ew-kpi strong { color: #ffffff; text-align: right; }
+      .ew-margin { color: #34d399 !important; }
+      .ew-credit-bar {
+        margin-top: 10px;
+        padding: 10px 14px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.78rem;
+        color: #475569;
+      }
+      .ew-credit-link {
+        color: #0369a1;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .ew-credit-link:hover { text-decoration: underline; }
+      .ew-cta-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+        border-radius: 8px;
+        background: #0284c7;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.78rem;
+        text-decoration: none;
+      }
+      .ew-cta-pill:hover { background: #0369a1; }
+      @media (max-width: 720px) {
+        .ew-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="ew-shell" id="ew-root" data-calc-i18n={JSON.stringify(copy.runtime)}>
+      <div class="ew-grid">
+        <section class="ew-card-light" aria-label={copy.wsTitle}>
+          <div class="ew-header-row">
+            <span class="ew-title-tag">{copy.wsBadge}</span>
+            <span class="ew-mold-tag">{copy.summary.moldPill}</span>
+          </div>
+
+          <div class="ew-field">
+            <label class="ew-label" for="ew-tier">{copy.labels.step1}</label>
+            <select id="ew-tier" class="ew-select">
+              <option value="promo">{copy.tierOptions.promo}</option>
+              <option value="slider" selected>{copy.tierOptions.slider}</option>
+              <option value="cnc">{copy.tierOptions.cnc}</option>
+              <option value="acoustic">{copy.tierOptions.acoustic}</option>
+            </select>
+          </div>
+
+          <div class="ew-field">
+            <span class="ew-label">{copy.labels.step2}</span>
+            <div class="ew-qty-row" id="ew-qty-pills">
+              <button type="button" class="ew-qty-btn" data-qty="50">50 {t('unit.pcs')}</button>
+              <button type="button" class="ew-qty-btn" data-qty="100">100 {t('unit.pcs')}</button>
+              <button type="button" class="ew-qty-btn active" data-qty="200">200 {t('unit.pcs')}</button>
+              <button type="button" class="ew-qty-btn" data-qty="500">500 {t('unit.pcs')}</button>
+              <button type="button" class="ew-qty-btn" data-qty="1000">1,000 {t('unit.pcs')}</button>
+            </div>
+          </div>
+
+          <div class="ew-field">
+            <label class="ew-label" for="ew-branding">{copy.labels.step3}</label>
+            <select id="ew-branding" class="ew-select">
+              <option value="blank">{copy.brandOptions.blank}</option>
+              <option value="laser" selected>{copy.brandOptions.laser}</option>
+              <option value="enamel">{copy.brandOptions.enamel}</option>
+            </select>
+          </div>
+
+          <div class="ew-field">
+            <label class="ew-label" for="ew-packaging">{copy.labels.step4}</label>
+            <select id="ew-packaging" class="ew-select">
+              <option value="vacuum">{copy.pkgOptions.vacuum}</option>
+              <option value="eva" selected>{copy.pkgOptions.eva}</option>
+              <option value="rigid">{copy.pkgOptions.rigid}</option>
+              <option value="tin">{copy.pkgOptions.tin}</option>
+            </select>
+          </div>
+
+          <div class="ew-field">
+            <label class="ew-label" for="ew-msrp">{copy.labels.step5}</label>
+            <input id="ew-msrp" type="number" class="ew-input" value="24.99" min="1" step="0.5" />
+          </div>
+
+          <div id="ew-alert" class="ew-alert" hidden></div>
+        </section>
+
+        <section class="ew-card-dark" aria-live="polite">
+          <div>
+            <div class="ew-main-metric">
+              <span class="ew-metric-lbl">{copy.summary.unitCostLabel}</span>
+              <strong class="ew-metric-val" id="ew-out-unit">$4.50</strong>
+            </div>
+
+            <div class="ew-kpis" style="margin-top:10px;">
+              <div class="ew-kpi">
+                <span>{copy.summary.batchTotalLabel}</span>
+                <strong id="ew-out-batch">$900.00 USD</strong>
+              </div>
+              <div class="ew-kpi">
+                <span>{copy.summary.tierBreakLabel}</span>
+                <strong id="ew-out-base">$3.55/{copy.runtime.pcWord} ({copy.runtime.bracket200})</strong>
+              </div>
+              <div class="ew-kpi">
+                <span>{copy.summary.addonLabel}</span>
+                <strong id="ew-out-addon">+$0.95/{copy.runtime.pcWord}</strong>
+              </div>
+              <div class="ew-kpi">
+                <span>{copy.summary.marginLabel}</span>
+                <strong class="ew-margin" id="ew-out-margin">82.0% ($4,098 {copy.runtime.grossWord})</strong>
+              </div>
+              <div class="ew-kpi">
+                <span>{copy.summary.sampleRefLabel}</span>
+                <strong id="ew-out-sample">{copy.runtime.brandSamples.laser}</strong>
+              </div>
+              <div class="ew-kpi">
+                <span>{copy.summary.leadTimeLabel}</span>
+                <strong id="ew-out-lead">{copy.runtime.brandDays.laser}</strong>
+              </div>
+            </div>
+          </div>
+
+          <p style="margin:6px 0 0;font-size:0.72rem;line-height:1.45;color:#94a3b8;">
+            {copy.summary.disclaimer}
+          </p>
+        </section>
+      </div>
+
+      <footer class="ew-credit-bar">
+        <span>
+          {ui.embedCreditPrefix}{' '}
+          <a href={fullCalcUrl} target="_blank" rel="noopener" class="ew-credit-link">
+            FidgetSupply.com
+          </a>
+        </span>
+        <a href={fullCalcUrl} target="_blank" rel="noopener" class="ew-cta-pill">
+          {ui.embedOpenFull}
+        </a>
+      </footer>
+    </main>
+
+    <script is:inline>
+      (function () {
+        var root = document.getElementById('ew-root');
+        var i18n = {};
+        try {
+          i18n = JSON.parse((root && root.getAttribute('data-calc-i18n')) || '{}');
+        } catch (_) {
+          i18n = {};
+        }
+        var tl = i18n.tierLabels || {};
+        var bl = i18n.brandLabels || {};
+        var bs = i18n.brandSamples || {};
+        var bd = i18n.brandDays || {};
+        var pl = i18n.pkgLabels || {};
+        var pcWord = i18n.pcWord || 'pc';
+        var pcsWord = i18n.pcsWord || 'pcs';
+
+        var BASE = {
+          promo: { t50: 0.92, t200: 0.82, t500: 0.74 },
+          slider: { t50: 3.92, t200: 3.55, t500: 3.18 },
+          cnc: { t50: 9.15, t200: 8.29, t500: 7.43 },
+          acoustic: { t50: 17.80, t200: 16.10, t500: 14.50 }
+        };
+        var BRAND = {
+          blank: { cost: 0, moq: 50, sample: bs.blank || '1-Pc Unit Cost + Buyer Courier', days: bd.blank || '5–7 Business Days', label: bl.blank || 'Blank' },
+          laser: { cost: 0.20, moq: 100, sample: bs.laser || '$50 Laser Setup + Buyer Courier', days: bd.laser || '10–15 Business Days', label: bl.laser || '50W Laser' },
+          enamel: { cost: 0.45, moq: 100, sample: bs.enamel || '$80–$150 Color-Fill Setup + Courier', days: bd.enamel || '10–15 Business Days', label: bl.enamel || 'Deep Laser + Color' }
+        };
+        var PKG = {
+          vacuum: { cost: 0, moq: 50, label: pl.vacuum || 'Vacuum Pouch' },
+          eva: { cost: 0.75, moq: 100, label: pl.eva || 'Stock EVA Case' },
+          rigid: { cost: 1.45, moq: 500, label: pl.rigid || 'Rigid Gift Box' },
+          tin: { cost: 1.15, moq: 1000, label: pl.tin || 'Window Tin MTO' }
+        };
+
+        var selectedQty = 200;
+        var tierEl = document.getElementById('ew-tier');
+        var brandEl = document.getElementById('ew-branding');
+        var pkgEl = document.getElementById('ew-packaging');
+        var msrpEl = document.getElementById('ew-msrp');
+        var alertEl = document.getElementById('ew-alert');
+        var qtyBtns = document.querySelectorAll('#ew-qty-pills .ew-qty-btn');
+
+        function recalc() {
+          var tier = BASE[tierEl.value] || BASE.slider;
+          var brand = BRAND[brandEl.value] || BRAND.laser;
+          var pkg = PKG[pkgEl.value] || PKG.eva;
+          var msrp = Math.max(0.5, parseFloat(msrpEl.value || '24.99'));
+
+          var baseUnit = tier.t50;
+          var bracket = i18n.bracket50 || '50–199 bracket';
+          if (selectedQty >= 500) {
+            baseUnit = tier.t500;
+            bracket = i18n.bracket500 || '500+ bracket';
+          } else if (selectedQty >= 200) {
+            baseUnit = tier.t200;
+            bracket = i18n.bracket200 || '200–499 bracket';
+          }
+
+          var addon = brand.cost + pkg.cost;
+          var unit = baseUnit + addon;
+          var batch = unit * selectedQty;
+          var marginPct = msrp > 0 ? ((msrp - unit) / msrp) * 100 : 0;
+          var profit = (msrp - unit) * selectedQty;
+
+          document.getElementById('ew-out-unit').textContent = '$' + unit.toFixed(2);
+          document.getElementById('ew-out-batch').textContent = '$' + batch.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
+          document.getElementById('ew-out-base').textContent = '$' + baseUnit.toFixed(2) + '/' + pcWord + ' (' + bracket + ')';
+          document.getElementById('ew-out-addon').textContent = '+$' + addon.toFixed(2) + '/' + pcWord;
+          document.getElementById('ew-out-margin').textContent = marginPct.toFixed(1) + '% ($' + Math.round(profit).toLocaleString('en-US') + ' ' + (i18n.grossWord || 'gross') + ')';
+          document.getElementById('ew-out-sample').textContent = brand.sample;
+          document.getElementById('ew-out-lead').textContent = brand.days;
+
+          var reqWord = i18n.requiresMoq || 'requires MOQ';
+          var warnings = [];
+          if (selectedQty < brand.moq) warnings.push(brand.label + ' ' + reqWord + ' ' + brand.moq + ' ' + pcsWord + '.');
+          if (selectedQty < pkg.moq) warnings.push(pkg.label + ' ' + reqWord + ' ' + pkg.moq + ' ' + pcsWord + '.');
+          if (warnings.length) {
+            alertEl.textContent = (i18n.moqNoticePrefix || '⚠ MOQ Notice: ') + warnings.join(' ');
+            alertEl.hidden = false;
+          } else {
+            alertEl.hidden = true;
+          }
+        }
+
+        qtyBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            qtyBtns.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            selectedQty = parseInt(btn.getAttribute('data-qty') || '200', 10);
+            recalc();
+          });
+        });
+        [tierEl, brandEl, pkgEl, msrpEl].forEach(function (el) {
+          if (el) el.addEventListener('input', recalc);
+        });
+        recalc();
+      })();
+    </script>
+  </body>
+</html>

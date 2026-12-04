@@ -1,0 +1,597 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
+import { getLanguageFromURL, getLocalizedPath } from '../../i18n/utils';
+import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
+import { getPressKitCopy } from '../../i18n/authorityPagesLocalization';
+
+const currentLang = getLanguageFromURL(Astro.url);
+const ui = getUiElementsCopy(currentLang);
+const copy = getPressKitCopy(currentLang);
+
+const canonicalUrl = `https://fidgetsupply.com${getLocalizedPath('/press-kit', currentLang)}`;
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: copy.metaTitle,
+  description: copy.metaDesc,
+  url: canonicalUrl,
+  publisher: {
+    '@id': 'https://fidgetsupply.com/#organization'
+  }
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: copy.bcHome, item: `https://fidgetsupply.com${getLocalizedPath('/', currentLang)}` },
+    { '@type': 'ListItem', position: 2, name: copy.bcCurrent, item: canonicalUrl }
+  ]
+};
+
+const factRows = [
+  { label: copy.factLabels.entity, value: copy.factValues.entity },
+  { label: copy.factLabels.parent, value: copy.factValues.parent },
+  { label: copy.factLabels.hub, value: copy.factValues.hub },
+  { label: copy.factLabels.molds, value: copy.factValues.molds },
+  { label: copy.factLabels.tooling, value: copy.factValues.tooling },
+  { label: copy.factLabels.moq, value: copy.factValues.moq },
+  { label: copy.factLabels.branding, value: copy.factValues.branding },
+  { label: copy.factLabels.compliance, value: copy.factValues.compliance },
+  { label: copy.factLabels.desk, value: copy.factValues.desk }
+];
+
+const pressAssets = [
+  {
+    src: '/logo.svg',
+    title: 'Primary Vector Brand Logo (Light Mode SVG)',
+    spec: 'Scalable SVG · Transparent',
+    darkBg: false
+  },
+  {
+    src: '/logo-dark.svg',
+    title: 'Reversed Brand Logo (Dark Mode SVG)',
+    spec: 'Scalable SVG · Dark Header',
+    darkBg: true
+  },
+  {
+    src: '/images/hero-metal-edc-showcase.webp',
+    title: 'Metal EDC Fidget Catalog Showcase',
+    spec: 'WebP Studio Composition',
+    darkBg: false
+  },
+  {
+    src: '/images/factory/cnc-die-cast-metal-edc-components.webp',
+    title: 'CNC & Zamak #3 Die-Cast Components',
+    spec: 'WebP Studio Proof',
+    darkBg: false
+  },
+  {
+    src: '/images/factory/magnet-bearing-assembly-metal-fidgets.webp',
+    title: 'Neodymium Magnet & R188 Bearing Assembly',
+    spec: 'WebP Macro Assembly',
+    darkBg: false
+  },
+  {
+    src: '/images/factory/fiber-laser-engraving-eva-packaging-consolidation.webp',
+    title: '50W Fiber Laser & EVA Case Consolidation',
+    spec: 'WebP Factory Branding',
+    darkBg: false
+  },
+  {
+    src: '/images/factory/fuzhou-metal-edc-fidget-factory-supply-hub.webp',
+    title: 'Fuzhou Export Logistics & QC Consolidation Hub',
+    spec: 'WebP Export Center',
+    darkBg: false
+  }
+];
+---
+
+<Layout
+  title={copy.metaTitle}
+  description={copy.metaDesc}
+  activePage="press-kit"
+  ogImage="https://fidgetsupply.com/images/factory/fuzhou-metal-edc-fidget-factory-supply-hub.webp"
+  jsonLd={[webPageSchema, breadcrumbSchema]}
+>
+  <section class="grand-hero">
+    <div class="container grand-hero-grid">
+      <div class="grand-hero-info">
+        <nav class="hero-breadcrumb" aria-label="Breadcrumb">
+          <a href={getLocalizedPath('/', currentLang)}>{copy.bcHome}</a>
+          <span class="bc-sep">/</span>
+          <span class="bc-current">{copy.bcCurrent}</span>
+        </nav>
+
+        <div class="hero-badges-row">
+          <span class="badge badge-dark">{copy.heroBadge}</span>
+          <span class="badge badge-gold">Fuzhou, Fujian, China</span>
+        </div>
+
+        <h1 class="grand-hero-title">{copy.heroTitle}</h1>
+        <p class="grand-hero-lead">{copy.heroSub}</p>
+
+        <div class="hero-actions">
+          <a href={getLocalizedPath('/research', currentLang)} class="btn btn-accent btn-hero">
+            {copy.heroBtnResearch}
+          </a>
+          <a href="mailto:sales@fidgetsupply.com" class="btn btn-secondary-dark btn-hero">
+            {copy.heroBtnEmail}
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-showcase-card">
+        <div class="hero-showcase-top">
+          <span class="sku-pill">MEDIA &amp; CREATOR ASSETS</span>
+          <span class="hero-showcase-price">CC-BY-4.0</span>
+        </div>
+        <div class="hero-showcase-img-wrap">
+          <img
+            src="/images/factory/fuzhou-metal-edc-fidget-factory-supply-hub.webp"
+            alt={copy.heroTitle}
+            width="480"
+            height="360"
+            loading="eager"
+          />
+        </div>
+        <div class="hero-showcase-meta">
+          <span>NAP Verified</span>
+          <span>140 Ready Molds</span>
+          <span>Studio WebP + SVG</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pk-band pk-white">
+    <div class="container">
+      <GeoDirectAnswer title={copy.geoTitle} answer={copy.geoAnswer} />
+
+      <div class="pk-section-head">
+        <span class="badge">{copy.factBadge}</span>
+        <h2>{copy.factTitle}</h2>
+        <p>{copy.factSub}</p>
+      </div>
+
+      <div class="pk-profile-grid">
+        <div class="pk-table-wrap">
+          <table class="pk-fact-table">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Verified Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              {factRows.map((row) => (
+                <tr>
+                  <th>{row.label}</th>
+                  <td>{row.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="pk-bio-card">
+          <h3>{copy.bioCardTitle}</h3>
+          <p class="pk-bio-note">{copy.bioCardNote}</p>
+          <blockquote class="pk-bio-quote" id="official-bio-text">
+            {copy.officialBio}
+          </blockquote>
+          <button
+            type="button"
+            id="copy-official-bio-btn"
+            class="pk-copy-bio-btn"
+            data-copied-msg={ui.copiedLabel}
+          >
+            {copy.copyBioBtn}
+          </button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="pk-band pk-slate">
+    <div class="container">
+      <div class="pk-section-head">
+        <span class="badge">{copy.galleryBadge}</span>
+        <h2>{copy.galleryTitle}</h2>
+        <p>{copy.gallerySub}</p>
+      </div>
+
+      <div class="pk-asset-grid">
+        {pressAssets.map((asset) => (
+          <article class="pk-asset-card">
+            <div class:list={['pk-asset-preview', { 'pk-dark-preview': asset.darkBg }]}>
+              <img src={asset.src} alt={asset.title} width="400" height="300" loading="lazy" />
+            </div>
+            <div class="pk-asset-body">
+              <strong>{asset.title}</strong>
+              <span class="pk-asset-spec">{asset.spec}</span>
+              <div class="pk-asset-actions">
+                <a href={asset.src} download class="pk-btn-dl">
+                  {copy.downloadLabel}
+                </a>
+                <button
+                  type="button"
+                  class="pk-btn-credit"
+                  data-copied-msg={ui.copiedLabel}
+                  data-credit-html='<a href="https://fidgetsupply.com/press-kit">Image source: FidgetSupply.com</a>'
+                >
+                  {copy.copyCreditBtn}
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pk-band pk-white">
+    <div class="container">
+      <div class="pk-policy-card">
+        <h2>{copy.policyTitle}</h2>
+        <p class="pk-policy-sub">{copy.policySub}</p>
+        <ul class="pk-policy-list">
+          {copy.policyItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="pk-dark-cta">
+        <div class="pk-dark-cta-copy">
+          <h2>{copy.ctaTitle}</h2>
+          <p>{copy.ctaDesc}</p>
+        </div>
+        <div class="pk-dark-cta-actions">
+          <a href={getLocalizedPath('/contact', currentLang)} class="btn-pk-primary">
+            {copy.ctaBtnContact}
+          </a>
+          <a href={getLocalizedPath('/collections/tuning-fork-fidget-sliders', currentLang)} class="btn-pk-secondary">
+            {copy.ctaBtnTuningFork}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  (function () {
+    var bioBtn = document.getElementById('copy-official-bio-btn');
+    var bioEl = document.getElementById('official-bio-text');
+    if (bioBtn && bioEl) {
+      bioBtn.addEventListener('click', function () {
+        var txt = (bioEl.textContent || '').trim();
+        if (!txt || !navigator.clipboard || !navigator.clipboard.writeText) return;
+        var orig = bioBtn.textContent;
+        navigator.clipboard.writeText(txt).then(function () {
+          bioBtn.textContent = bioBtn.getAttribute('data-copied-msg') || '✓ Copied';
+          setTimeout(function () { bioBtn.textContent = orig; }, 2200);
+        }).catch(function () {});
+      });
+    }
+
+    document.querySelectorAll('.pk-btn-credit').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var html = btn.getAttribute('data-credit-html') || '';
+        if (!html || !navigator.clipboard || !navigator.clipboard.writeText) return;
+        var orig = btn.textContent;
+        navigator.clipboard.writeText(html).then(function () {
+          btn.textContent = btn.getAttribute('data-copied-msg') || '✓ Copied';
+          setTimeout(function () { btn.textContent = orig; }, 2000);
+        }).catch(function () {});
+      });
+    });
+  })();
+</script>
+
+<style>
+  .pk-band {
+    padding: 3.25rem 0;
+  }
+  .pk-white {
+    background: #ffffff;
+  }
+  .pk-slate {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .pk-section-head {
+    margin: 1.5rem 0 1.4rem;
+  }
+  .pk-section-head h2 {
+    margin: 0.45rem 0 0.4rem;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    color: #0f172a;
+  }
+  .pk-section-head p {
+    margin: 0;
+    color: #475569;
+    font-size: 0.94rem;
+  }
+  .pk-profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .pk-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.95rem;
+    min-width: 0;
+  }
+  .pk-fact-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .pk-fact-table thead th {
+    background: #0f172a;
+    color: #ffffff;
+    text-align: left;
+    padding: 0.8rem 1rem;
+    font-size: 0.8rem;
+  }
+  .pk-fact-table tbody th {
+    background: #f8fafc;
+    color: #0f172a;
+    text-align: left;
+    padding: 0.8rem 1rem;
+    width: 34%;
+    border-top: 1px solid #e2e8f0;
+    font-weight: 700;
+  }
+  .pk-fact-table tbody td {
+    padding: 0.8rem 1rem;
+    border-top: 1px solid #e2e8f0;
+    color: #334155;
+    line-height: 1.5;
+  }
+  .pk-fact-table tbody tr:hover td {
+    background: #f1f5f9;
+  }
+  .pk-bio-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.95rem;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 0;
+  }
+  .pk-bio-card h3 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 1.05rem;
+  }
+  .pk-bio-note {
+    margin: 0;
+    color: #475569;
+    font-size: 0.84rem;
+  }
+  .pk-bio-quote {
+    margin: 0;
+    padding: 0.95rem 1rem;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0284c7;
+    border-radius: 0.5rem;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: #1e293b;
+  }
+  .pk-copy-bio-btn {
+    padding: 0.65rem 1.05rem;
+    border-radius: 8px;
+    border: 1px solid #0f172a;
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    align-self: flex-start;
+  }
+  .pk-copy-bio-btn:hover {
+    background: #0369a1;
+    border-color: #0369a1;
+  }
+  .pk-asset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .pk-asset-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transform: translateZ(0);
+  }
+  .pk-asset-preview {
+    background: #f1f5f9;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem;
+  }
+  .pk-dark-preview {
+    background: #0f172a;
+  }
+  .pk-asset-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 0.45rem;
+  }
+  .pk-asset-body {
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+  }
+  .pk-asset-body strong {
+    color: #0f172a;
+    font-size: 0.94rem;
+    line-height: 1.35;
+  }
+  .pk-asset-spec {
+    color: #64748b;
+    font-size: 0.78rem;
+  }
+  .pk-asset-actions {
+    margin-top: auto;
+    padding-top: 0.55rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pk-btn-dl {
+    padding: 0.45rem 0.75rem;
+    border-radius: 7px;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .pk-btn-dl:hover {
+    background: #0369a1;
+  }
+  .pk-btn-credit {
+    padding: 0.45rem 0.75rem;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pk-policy-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 1rem;
+    padding: 1.65rem;
+    margin-bottom: 2rem;
+  }
+  .pk-policy-card h2 {
+    margin: 0 0 0.4rem;
+    color: #0f172a;
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+  }
+  .pk-policy-sub {
+    margin: 0 0 1rem;
+    color: #475569;
+    font-size: 0.92rem;
+  }
+  .pk-policy-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: #1e293b;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .pk-dark-cta {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    border-radius: 1.15rem;
+    padding: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
+    transform: translateZ(0);
+  }
+  .pk-dark-cta-copy {
+    max-width: 600px;
+  }
+  .pk-dark-cta-copy h2 {
+    margin: 0 0 0.4rem;
+    color: #ffffff !important;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+  }
+  .pk-dark-cta-copy p {
+    margin: 0;
+    color: #cbd5e1 !important;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .pk-dark-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .btn-pk-primary {
+    padding: 0.7rem 1.25rem;
+    border-radius: 8px;
+    background: #0284c7;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+  .btn-pk-primary:hover {
+    background: #0369a1;
+  }
+  .btn-pk-secondary {
+    padding: 0.7rem 1.25rem;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+  .btn-pk-secondary:hover {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  @media (max-width: 960px) {
+    .pk-profile-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pk-asset-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .pk-asset-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pk-fact-table tbody th {
+      width: 38%;
+      min-width: 110px;
+      padding: 0.75rem;
+      font-size: 0.82rem;
+    }
+  }
+</style>

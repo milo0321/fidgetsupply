@@ -1,0 +1,554 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
+import benchmarks from '../../../public/data/metal-fidget-benchmarks.json';
+import { getLanguageFromURL, getLocalizedPath, useTranslations } from '../../i18n/utils';
+import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
+import { getResearchPageCopy } from '../../i18n/authorityPagesLocalization';
+
+const currentLang = getLanguageFromURL(Astro.url);
+const t = useTranslations(currentLang);
+const ui = getUiElementsCopy(currentLang);
+const copy = getResearchPageCopy(currentLang);
+
+const canonicalUrl = `https://fidgetsupply.com${getLocalizedPath('/research', currentLang)}`;
+const maxColCount = Math.max(...benchmarks.catalogSummary.collections.map((c) => c.readyMoldCount), 1);
+const maxDensity = 8.5;
+
+const datasetSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: '2026 Metal EDC Fidget Supply Chain & Metallurgy Benchmarks (140 Ready Molds)',
+  description: copy.metaDesc,
+  url: canonicalUrl,
+  version: benchmarks.metadata.version,
+  dateModified: benchmarks.metadata.updatedDate,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: {
+    '@id': 'https://fidgetsupply.com/#organization'
+  },
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/json',
+      contentUrl: 'https://fidgetsupply.com/data/metal-fidget-benchmarks.json'
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'text/csv',
+      contentUrl: 'https://fidgetsupply.com/data/metal-fidget-benchmarks.csv'
+    }
+  ]
+};
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: copy.heroTitle,
+  description: copy.metaDesc,
+  datePublished: '2026-12-03',
+  dateModified: benchmarks.metadata.updatedDate,
+  url: canonicalUrl,
+  image: 'https://fidgetsupply.com/images/insights/zinc-vs-cnc-metallurgy-hero.webp',
+  author: {
+    '@id': 'https://fidgetsupply.com/#organization'
+  },
+  publisher: {
+    '@id': 'https://fidgetsupply.com/#organization'
+  }
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: copy.bcHome, item: `https://fidgetsupply.com${getLocalizedPath('/', currentLang)}` },
+    { '@type': 'ListItem', position: 2, name: copy.bcCurrent, item: canonicalUrl }
+  ]
+};
+
+const techRows = [
+  {
+    domain: 'N35 vs N52 Neodymium Pull Force',
+    spec: `${benchmarks.magneticsAndAcoustics.neodymiumPullComparison.n35SurfaceGaussApprox} vs ${benchmarks.magneticsAndAcoustics.neodymiumPullComparison.n52SurfaceGaussApprox} (+${benchmarks.magneticsAndAcoustics.neodymiumPullComparison.n52VsN35PullForceDeltaPct}% snap)`,
+    standard: benchmarks.magneticsAndAcoustics.neodymiumPullComparison.note
+  },
+  {
+    domain: 'Acoustic Tuning-Fork Chime',
+    spec: benchmarks.magneticsAndAcoustics.acousticTuningForkWindowHz,
+    standard: `Precision cantilevered CNC 304/316L SS & Zr702 fork prongs (${benchmarks.magneticsAndAcoustics.bearingStandards.join(' · ')})`
+  },
+  {
+    domain: '50W Fiber Laser vs Deep Color Fill',
+    spec: `${benchmarks.customizationAndPackagingStandards.permanentLogoBrandingMethods.fiberLaser50W} | ${benchmarks.customizationAndPackagingStandards.permanentLogoBrandingMethods.deepLaserColorFill}`,
+    standard: benchmarks.customizationAndPackagingStandards.permanentLogoBrandingMethods.notRecommendedOnMetal
+  },
+  {
+    domain: 'Packaging & Anti-Oxidation Standard',
+    spec: `Vacuum Pouch $0.00 · Stock EVA +$0.75+/pc (MOQ 100) · Rigid Box +$1.45+/pc (MOQ 500)`,
+    standard: benchmarks.customizationAndPackagingStandards.packagingOptions.windowedMetalTinOrCustomPackagingMold
+  },
+  {
+    domain: 'Paid Evaluation Samples & Proofing',
+    spec: `1-Pc Paid Unit ($50 50W Laser / $80-$150 Deep Color) + Buyer Courier`,
+    standard: `${benchmarks.customizationAndPackagingStandards.paidEvaluationSamples.digitalVectorProofHours} | EX-Factory prep ${benchmarks.customizationAndPackagingStandards.exFactoryDispatchPrepBusinessDays.blankStock} blank / ${benchmarks.customizationAndPackagingStandards.exFactoryDispatchPrepBusinessDays.customLogoProduction} custom`
+  },
+  {
+    domain: 'Safety & Air-Freight Magnet Limits',
+    spec: benchmarks.complianceThresholds.airFreightMagneticLimit,
+    standard: `${benchmarks.complianceThresholds.usCpscMagnetSafety} · ${benchmarks.complianceThresholds.euAndChemicalStandards.join(', ')} · HS ${benchmarks.complianceThresholds.commonHsCodes.join(' / ')}`
+  }
+];
+---
+
+<Layout
+  title={copy.metaTitle}
+  description={copy.metaDesc}
+  activePage="research"
+  ogImage="https://fidgetsupply.com/images/insights/zinc-vs-cnc-metallurgy-hero.webp"
+  jsonLd={[datasetSchema, articleSchema, breadcrumbSchema]}
+>
+  <section class="grand-hero">
+    <div class="container grand-hero-grid">
+      <div class="grand-hero-info">
+        <nav class="hero-breadcrumb" aria-label="Breadcrumb">
+          <a href={getLocalizedPath('/', currentLang)}>{copy.bcHome}</a>
+          <span class="bc-sep">/</span>
+          <span class="bc-current">{copy.bcCurrent}</span>
+        </nav>
+
+        <div class="hero-badges-row">
+          <span class="badge badge-dark">{copy.heroBadge}</span>
+          <span class="badge badge-gold">Fuzhou Export Hub</span>
+        </div>
+
+        <h1 class="grand-hero-title">{copy.heroTitle}</h1>
+        <p class="grand-hero-lead">{copy.heroSub}</p>
+
+        <div class="hero-glass-grid">
+          <div class="glass-kpi-card">
+            <span class="glass-kpi-label">{copy.kpiMoldsLabel}</span>
+            <strong class="glass-kpi-val">{benchmarks.catalogSummary.totalReadyMolds} {copy.readyMoldsWord}</strong>
+          </div>
+          <div class="glass-kpi-card">
+            <span class="glass-kpi-label">{copy.kpiPriceLabel}</span>
+            <strong class="glass-kpi-val">${benchmarks.catalogSummary.globalExwPriceRangeUsd.minUsd}–${benchmarks.catalogSummary.globalExwPriceRangeUsd.maxUsd}</strong>
+          </div>
+          <div class="glass-kpi-card">
+            <span class="glass-kpi-label">{copy.kpiDeltaLabel}</span>
+            <strong class="glass-kpi-val">+{benchmarks.magneticsAndAcoustics.neodymiumPullComparison.n52VsN35PullForceDeltaPct}%</strong>
+          </div>
+          <div class="glass-kpi-card">
+            <span class="glass-kpi-label">{copy.kpiMoldFeeLabel}</span>
+            <strong class="glass-kpi-val">$0.00</strong>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.csv" class="btn btn-accent btn-hero">
+            {copy.downloadCsvBtn}
+          </a>
+          <a href={getLocalizedPath('/landed-cost-calculator', currentLang)} class="btn btn-secondary-dark btn-hero">
+            {copy.openCalcBtn}
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-showcase-card">
+        <div class="hero-showcase-top">
+          <span class="sku-pill">CC-BY-4.0 OPEN BENCHMARKS</span>
+          <span class="hero-showcase-price">v{benchmarks.metadata.version}</span>
+        </div>
+        <div class="hero-showcase-img-wrap">
+          <img
+            src="/images/insights/zinc-vs-cnc-metallurgy-hero.webp"
+            alt={copy.heroTitle}
+            width="480"
+            height="360"
+            loading="eager"
+          />
+        </div>
+        <div class="hero-showcase-meta">
+          <span>{benchmarks.catalogSummary.totalReadyMolds} Ready Molds</span>
+          <span>7 Alloys Tested</span>
+          <span>JSON &amp; CSV Open Data</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="research-band band-white">
+    <div class="container">
+      <GeoDirectAnswer title={copy.geoTitle} answer={copy.geoAnswer} />
+
+      <div class="charts-grid">
+        <article class="chart-card">
+          <h2>{copy.chart1Title}</h2>
+          <p class="chart-sub">{copy.chart1Sub}</p>
+          <div class="svg-chart-wrap">
+            <svg viewBox="0 0 640 270" width="640" height="270" role="img" aria-label={copy.chart1Title}>
+              <title>{copy.chart1Title}</title>
+              {benchmarks.catalogSummary.collections.map((col, idx) => {
+                const y = 16 + idx * 42;
+                const barW = Math.round((col.readyMoldCount / maxColCount) * 300);
+                return (
+                  <g>
+                    <text x="8" y={y + 18} fill="#0f172a" font-size="12.5" font-weight="700">{col.name}</text>
+                    <rect x="235" y={y + 4} width="300" height="20" rx="6" fill="#e2e8f0" />
+                    <rect x="235" y={y + 4} width={barW} height="20" rx="6" fill="#0284c7" />
+                    <text x={245 + barW} y={y + 18} fill="#0f172a" font-size="12" font-weight="800">
+                      {col.readyMoldCount} (${col.minUsd.toFixed(2)}–${col.maxUsd.toFixed(2)})
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <h2>{copy.chart2Title}</h2>
+          <p class="chart-sub">{copy.chart2Sub}</p>
+          <div class="svg-chart-wrap">
+            <svg viewBox="0 0 640 310" width="640" height="310" role="img" aria-label={copy.chart2Title}>
+              <title>{copy.chart2Title}</title>
+              {benchmarks.metallurgyBenchmarks.map((mat, idx) => {
+                const y = 16 + idx * 42;
+                const barW = Math.round((mat.densityGcm3 / maxDensity) * 280);
+                const shortName = mat.material.split('(')[0].trim();
+                return (
+                  <g>
+                    <text x="8" y={y + 18} fill="#0f172a" font-size="12" font-weight="700">{shortName}</text>
+                    <rect x="245" y={y + 4} width="280" height="20" rx="6" fill="#e2e8f0" />
+                    <rect x="245" y={y + 4} width={barW} height="20" rx="6" fill="#0f172a" />
+                    <text x={255 + barW} y={y + 18} fill="#0369a1" font-size="12" font-weight="800">
+                      {mat.densityGcm3} g/cm³
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="research-band band-slate">
+    <div class="container">
+      <div class="section-header-left">
+        <h2>{copy.matTableTitle}</h2>
+        <p>{copy.matTableSub}</p>
+      </div>
+
+      <div class="table-scroll-wrap">
+        <table class="benchmark-table">
+          <thead>
+            <tr>
+              <th>{copy.colMaterial}</th>
+              <th>{copy.colDensity}</th>
+              <th>{copy.colProcess}</th>
+              <th>{copy.colExw}</th>
+              <th>{copy.colBestUse}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {benchmarks.metallurgyBenchmarks.map((row) => (
+              <tr>
+                <td><strong>{row.material}</strong></td>
+                <td>{row.densityGcm3}</td>
+                <td>{row.process}</td>
+                <td class="mono-price">${row.typicalExwRangeUsd}</td>
+                <td>{row.bestUseCase}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-header-left" style="margin-top: 2.75rem;">
+        <h2>{copy.techMatrixTitle}</h2>
+        <p>{copy.techMatrixSub}</p>
+      </div>
+
+      <div class="table-scroll-wrap">
+        <table class="benchmark-table">
+          <thead>
+            <tr>
+              <th>{copy.colParam}</th>
+              <th>{copy.colSpec}</th>
+              <th>{copy.colStandard}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {techRows.map((tr) => (
+              <tr>
+                <td><strong>{tr.domain}</strong></td>
+                <td class="mono-price">{tr.spec}</td>
+                <td>{tr.standard}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="research-band band-white">
+    <div class="container">
+      <div class="cite-research-card">
+        <div class="cite-research-copy">
+          <span class="badge">{copy.citeBoxBadge}</span>
+          <h2>{copy.citeBoxTitle}</h2>
+          <p>{copy.citeBoxDesc}</p>
+        </div>
+        <div class="cite-research-actions">
+          <button
+            type="button"
+            id="copy-research-cite"
+            class="btn-cite-dark"
+            data-copied-msg={ui.copiedLabel}
+            data-cite-html='<a href="https://fidgetsupply.com/research">FidgetSupply 2026 Metal EDC Supply Chain Benchmarks</a>'
+          >
+            {copy.copyCitationBtn}
+          </button>
+          <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.json" class="btn-cite-outline">
+            {copy.downloadJsonBtn}
+          </a>
+          <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.csv" class="btn-cite-outline">
+            {copy.downloadCsvBtn}
+          </a>
+          <a href={getLocalizedPath('/press-kit', currentLang)} class="btn-cite-outline">
+            {copy.openPressBtn}
+          </a>
+        </div>
+      </div>
+
+      <div class="section-header-left" style="margin-top: 2.75rem;">
+        <h2>{copy.hubTitle}</h2>
+        <p>{copy.hubSub}</p>
+      </div>
+
+      <div class="research-hub-grid">
+        {benchmarks.catalogSummary.collections.map((c) => (
+          <a href={getLocalizedPath(`/collections/${c.slug}`, currentLang)} class="hub-col-card">
+            <strong>{t(`col.${c.slug}.short` as any)}</strong>
+            <span class="hub-col-meta">{c.readyMoldCount} {copy.readyMoldsWord} · ${c.minUsd.toFixed(2)}–${c.maxUsd.toFixed(2)} EXW</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('copy-research-cite');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var html = btn.getAttribute('data-cite-html') || '';
+      if (!html || !navigator.clipboard || !navigator.clipboard.writeText) return;
+      var orig = btn.textContent;
+      navigator.clipboard.writeText(html).then(function () {
+        btn.textContent = btn.getAttribute('data-copied-msg') || '✓ Copied';
+        setTimeout(function () { btn.textContent = orig; }, 2200);
+      }).catch(function () {});
+    });
+  })();
+</script>
+
+<style>
+  .research-band {
+    padding: 3.25rem 0;
+  }
+  .band-white {
+    background: #ffffff;
+  }
+  .band-slate {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+  }
+  .chart-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 1rem;
+    padding: 1.4rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .chart-card h2 {
+    margin: 0 0 0.45rem;
+    font-size: 1.1rem;
+    color: #0f172a;
+  }
+  .chart-sub {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+    color: #475569;
+    line-height: 1.5;
+  }
+  .svg-chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .svg-chart-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 500px;
+  }
+  .section-header-left h2 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+    color: #0f172a;
+  }
+  .section-header-left p {
+    margin: 0 0 1.25rem;
+    color: #475569;
+    font-size: 0.94rem;
+  }
+  .table-scroll-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.9rem;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  }
+  .benchmark-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 0.88rem;
+  }
+  .benchmark-table thead th {
+    background: #0f172a;
+    color: #ffffff;
+    text-align: left;
+    padding: 0.9rem 1rem;
+    font-weight: 700;
+    font-size: 0.82rem;
+  }
+  .benchmark-table tbody td {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid #e2e8f0;
+    color: #1e293b;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .benchmark-table tbody tr:hover td {
+    background: #f1f5f9;
+  }
+  .mono-price {
+    font-weight: 700;
+    color: #0369a1 !important;
+  }
+  .cite-research-card {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    border-radius: 1.15rem;
+    padding: 1.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+    overflow: hidden;
+    transform: translateZ(0);
+  }
+  .cite-research-copy h2 {
+    margin: 0.55rem 0 0.45rem;
+    color: #ffffff !important;
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+  }
+  .cite-research-copy p {
+    margin: 0;
+    color: #cbd5e1 !important;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .cite-research-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+  .btn-cite-dark {
+    padding: 0.65rem 1.1rem;
+    border-radius: 8px;
+    border: 1px solid #0284c7;
+    background: #0284c7;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .btn-cite-dark:hover {
+    background: #0369a1;
+  }
+  .btn-cite-outline {
+    padding: 0.65rem 1.1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.86rem;
+    text-decoration: none;
+  }
+  .btn-cite-outline:hover {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .research-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .hub-col-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.15rem 1.2rem;
+    border-radius: 0.85rem;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    text-decoration: none;
+    min-width: 0;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .hub-col-card:hover {
+    border-color: #0284c7;
+    transform: translateY(-2px);
+  }
+  .hub-col-card strong {
+    color: #0f172a;
+    font-size: 0.98rem;
+  }
+  .hub-col-meta {
+    color: #0369a1;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  @media (max-width: 960px) {
+    .charts-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .research-hub-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .research-hub-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

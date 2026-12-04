@@ -8,6 +8,10 @@
     "license": "CC-BY-4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "citationUrl": "https://fidgetsupply.com/data/metal-fidget-benchmarks.json",
+    "csvDatasetUrl": "https://fidgetsupply.com/data/metal-fidget-benchmarks.csv",
+    "researchReportUrl": "https://fidgetsupply.com/research",
+    "pressKitUrl": "https://fidgetsupply.com/press-kit",
+    "embedCalculatorUrl": "https://fidgetsupply.com/embed/cost-calculator",
     "methodologyUrl": "https://fidgetsupply.com/about#editorial-methodology",
     "interactiveCalculatorUrl": "https://fidgetsupply.com/landed-cost-calculator"
   },

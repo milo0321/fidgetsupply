@@ -1,0 +1,49 @@
+{
+  "auditedAt": "2026-12-04T07:00:24.484Z",
+  "datasets": {
+    "moldCount": 140,
+    "csvRows": 25
+  },
+  "disavowDomainCount": 150,
+  "newlyAddedSpamDomains": [],
+  "distributionPackCount": 5,
+  "builtArtifacts": {
+    "rss.xml": true,
+    "data/metal-fidget-benchmarks.json": true,
+    "data/metal-fidget-benchmarks.csv": true,
+    "research/index.html": true,
+    "press-kit/index.html": true,
+    "embed/cost-calculator/index.html": true
+  },
+  "sameAsUrls": [
+    "https://ruixinggifts.com",
+    "https://carrysourcing.com",
+    "https://ecopacksourcing.com",
+    "https://cafesupplychain.com",
+    "https://medalpinsupply.com",
+    "https://towelsourcing.com"
+  ],
+  "registeredExternalProfiles": [],
+  "missingExternalProfiles": [
+    {
+      "name": "GitHub Organization",
+      "estimatedDa": 96
+    },
+    {
+      "name": "YouTube Official Channel",
+      "estimatedDa": 100
+    },
+    {
+      "name": "LinkedIn Company Page",
+      "estimatedDa": 99
+    },
+    {
+      "name": "Crunchbase",
+      "estimatedDa": 91
+    },
+    {
+      "name": "Made-in-China / B2B Directory",
+      "estimatedDa": 85
+    }
+  ]
+}

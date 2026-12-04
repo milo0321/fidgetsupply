@@ -28,3 +28,7 @@
 /api/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+/embed/*
+  X-Robots-Tag: noindex, follow
+  Content-Security-Policy: frame-ancestors *

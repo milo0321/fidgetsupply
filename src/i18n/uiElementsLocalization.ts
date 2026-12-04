@@ -90,6 +90,14 @@ export interface UiElementsCopy {
   csMeta1: string;
   csMeta2: string;
   csMeta3: string;
+  footerResearch: string;
+  footerPressKit: string;
+  footerRssFeed: string;
+  copyEmbedBtn: string;
+  csvDatasetBtn: string;
+  embedPreviewLink: string;
+  embedCreditPrefix: string;
+  embedOpenFull: string;
 }
 
 const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
@@ -182,7 +190,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Lab Verified',
     csMeta1: '3-Layer Magnet Lock',
     csMeta2: 'XRF Alloy Screening',
-    csMeta3: 'Amazon GCC Ready'
+    csMeta3: 'Amazon GCC Ready',
+    footerResearch: '2026 Supply Chain Benchmarks',
+    footerPressKit: 'Media & Press Kit',
+    footerRssFeed: 'Engineering RSS Feed',
+    copyEmbedBtn: '🧩 Copy Embed Widget (<iframe>)',
+    csvDatasetBtn: 'CSV Dataset ↓',
+    embedPreviewLink: 'Live Widget Preview →',
+    embedCreditPrefix: 'Powered by',
+    embedOpenFull: 'Open Full Calculator & Inquiry →'
   },
   de: {
     footerPriceMatrix: '140-SKU Preisliste',
@@ -273,7 +289,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Laborgeprüft',
     csMeta1: '3-fach Magnetsicherung',
     csMeta2: 'XRF-Legierungsscan',
-    csMeta3: 'Amazon GCC bereit'
+    csMeta3: 'Amazon GCC bereit',
+    footerResearch: 'Lieferketten-Benchmarks 2026',
+    footerPressKit: 'Presse- & Medien-Kit',
+    footerRssFeed: 'Technischer RSS-Feed',
+    copyEmbedBtn: '🧩 Widget-Code kopieren (<iframe>)',
+    csvDatasetBtn: 'CSV-Datensatz ↓',
+    embedPreviewLink: 'Live-Widget-Vorschau →',
+    embedCreditPrefix: 'Bereitgestellt von',
+    embedOpenFull: 'Vollkalkulator & Anfrage öffnen →'
   },
   fr: {
     footerPriceMatrix: 'Tarifaire 140 Moules',
@@ -364,7 +388,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Vérifié en Labo',
     csMeta1: 'Verrouillage Aimants 3 Niveaux',
     csMeta2: 'Analyse Alliages XRF',
-    csMeta3: 'Prêt GCC Amazon'
+    csMeta3: 'Prêt GCC Amazon',
+    footerResearch: 'Benchmarks Chaîne d’Approvisionnement 2026',
+    footerPressKit: 'Dossier de Presse & Médias',
+    footerRssFeed: 'Flux RSS Ingénierie',
+    copyEmbedBtn: '🧩 Copier le Widget (<iframe>)',
+    csvDatasetBtn: 'Données CSV ↓',
+    embedPreviewLink: 'Aperçu du Widget →',
+    embedCreditPrefix: 'Propulsé par',
+    embedOpenFull: 'Ouvrir le Calculateur Complet →'
   },
   nl: {
     footerPriceMatrix: '140-SKU Prijslijst',
@@ -455,7 +487,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Labgeverifieerd',
     csMeta1: '3-Laags Magneetslot',
     csMeta2: 'XRF Legeringstest',
-    csMeta3: 'Amazon GCC Gereed'
+    csMeta3: 'Amazon GCC Gereed',
+    footerResearch: '2026 Supply Chain Benchmarks',
+    footerPressKit: 'Pers- & Mediakit',
+    footerRssFeed: 'Technische RSS-Feed',
+    copyEmbedBtn: '🧩 Widget-code kopiëren (<iframe>)',
+    csvDatasetBtn: 'CSV-dataset ↓',
+    embedPreviewLink: 'Live Widget Voorbeeld →',
+    embedCreditPrefix: 'Aangedreven door',
+    embedOpenFull: 'Volledige Calculator & Offerte →'
   },
   es: {
     footerPriceMatrix: 'Tarifa 140 Moldes',
@@ -546,7 +586,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Verificado Lab',
     csMeta1: 'Bloqueo Imán 3 Capas',
     csMeta2: 'Escaneo Aleación XRF',
-    csMeta3: 'Listo GCC Amazon'
+    csMeta3: 'Listo GCC Amazon',
+    footerResearch: 'Benchmarks de Suministro 2026',
+    footerPressKit: 'Kit de Prensa y Medios',
+    footerRssFeed: 'Feed RSS de Ingeniería',
+    copyEmbedBtn: '🧩 Copiar Widget (<iframe>)',
+    csvDatasetBtn: 'Datos CSV ↓',
+    embedPreviewLink: 'Vista previa del Widget →',
+    embedCreditPrefix: 'Impulsado por',
+    embedOpenFull: 'Abrir Calculadora Completa →'
   },
   it: {
     footerPriceMatrix: 'Listino 140 Stampi',
@@ -637,7 +685,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Verificato Lab',
     csMeta1: 'Blocco Magnetico 3 Livelli',
     csMeta2: 'Analisi Leghe XRF',
-    csMeta3: 'Pronto GCC Amazon'
+    csMeta3: 'Pronto GCC Amazon',
+    footerResearch: 'Benchmark Filiera 2026',
+    footerPressKit: 'Kit Stampa e Media',
+    footerRssFeed: 'Feed RSS Tecnico',
+    copyEmbedBtn: '🧩 Copia Widget (<iframe>)',
+    csvDatasetBtn: 'Dataset CSV ↓',
+    embedPreviewLink: 'Anteprima Widget →',
+    embedCreditPrefix: 'Fornito da',
+    embedOpenFull: 'Apri Calcolatore Completo →'
   },
   pt: {
     footerPriceMatrix: 'Tabela 140 Moldes',
@@ -728,7 +784,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Verificado Lab',
     csMeta1: 'Trava Magnética 3 Camadas',
     csMeta2: 'Análise Ligas XRF',
-    csMeta3: 'Pronto GCC Amazon'
+    csMeta3: 'Pronto GCC Amazon',
+    footerResearch: 'Benchmarks da Cadeia 2026',
+    footerPressKit: 'Kit de Imprensa e Mídia',
+    footerRssFeed: 'Feed RSS de Engenharia',
+    copyEmbedBtn: '🧩 Copiar Widget (<iframe>)',
+    csvDatasetBtn: 'Dataset CSV ↓',
+    embedPreviewLink: 'Pré-visualizar Widget →',
+    embedCreditPrefix: 'Desenvolvido por',
+    embedOpenFull: 'Abrir Calculadora Completa →'
   },
   sv: {
     footerPriceMatrix: '140-SKU Prislista',
@@ -819,7 +883,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Labbverifierad',
     csMeta1: '3-Lagers Magnetlås',
     csMeta2: 'XRF-Legeringstest',
-    csMeta3: 'Amazon GCC Klar'
+    csMeta3: 'Amazon GCC Klar',
+    footerResearch: '2026 Leverantörsbenchmarks',
+    footerPressKit: 'Press- & Mediakit',
+    footerRssFeed: 'Teknisk RSS-feed',
+    copyEmbedBtn: '🧩 Kopiera Widget (<iframe>)',
+    csvDatasetBtn: 'CSV-data ↓',
+    embedPreviewLink: 'Förhandsgranska Widget →',
+    embedCreditPrefix: 'Drivs av',
+    embedOpenFull: 'Öppna Fullständig Kalkylator →'
   },
   da: {
     footerPriceMatrix: '140-SKU Prisliste',
@@ -910,7 +982,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Labverificeret',
     csMeta1: '3-Lags Magnetlås',
     csMeta2: 'XRF Legeringstest',
-    csMeta3: 'Amazon GCC Klar'
+    csMeta3: 'Amazon GCC Klar',
+    footerResearch: '2026 Forsyningsbenchmarks',
+    footerPressKit: 'Presse- & Mediekit',
+    footerRssFeed: 'Teknisk RSS-feed',
+    copyEmbedBtn: '🧩 Kopiér Widget (<iframe>)',
+    csvDatasetBtn: 'CSV-datasæt ↓',
+    embedPreviewLink: 'Live Widget-visning →',
+    embedCreditPrefix: 'Drevet af',
+    embedOpenFull: 'Åbn Fuld Prisberegner →'
   },
   no: {
     footerPriceMatrix: '140-SKU Prisliste',
@@ -1001,7 +1081,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Labverifisert',
     csMeta1: '3-Lags Magnetlås',
     csMeta2: 'XRF Legeringssjekk',
-    csMeta3: 'Amazon GCC Klar'
+    csMeta3: 'Amazon GCC Klar',
+    footerResearch: '2026 Leverandørbenchmarks',
+    footerPressKit: 'Presse- & Mediesett',
+    footerRssFeed: 'Teknisk RSS-feed',
+    copyEmbedBtn: '🧩 Kopier Widget (<iframe>)',
+    csvDatasetBtn: 'CSV-datasett ↓',
+    embedPreviewLink: 'Forhåndsvis Widget →',
+    embedCreditPrefix: 'Drevet av',
+    embedOpenFull: 'Åpne Full Kalkulator →'
   },
   fi: {
     footerPriceMatrix: '140-SKU Hinnasto',
@@ -1092,7 +1180,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Labratarkistettu',
     csMeta1: '3-Kerroksinen Magneettilukko',
     csMeta2: 'XRF-Metalliseostesti',
-    csMeta3: 'Amazon GCC Valmis'
+    csMeta3: 'Amazon GCC Valmis',
+    footerResearch: '2026 Toimitusketju-vertailu',
+    footerPressKit: 'Lehdistö- & Mediakitti',
+    footerRssFeed: 'Tekninen RSS-syöte',
+    copyEmbedBtn: '🧩 Kopioi Widget (<iframe>)',
+    csvDatasetBtn: 'CSV-aineisto ↓',
+    embedPreviewLink: 'Esikatsele Widgetiä →',
+    embedCreditPrefix: 'Tarjoaa',
+    embedOpenFull: 'Avaa Täysi Laskuri →'
   },
   pl: {
     footerPriceMatrix: 'Cennik 140 Form',
@@ -1183,7 +1279,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Zweryfikowane Lab',
     csMeta1: '3-Stopniowa Blokada Magnesu',
     csMeta2: 'Analiza Stopów XRF',
-    csMeta3: 'Gotowe GCC Amazon'
+    csMeta3: 'Gotowe GCC Amazon',
+    footerResearch: 'Benchmarki Dostaw 2026',
+    footerPressKit: 'Materiały Prasowe i Media',
+    footerRssFeed: 'Kanał RSS Inżynieryjny',
+    copyEmbedBtn: '🧩 Kopiuj Widget (<iframe>)',
+    csvDatasetBtn: 'Dane CSV ↓',
+    embedPreviewLink: 'Podgląd Widgetu →',
+    embedCreditPrefix: 'Dostarczane przez',
+    embedOpenFull: 'Otwórz Pełny Kalkulator →'
   },
   cs: {
     footerPriceMatrix: 'Ceník 140 Forem',
@@ -1274,7 +1378,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Laboratorně Ověřeno',
     csMeta1: '3-Vrstvý Zámek Magnetů',
     csMeta2: 'XRF Analýza Slitin',
-    csMeta3: 'Připraveno GCC Amazon'
+    csMeta3: 'Připraveno GCC Amazon',
+    footerResearch: 'Benchmarky Výroby 2026',
+    footerPressKit: 'Tiskové a Mediální Podklady',
+    footerRssFeed: 'Technický RSS kanál',
+    copyEmbedBtn: '🧩 Kopírovat Widget (<iframe>)',
+    csvDatasetBtn: 'Dataset CSV ↓',
+    embedPreviewLink: 'Náhled Widgetu →',
+    embedCreditPrefix: 'Provozuje',
+    embedOpenFull: 'Otevřít Plnou Kalkulačku →'
   },
   ru: {
     footerPriceMatrix: 'Прайс 140 Моделей',
@@ -1365,7 +1477,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Проверено в Лаб.',
     csMeta1: '3-Уровневый Замок Магнитов',
     csMeta2: 'Спектрометрия Сплавов XRF',
-    csMeta3: 'Готово к GCC Amazon'
+    csMeta3: 'Готово к GCC Amazon',
+    footerResearch: 'Аналитика цепочек поставок 2026',
+    footerPressKit: 'Пресс-кит и медиа-материалы',
+    footerRssFeed: 'Инженерная лента RSS',
+    copyEmbedBtn: '🧩 Копировать виджет (<iframe>)',
+    csvDatasetBtn: 'Скачать CSV ↓',
+    embedPreviewLink: 'Предпросмотр виджета →',
+    embedCreditPrefix: 'Предоставлено',
+    embedOpenFull: 'Открыть полный калькулятор →'
   },
   ja: {
     footerPriceMatrix: '全140金型卸売価格表',
@@ -1456,7 +1576,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% ラボ検証済み',
     csMeta1: '3重構造マグネット固定',
     csMeta2: 'XRF 非破壊合金スクリーニング',
-    csMeta3: 'Amazon GCC 書類対応'
+    csMeta3: 'Amazon GCC 書類対応',
+    footerResearch: '2026年 供給網・金属加工ベンチマーク',
+    footerPressKit: 'プレスキット・メディア素材',
+    footerRssFeed: '技術情報 RSSフィード',
+    copyEmbedBtn: '🧩 埋め込みウィジェットをコピー',
+    csvDatasetBtn: 'CSVデータ ↓',
+    embedPreviewLink: 'ウィジェットプレビュー →',
+    embedCreditPrefix: '提供元：',
+    embedOpenFull: '詳細計算ツール・見積りへ →'
   },
   ko: {
     footerPriceMatrix: '140종 도매 단가표',
@@ -1547,7 +1675,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% 랩 검증 완료',
     csMeta1: '3중 자석 잠금 설계',
     csMeta2: 'XRF 합금 성분 검사',
-    csMeta3: 'Amazon GCC 서류 완비'
+    csMeta3: 'Amazon GCC 서류 완비',
+    footerResearch: '2026 금속 EDC 공급망 벤치마크',
+    footerPressKit: '프레스 키트 및 미디어 자료',
+    footerRssFeed: '엔지니어링 RSS 피드',
+    copyEmbedBtn: '🧩 위젯 임베드 복사 (<iframe>)',
+    csvDatasetBtn: 'CSV 데이터셋 ↓',
+    embedPreviewLink: '위젯 미리보기 →',
+    embedCreditPrefix: '제공:',
+    embedOpenFull: '전체 원가 계산기 및 견적 열기 →'
   },
   id: {
     footerPriceMatrix: 'Daftar Harga 140 SKU',
@@ -1638,7 +1774,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: '100% Terverifikasi Lab',
     csMeta1: 'Kunci Magnet 3 Lapis',
     csMeta2: 'Skrining Paduan XRF',
-    csMeta3: 'Siap GCC Amazon'
+    csMeta3: 'Siap GCC Amazon',
+    footerResearch: 'Benchmark Rantai Pasok 2026',
+    footerPressKit: 'Kit Pers & Aset Media',
+    footerRssFeed: 'Feed RSS Teknik',
+    copyEmbedBtn: '🧩 Salin Widget (<iframe>)',
+    csvDatasetBtn: 'Dataset CSV ↓',
+    embedPreviewLink: 'Pratinjau Widget →',
+    embedCreditPrefix: 'Didukung oleh',
+    embedOpenFull: 'Buka Kalkulator Lengkap →'
   },
   ar: {
     footerPriceMatrix: 'قائمة أسعار 140 قالباً',
@@ -1729,7 +1873,15 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     csShowcaseVerified: 'موثق مخبرياً 100%',
     csMeta1: 'تثبيت مغناطيسي 3 طبقات',
     csMeta2: 'فحص سبائك XRF',
-    csMeta3: 'جاهز لشهادات GCC أمازون'
+    csMeta3: 'جاهز لشهادات GCC أمازون',
+    footerResearch: 'مؤشرات سلسلة التوريد 2026',
+    footerPressKit: 'الملف الصحفي ومواد الإعلام',
+    footerRssFeed: 'خلاصة RSS الهندسية',
+    copyEmbedBtn: '🧩 نسخ أداة التضمين (<iframe>)',
+    csvDatasetBtn: 'تنزيل CSV ↓',
+    embedPreviewLink: 'معاينة الأداة المباشرة →',
+    embedCreditPrefix: 'مدعوم من',
+    embedOpenFull: 'فتح الحاسبة الكاملة وطلب عرض سعر →'
   }
 };
 

@@ -304,7 +304,10 @@ const ABOUT_META_DESC_MAP: Record<string, string> = {
           <h3>{ui.aboutDatasetTitle}</h3>
           <p>{ui.aboutDatasetDesc}</p>
           <div class="method-links">
-            <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.json" class="method-link-primary">{ui.aboutDatasetBtn}</a>
+            <a href={getLocalizedPath('/research', currentLang)} class="method-link-primary">{ui.footerResearch} →</a>
+            <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.json" class="method-link-secondary">{ui.aboutDatasetBtn}</a>
+            <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.csv" class="method-link-secondary">{ui.csvDatasetBtn}</a>
+            <a href={getLocalizedPath('/press-kit', currentLang)} class="method-link-secondary">{ui.footerPressKit} →</a>
             <a href={getLocalizedPath('/landed-cost-calculator', currentLang)} class="method-link-secondary">{ui.aboutCalcBtn}</a>
           </div>
         </div>

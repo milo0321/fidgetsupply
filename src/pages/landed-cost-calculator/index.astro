@@ -327,8 +327,23 @@ const breadcrumbSchema = {
         >
           {ui.copyCiteBtn}
         </button>
+        <button
+          type="button"
+          id="copy-calc-embed"
+          class="cite-copy-btn cite-embed-btn"
+          data-copied-msg={ui.copiedLabel}
+          data-embed-html={`<iframe src="https://fidgetsupply.com${getLocalizedPath('/embed/cost-calculator', currentLang)}" width="100%" height="560" style="border:0;border-radius:14px;overflow:hidden;" loading="lazy" title="Metal Fidget Cost Calculator by FidgetSupply"></iframe><p style="font-size:13px;margin-top:6px;">Powered by <a href="https://fidgetsupply.com${getLocalizedPath('/landed-cost-calculator', currentLang)}">FidgetSupply Metal Fidget Cost Calculator</a></p>`}
+        >
+          {ui.copyEmbedBtn}
+        </button>
+        <a href={getLocalizedPath('/research', currentLang)} class="cite-json-link">
+          {ui.footerResearch} →
+        </a>
         <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.json" class="cite-json-link">
           {ui.jsonDatasetBtn}
+        </a>
+        <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.csv" class="cite-json-link">
+          {ui.csvDatasetBtn}
         </a>
       </div>
     </section>
@@ -465,6 +480,22 @@ const breadcrumbSchema = {
         const done = () => {
           copyCiteBtn.textContent = copyCiteBtn.getAttribute('data-copied-msg') || '✓ Copied';
           setTimeout(() => { copyCiteBtn.textContent = origText; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(html).then(done).catch(() => {});
+        }
+      });
+    }
+
+    const copyEmbedBtn = document.getElementById('copy-calc-embed');
+    if (copyEmbedBtn) {
+      copyEmbedBtn.addEventListener('click', function () {
+        const html = copyEmbedBtn.getAttribute('data-embed-html') || '';
+        if (!html) return;
+        const origText = copyEmbedBtn.textContent;
+        const done = () => {
+          copyEmbedBtn.textContent = copyEmbedBtn.getAttribute('data-copied-msg') || '✓ Copied';
+          setTimeout(() => { copyEmbedBtn.textContent = origText; }, 2200);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(html).then(done).catch(() => {});
@@ -675,6 +706,10 @@ const breadcrumbSchema = {
     font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
+  }
+  .cite-embed-btn {
+    background: #0369a1;
+    border-color: #0369a1;
   }
   .cite-json-link {
     padding: 0.5rem 0.9rem;
