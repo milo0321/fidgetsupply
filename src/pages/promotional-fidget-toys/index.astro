@@ -4,11 +4,13 @@ import Layout from '../../layouts/Layout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
 import { getLanguageFromURL, getLocalizedPath, useTranslations, getMicroHookLabels } from '../../i18n/utils';
+import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
 import { getPromotionalCopy } from '../../i18n/landing/promotionalFidgets';
 
 const currentLang = getLanguageFromURL(Astro.url);
 const t = useTranslations(currentLang);
 const microHooks = getMicroHookLabels(currentLang);
+const ui = getUiElementsCopy(currentLang);
 const copy = getPromotionalCopy(currentLang);
 const allProducts = await getCollection('products');
 
@@ -150,7 +152,7 @@ const breadcrumbSchema = {
       <div class="hero-showcase-card">
         <div class="hero-showcase-top">
           <span class="sku-pill">{copy.showcasePill}</span>
-          <span class="hero-showcase-price">$0.00 Mold Fee</span>
+          <span class="hero-showcase-price">{ui.zeroMoldFee}</span>
         </div>
         <div class="hero-showcase-img-wrap">
           <img
@@ -212,7 +214,7 @@ const breadcrumbSchema = {
           ⚡ {microHooks.sheet140} →
         </button>
       </div>
-      <div class="inline-qrfq-trust">No credit card · Free 12h PDF &amp; 1:1 logo proof · $0 mold fee</div>
+      <div class="inline-qrfq-trust">{ui.qrfqTrustLine}</div>
       <div class="inline-qrfq-status" hidden></div>
     </form>
 

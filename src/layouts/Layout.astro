@@ -329,56 +329,6 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
     <Footer currentLang={currentLang} />
 
     {activePage !== 'contact' && (
-      <aside id="proactive-sheet-card" class="proactive-sheet-card" hidden aria-label={microHooks.getFullSheetPdf}>
-        <button type="button" class="proactive-sheet-close" id="proactive-sheet-close" aria-label="Close">&times;</button>
-        <form class="inline-quick-sheet-form proactive-inline-form" data-inline-sku="Proactive Engaged Buyer — Full 140-SKU Price Sheet & Sample Quote" novalidate>
-          <div class="proactive-sheet-head">
-            <strong>{microHooks.getFullSheetPdf}</strong>
-            <span>{microHooks.mixMoqBadge}</span>
-          </div>
-          <div id="proactive-ctx-pill" class="proactive-ctx-pill" hidden></div>
-          <div class="proactive-mode-chips" role="group" aria-label="Quick quote mode">
-            <button type="button" class="proactive-mode-chip active" data-proactive-mode="1-Pc Paid Sample">1-Pc Paid Sample</button>
-            <button type="button" class="proactive-mode-chip" data-proactive-mode="50+ Blank Stock">50+ Blank</button>
-            <button type="button" class="proactive-mode-chip" data-proactive-mode="100+ 50W Laser Logo">100+ 50W Laser</button>
-          </div>
-          <div class="proactive-sheet-row">
-            <input
-              type="email"
-              class="inline-qrfq-input proactive-sheet-input"
-              placeholder={microHooks.pdpInputPlaceholder}
-              aria-label={t('contact.workEmail')}
-              required
-            />
-            <button type="submit" class="inline-qrfq-btn proactive-sheet-btn">
-              {microHooks.pdpDirectSendBtn}
-            </button>
-          </div>
-          <div class="proactive-alt-actions">
-            <a
-              id="proactive-wa-link"
-              class="proactive-wa-link"
-              href="https://wa.me/8618750126315?text=Hi%20FidgetSupply%2C%20please%20send%20me%20the%20140-SKU%20Wholesale%20Price%20Sheet%20%26%201-Pc%20Sample%20details."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              💬 {t('contact.waBtn')} (+86 187 5012 6315) &rarr;
-            </a>
-            <button
-              type="button"
-              class="proactive-copy-email-btn"
-              data-copy-email="sales@fidgetsupply.com"
-              aria-label="Copy sales@fidgetsupply.com"
-            >
-              📋 sales@fidgetsupply.com
-            </button>
-          </div>
-          <div class="inline-qrfq-status" hidden>{microHooks.pdpSentConfirm}</div>
-        </form>
-      </aside>
-    )}
-
-    {activePage !== 'contact' && (
       <aside
         id="quote-shortlist-bar"
         class="quote-shortlist-bar"
@@ -1075,140 +1025,6 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
             }
           } catch (_) {}
         });
-
-        var card = document.getElementById('proactive-sheet-card');
-        var closeBtn = document.getElementById('proactive-sheet-close');
-        if (!card) return;
-        if (closeBtn) {
-          closeBtn.addEventListener('click', function () {
-            card.hidden = true;
-          });
-        }
-        var shownKey = 'fs_proactive_shown';
-        var tsKey = 'fs_proactive_shown_ts';
-        var COOLDOWN_MS = 6 * 3600 * 1000;
-        function isProactiveCoolingDown() {
-          try {
-            if (sessionStorage.getItem(shownKey) === '1' || localStorage.getItem('rx_user_email')) return true;
-            var lastTs = parseInt(localStorage.getItem(tsKey) || '0', 10);
-            if (lastTs && Date.now() - lastTs < COOLDOWN_MS) return true;
-          } catch (_) {}
-          return false;
-        }
-        if (isProactiveCoolingDown()) return;
-
-        var triggered = false;
-        var enterTs = Date.now();
-        var maxScrollPct = 0;
-        var baseCumMs = 0;
-        var pageViewsCount = 1;
-        try {
-          baseCumMs = parseInt(sessionStorage.getItem('fs_cum_dwell_ms') || '0', 10) || 0;
-          pageViewsCount = (parseInt(sessionStorage.getItem('fs_cum_views') || '0', 10) || 0) + 1;
-          sessionStorage.setItem('fs_cum_views', String(pageViewsCount));
-        } catch (_) {}
-
-        function saveCumDwell() {
-          try {
-            sessionStorage.setItem('fs_cum_dwell_ms', String(baseCumMs + Math.max(0, Date.now() - enterTs)));
-          } catch (_) {}
-        }
-        window.addEventListener('pagehide', saveCumDwell);
-        document.addEventListener('visibilitychange', function () {
-          if (document.visibilityState === 'hidden') saveCumDwell();
-        });
-
-        function getScrollPct() {
-          var docH = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight;
-          if (docH <= 0) return 0;
-          return (window.scrollY / docH) * 100;
-        }
-
-        function showProactive(reason) {
-          if (triggered) return;
-          try {
-            var curSl = JSON.parse(localStorage.getItem('fs_quote_shortlist') || '[]');
-            if (Array.isArray(curSl) && curSl.length > 0) return;
-          } catch (_) {}
-          if (isProactiveCoolingDown()) return;
-          try {
-            sessionStorage.setItem(shownKey, '1');
-            localStorage.setItem(tsKey, String(Date.now()));
-          } catch (_) {}
-          var ctxHeading = (document.querySelector('h1') && document.querySelector('h1').textContent) || document.title || 'FidgetSupply';
-          var ctxClean = ctxHeading.split('|')[0].trim().slice(0, 58);
-          var ctxLabel = ctxClean + ' [' + window.location.pathname + ']';
-          var ctxPill = document.getElementById('proactive-ctx-pill');
-          if (ctxPill) {
-            ctxPill.textContent = ctxClean;
-            ctxPill.hidden = false;
-          }
-          var activeMode = '1-Pc Paid Sample';
-          var proactiveForm = card.querySelector('.proactive-inline-form');
-          var proactiveWaLink = document.getElementById('proactive-wa-link');
-          function syncProactiveIntent() {
-            if (proactiveForm) {
-              proactiveForm.setAttribute('data-inline-sku', activeMode + ' — ' + ctxLabel);
-            }
-            if (proactiveWaLink) {
-              var waMsg = 'Hi FidgetSupply, I am viewing ' + ctxLabel + ' (' + activeMode + ') and would like pricing & dispatch details.';
-              proactiveWaLink.setAttribute('href', 'https://wa.me/8618750126315?text=' + encodeURIComponent(waMsg));
-            }
-          }
-          syncProactiveIntent();
-          card.querySelectorAll('.proactive-mode-chip').forEach(function (chip) {
-            chip.addEventListener('click', function () {
-              var mode = chip.getAttribute('data-proactive-mode');
-              if (!mode) return;
-              activeMode = mode;
-              card.querySelectorAll('.proactive-mode-chip').forEach(function (c) { c.classList.remove('active'); });
-              chip.classList.add('active');
-              syncProactiveIntent();
-              var pInput = card.querySelector('.proactive-sheet-input');
-              if (pInput) pInput.focus();
-            });
-          });
-          triggered = true;
-          card.hidden = false;
-          try {
-            if (typeof window.gtag === 'function') {
-              window.gtag('event', 'proactive_rfq_prompt', {
-                event_category: 'conversion_intent',
-                trigger_type: reason,
-                page_path: window.location.pathname
-              });
-            }
-          } catch (_) {}
-        }
-
-        function evaluateDwellTrigger() {
-          if (triggered) return;
-          maxScrollPct = Math.max(maxScrollPct, getScrollPct());
-          var elapsedSec = (Date.now() - enterTs) / 1000;
-          var totalSessionSec = (baseCumMs + (Date.now() - enterTs)) / 1000;
-          var isDesktop = window.innerWidth > 768;
-          if (isDesktop && ((elapsedSec >= 35 && maxScrollPct >= 40) || (totalSessionSec >= 40 && pageViewsCount >= 2))) {
-            showProactive(pageViewsCount >= 2 ? 'desktop_multipages_40s' : 'desktop_35s_scroll40');
-          } else if (!isDesktop && ((elapsedSec >= 40 && maxScrollPct >= 55) || (totalSessionSec >= 45 && pageViewsCount >= 2))) {
-            showProactive(pageViewsCount >= 2 ? 'mobile_multipages_45s' : 'mobile_40s_scroll55');
-          }
-        }
-
-        window.addEventListener('scroll', function () {
-          maxScrollPct = Math.max(maxScrollPct, getScrollPct());
-          evaluateDwellTrigger();
-        }, { passive: true });
-
-        setTimeout(evaluateDwellTrigger, 10500);
-        setTimeout(evaluateDwellTrigger, 35200);
-        setTimeout(evaluateDwellTrigger, 40200);
-
-        document.addEventListener('mouseleave', function (e) {
-          if (triggered || window.innerWidth <= 768) return;
-          if (e.clientY <= 8 && Date.now() - enterTs >= 12000) {
-            showProactive('desktop_exit_intent');
-          }
-        });
       })();
 
       // Multi-SKU Wholesale & Paid Sample Quote Shortlist Controller
@@ -1299,8 +1115,6 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
             bar.hidden = true;
             return;
           }
-          var pCard = document.getElementById('proactive-sheet-card');
-          if (pCard) pCard.hidden = true;
 
           var totalPcs = list.reduce(function (sum, it) { return sum + normalizeQty(it.qty); }, 0);
           bar.hidden = false;

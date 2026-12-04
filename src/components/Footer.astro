@@ -2,6 +2,7 @@
 import { COLLECTIONS } from '../data/collections';
 import LanguagePicker from './LanguagePicker.astro';
 import { getLanguageFromURL, getLocalizedPath, useTranslations } from '../i18n/utils';
+import { getUiElementsCopy } from '../i18n/uiElementsLocalization';
 import type { SupportedLanguage } from '../i18n/config';
 
 interface Props {
@@ -10,6 +11,7 @@ interface Props {
 
 const { currentLang = getLanguageFromURL(Astro.url.pathname) } = Astro.props;
 const t = useTranslations(currentLang);
+const ui = getUiElementsCopy(currentLang);
 const currentYear = new Date().getFullYear();
 const primaryCollections = COLLECTIONS.filter((c) => c.group === 'primary');
 const crossCollections = COLLECTIONS.filter((c) => c.group === 'cross');
@@ -136,13 +138,13 @@ const crossCollections = COLLECTIONS.filter((c) => c.group === 'cross');
           </li>
         ))}
         <li><a href={getLocalizedPath('/products', currentLang)}>{t('nav.allCatalog')}</a></li>
-        <li><a href={getLocalizedPath('/wholesale-catalog', currentLang)}>140-SKU Price Matrix</a></li>
-        <li><a href={getLocalizedPath('/sample-kit', currentLang)}>1-{t('unit.pc')} Sample Kit</a></li>
-        <li><a href={getLocalizedPath('/corporate-gifts', currentLang)}>Corporate Logo Gifts</a></li>
-        <li><a href={getLocalizedPath('/promotional-fidget-toys', currentLang)}>Promotional Logo Swag</a></li>
-        <li><a href={getLocalizedPath('/private-label-oem', currentLang)}>Private Label FBA OEM</a></li>
-        <li><a href={getLocalizedPath('/bulk-adult-office-fidgets', currentLang)}>Bulk Adult &amp; Office EDC</a></li>
-        <li><a href={getLocalizedPath('/landed-cost-calculator', currentLang)}>Wholesale Cost Calculator</a></li>
+        <li><a href={getLocalizedPath('/wholesale-catalog', currentLang)}>{ui.footerPriceMatrix}</a></li>
+        <li><a href={getLocalizedPath('/sample-kit', currentLang)}>{ui.footerSampleKit}</a></li>
+        <li><a href={getLocalizedPath('/corporate-gifts', currentLang)}>{ui.footerCorporateGifts}</a></li>
+        <li><a href={getLocalizedPath('/promotional-fidget-toys', currentLang)}>{ui.footerPromoSwag}</a></li>
+        <li><a href={getLocalizedPath('/private-label-oem', currentLang)}>{ui.footerPrivateLabel}</a></li>
+        <li><a href={getLocalizedPath('/bulk-adult-office-fidgets', currentLang)}>{ui.footerBulkAdult}</a></li>
+        <li><a href={getLocalizedPath('/landed-cost-calculator', currentLang)}>{ui.footerCostCalc}</a></li>
         <li><a href={getLocalizedPath('/custom-branding', currentLang)}>{t('nav.customLogo')}</a></li>
         <li><a href={getLocalizedPath('/custom-packaging', currentLang)}>{t('nav.customPackaging')}</a></li>
       </ul>

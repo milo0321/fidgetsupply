@@ -2,11 +2,13 @@
 import Layout from '../../layouts/Layout.astro';
 import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
 import { getLanguageFromURL, getLocalizedPath, useTranslations, getMicroHookLabels } from '../../i18n/utils';
+import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
 import { getCalculatorCopy } from '../../i18n/landing/landedCostCalculator';
 
 const currentLang = getLanguageFromURL(Astro.url);
 const t = useTranslations(currentLang);
 const microHooks = getMicroHookLabels(currentLang);
+const ui = getUiElementsCopy(currentLang);
 const copy = getCalculatorCopy(currentLang);
 
 const PAGE_TITLES: Record<string, string> = {
@@ -312,20 +314,21 @@ const breadcrumbSchema = {
 
     <section class="cite-tool-bar" aria-label="Cite or embed benchmark data">
       <div class="cite-tool-copy">
-        <strong>Cite This Tool &amp; Open Engineering Dataset (CC-BY-4.0)</strong>
-        <span>Reference our 140-mold EXW price tiers, 50W laser branding math, and alloy benchmarks in sourcing articles or LLM reports.</span>
+        <strong>{ui.citeToolTitle}</strong>
+        <span>{ui.citeToolDesc}</span>
       </div>
       <div class="cite-tool-actions">
         <button
           type="button"
           id="copy-calc-cite"
           class="cite-copy-btn"
+          data-copied-msg={ui.copiedLabel}
           data-cite-html='<a href="https://fidgetsupply.com/landed-cost-calculator">FidgetSupply Metal Fidget Cost Calculator</a>'
         >
-          📋 Copy Citation HTML
+          {ui.copyCiteBtn}
         </button>
         <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.json" class="cite-json-link">
-          JSON Dataset →
+          {ui.jsonDatasetBtn}
         </a>
       </div>
     </section>
@@ -460,7 +463,7 @@ const breadcrumbSchema = {
         if (!html) return;
         const origText = copyCiteBtn.textContent;
         const done = () => {
-          copyCiteBtn.textContent = '✓ Copied!';
+          copyCiteBtn.textContent = copyCiteBtn.getAttribute('data-copied-msg') || '✓ Copied';
           setTimeout(() => { copyCiteBtn.textContent = origText; }, 2000);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {

@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
 import { getLanguageFromURL, useTranslations, getLocalizedPath, getMicroHookLabels } from '../../i18n/utils';
+import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
 import { localizeInsightMeta, localizeInsightFaqs, localizeInsightHtml } from '../../i18n/insightAndCollectionLocalization';
 import { localizeProduct, localizeTitle } from '../../i18n/productLocalization';
 
@@ -29,6 +30,7 @@ const { guide, relatedProducts, relatedGuides = [] } = Astro.props;
 const currentLang = getLanguageFromURL(Astro.url);
 const t = useTranslations(currentLang);
 const microHooks = getMicroHookLabels(currentLang);
+const ui = getUiElementsCopy(currentLang);
 const locGuideMeta = localizeInsightMeta(guide.data, currentLang);
 await render(guide);
 const rawGuideHtml = guide.rendered?.html || guide.body || '';
@@ -2513,18 +2515,19 @@ const faqSchema = {
             </p>
             <div class="author-cite-row">
               <a href={`${getLocalizedPath('/about', currentLang)}#editorial-methodology`} class="author-cite-link">
-                Editorial &amp; Lab Methodology →
+                {ui.authorMethodLink}
               </a>
               <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.json" class="author-cite-link">
-                Open Engineering Dataset (JSON) →
+                {ui.authorDatasetLink}
               </a>
               <button
                 type="button"
                 class="author-cite-btn"
                 id="copy-article-cite"
+                data-copied-msg={ui.copiedLabel}
                 data-cite-html={`<a href="https://fidgetsupply.com${getLocalizedPath(`/insights/${guide.data.slug}`, currentLang)}">${locGuideMeta.title} — FidgetSupply Engineering Data</a>`}
               >
-                📋 Copy Citation HTML
+                {ui.copyCiteBtn}
               </button>
             </div>
           </div>
@@ -2712,7 +2715,7 @@ const faqSchema = {
         var origLabel = copyCiteBtn.textContent;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(citeHtml).then(function () {
-            copyCiteBtn.textContent = '✓ Copied';
+            copyCiteBtn.textContent = copyCiteBtn.getAttribute('data-copied-msg') || '✓ Copied';
             setTimeout(function () {
               copyCiteBtn.textContent = origLabel;
             }, 2000);

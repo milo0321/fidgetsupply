@@ -4,11 +4,13 @@ import Layout from '../../layouts/Layout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
 import { getLanguageFromURL, getLocalizedPath, useTranslations, getMicroHookLabels } from '../../i18n/utils';
+import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
 import { getBrandingTableData, getLocalizedPageFaqs } from '../../i18n/pageContentLocalization';
 
 const currentLang = getLanguageFromURL(Astro.url);
 const t = useTranslations(currentLang);
 const microHooks = getMicroHookLabels(currentLang);
+const ui = getUiElementsCopy(currentLang);
 const brandingTable = getBrandingTableData(currentLang);
 const allProducts = await getCollection('products');
 const logoReadyModels = allProducts
@@ -141,19 +143,19 @@ const pageDescription = BRANDING_META_DESC_MAP[currentLang] || BRANDING_META_DES
 
         <div class="hero-glass-grid">
           <div class="glass-kpi-card">
-            <span class="glass-kpi-label">50W Fiber Laser</span>
+            <span class="glass-kpi-label">{ui.cbLaserLabel}</span>
             <strong class="glass-kpi-val">+$0.15–$0.30/{t('unit.pc')}</strong>
           </div>
           <div class="glass-kpi-card">
-            <span class="glass-kpi-label">Deep Laser + Color</span>
+            <span class="glass-kpi-label">{ui.cbColorLabel}</span>
             <strong class="glass-kpi-val">+$0.35–$0.60/{t('unit.pc')}</strong>
           </div>
           <div class="glass-kpi-card">
-            <span class="glass-kpi-label">Laser Sample Fee</span>
+            <span class="glass-kpi-label">{ui.cbLaserSample}</span>
             <strong class="glass-kpi-val">$50 USD</strong>
           </div>
           <div class="glass-kpi-card">
-            <span class="glass-kpi-label">Color Fill Sample</span>
+            <span class="glass-kpi-label">{ui.cbColorSample}</span>
             <strong class="glass-kpi-val">$80–$150 USD</strong>
           </div>
         </div>
@@ -169,7 +171,7 @@ const pageDescription = BRANDING_META_DESC_MAP[currentLang] || BRANDING_META_DES
             {t('nav.requestQuote')}
           </a>
           <a href={getLocalizedPath('/collections/custom-logo-metal-fidgets', currentLang)} class="btn btn-secondary-dark btn-hero">
-            {currentLang === 'en' ? 'Custom Logo Fidget Spinners & Sliders (28 Molds) →' : t('home.hero.ctaLogo')}
+            {t('home.hero.ctaLogo')}
           </a>
         </div>
 
@@ -182,43 +184,43 @@ const pageDescription = BRANDING_META_DESC_MAP[currentLang] || BRANDING_META_DES
             class="badge badge-gold"
             style="text-decoration: none;"
           >
-            📦 1-{t('unit.pc')} Laser Sample + Free 12h Logo Proof →
+            {ui.cbBadgeSample}
           </a>
           <a
             href={getLocalizedPath('/corporate-gifts', currentLang)}
             class="badge badge-dark"
             style="text-decoration: none;"
           >
-            🎁 Corporate VIP Gifts Hub ($0.74+) →
+            {ui.cbBadgeCorp}
           </a>
           <a
             href={getLocalizedPath('/insights/custom-logo-metal-fidget-spinners-sliders-corporate-promotional-guide', currentLang)}
             class="badge badge-dark"
             style="text-decoration: none;"
           >
-            📖 Custom Logo Buyer's Guide ($0.74+) →
+            {ui.cbBadgeGuide}
           </a>
           <a
             href={getLocalizedPath('/insights/promotional-branded-fidget-toys-trade-show-swag-buyer-guide', currentLang)}
             class="badge badge-dark"
             style="text-decoration: none;"
           >
-            🎯 Promo Trade-Show Swag Guide →
+            {ui.cbBadgePromo}
           </a>
           <a
             href={getLocalizedPath('/insights/factory-direct-metal-fidget-swag-vs-flashbay-4imprint-comparison', currentLang)}
             class="badge badge-dark"
             style="text-decoration: none;"
           >
-            ⚖️ Factory Direct vs Distributors →
+            {ui.cbBadgeCompare}
           </a>
         </div>
       </div>
 
       <div class="hero-showcase-card">
         <div class="hero-showcase-top">
-          <span class="sku-pill">50W LASER &amp; DEEP COLOR FILL</span>
-          <span class="hero-showcase-price">28 Logo-Ready Molds</span>
+          <span class="sku-pill">{ui.cbShowcasePill}</span>
+          <span class="hero-showcase-price">{ui.cbShowcaseMolds}</span>
         </div>
         <div class="hero-showcase-img-wrap">
           <img
@@ -230,8 +232,8 @@ const pageDescription = BRANDING_META_DESC_MAP[currentLang] || BRANDING_META_DES
           />
         </div>
         <div class="hero-showcase-meta">
-          <span>50W Fiber Laser ($50 Sample)</span>
-          <span>Deep Laser + Color (+$0.35–$0.60)</span>
+          <span>{ui.cbShowcaseMeta1}</span>
+          <span>{ui.cbShowcaseMeta2}</span>
         </div>
       </div>
     </div>
@@ -282,14 +284,14 @@ const pageDescription = BRANDING_META_DESC_MAP[currentLang] || BRANDING_META_DES
       <!-- 3-Tier Ready-Mold Light Customization Delivery Cards -->
       <div class="brand-tier-grid">
         <div class="brand-tier-card">
-          <div class="brand-tier-badge badge-slate">TIER 1 · {t('pdp.blankMoq')}</div>
+          <div class="brand-tier-badge badge-slate">{ui.cbTier1Badge}</div>
           <h3>{t('pdp.opt1Title')}</h3>
           <div class="brand-tier-price">$0.00 <span>/ {t('geo.metricTooling')} · MOQ 50 {t('unit.pcs')}</span></div>
           <p class="brand-tier-desc">{t('pdp.opt1Desc')}</p>
           <ul class="brand-tier-list">
-            <li>✓ 140 Ready Molds (FS-001 – FS-150)</li>
-            <li>✓ DMG MORI / MAZAK / HAAS CNC (±0.005mm · Ra 1.6 μm)</li>
-            <li>✓ 3D CMM · X-Ray NDT · Dynamic Balance Tested</li>
+            <li>{ui.cbTier1Li1}</li>
+            <li>{ui.cbTier1Li2}</li>
+            <li>{ui.cbTier1Li3}</li>
           </ul>
           <a href={getLocalizedPath('/contact', currentLang)} data-rfq-mode="Blank Stock" data-rfq-qty="50" class="btn btn-outline brand-tier-btn">
             {t('nav.requestQuote')} →
@@ -297,14 +299,14 @@ const pageDescription = BRANDING_META_DESC_MAP[currentLang] || BRANDING_META_DES
         </div>
 
         <div class="brand-tier-card brand-tier-featured">
-          <div class="brand-tier-badge badge-emerald">★ TIER 2 · 50W MOPA FIBER LASER</div>
+          <div class="brand-tier-badge badge-emerald">{ui.cbTier2Badge}</div>
           <h3>{t('pdp.opt2Title')}</h3>
           <div class="brand-tier-price">+$0.15–$0.30 <span>/ {t('unit.pc')} · MOQ 100 {t('unit.pcs')}</span></div>
           <p class="brand-tier-desc">{t('pdp.opt2Desc')}</p>
           <ul class="brand-tier-list">
-            <li>✓ $0.00 Mold &amp; Digital Setup · $50 {t('pdp.orderSample')}</li>
-            <li>✓ Permanent Micron-Depth Metal Substrate Ablation</li>
-            <li>✓ 20,000-Cycle Wear &amp; 96-Hour Salt Spray Verified</li>
+            <li>{ui.cbTier2Li1}</li>
+            <li>{ui.cbTier2Li2}</li>
+            <li>{ui.cbTier2Li3}</li>
           </ul>
           <a href={getLocalizedPath('/contact', currentLang)} data-rfq-mode="Fiber Laser Engraved Logo" data-rfq-qty="100" class="btn btn-primary brand-tier-btn">
             {t('nav.requestQuote')} →
@@ -312,14 +314,14 @@ const pageDescription = BRANDING_META_DESC_MAP[currentLang] || BRANDING_META_DES
         </div>
 
         <div class="brand-tier-card">
-          <div class="brand-tier-badge badge-amber">★ TIER 3 · PANTONE (PMS) COLOR FILL</div>
+          <div class="brand-tier-badge badge-amber">{ui.cbTier3Badge}</div>
           <h3>{t('pdp.opt3Title')}</h3>
           <div class="brand-tier-price">+$0.35–$0.60 <span>/ {t('unit.pc')} · MOQ 100 {t('unit.pcs')}</span></div>
           <p class="brand-tier-desc">{t('pdp.opt3Desc')}</p>
           <ul class="brand-tier-list">
-            <li>✓ $0.00 Mold Setup · $80–$150 {t('pdp.orderSample')}</li>
-            <li>✓ 0.20mm Recessed Cavity Below Thumb Friction Plane</li>
-            <li>✓ Cross-Cut &amp; 3M Tape Adhesion Tested (Zero Peeling)</li>
+            <li>{ui.cbTier3Li1}</li>
+            <li>{ui.cbTier3Li2}</li>
+            <li>{ui.cbTier3Li3}</li>
           </ul>
           <a href={getLocalizedPath('/contact', currentLang)} data-rfq-mode="Deep Laser + Color Fill" data-rfq-qty="100" class="btn btn-outline brand-tier-btn">
             {t('nav.requestQuote')} →

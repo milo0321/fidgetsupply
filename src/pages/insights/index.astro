@@ -3,12 +3,14 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
 import { getLanguageFromURL, getLocalizedPath, useTranslations, getMicroHookLabels } from '../../i18n/utils';
+import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
 import { localizeInsightMeta } from '../../i18n/insightAndCollectionLocalization';
 import { getLocalizedPageFaqs } from '../../i18n/pageContentLocalization';
 
 const currentLang = getLanguageFromURL(Astro.url);
 const t = useTranslations(currentLang);
 const microHooks = getMicroHookLabels(currentLang);
+const ui = getUiElementsCopy(currentLang);
 
 const guides = (await getCollection('insights')).sort(
   (a, b) => new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime()
@@ -172,7 +174,7 @@ const pageDescription = INSIGHTS_META_DESC_MAP[currentLang] || INSIGHTS_META_DES
           class="badge badge-gold"
           style="text-decoration: none;"
         >
-          📊 Get Full 140-SKU Price Sheet (PDF/Excel) →
+          {ui.insightsGetSheet}
         </a>
         <a
           href={getLocalizedPath('/contact', currentLang)}
@@ -182,7 +184,7 @@ const pageDescription = INSIGHTS_META_DESC_MAP[currentLang] || INSIGHTS_META_DES
           class="badge badge-dark"
           style="text-decoration: none;"
         >
-          📦 Order 1-{t('unit.pc')} Evaluation Sample →
+          {ui.insightsOrderSample}
         </a>
       </div>
     </div>

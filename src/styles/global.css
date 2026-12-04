@@ -987,165 +987,12 @@ img {
   }
 }
 
-/* Session-Capped Engaged-Buyer & Exit-Intent Price-Sheet Card */
-.proactive-sheet-card[hidden] {
-  display: none !important;
-}
-.proactive-sheet-card {
-  position: fixed;
-  left: 1.25rem;
-  bottom: 1.25rem;
-  width: min(370px, calc(100vw - 2rem));
-  z-index: 990;
-  background: #0f172a;
-  border: 1px solid rgba(56, 189, 248, 0.38);
-  border-radius: 0.85rem;
-  padding: 1rem 1.1rem;
-  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.45);
-  transform: translateZ(0);
-  overflow: hidden;
-}
-.proactive-sheet-close {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.6rem;
-  background: transparent;
-  border: none;
-  color: #94a3b8;
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0.15rem 0.35rem;
-}
-.proactive-sheet-close:hover {
-  color: #ffffff;
-}
-.proactive-sheet-card .proactive-inline-form {
-  display: block;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0;
-  margin: 0;
-  box-shadow: none;
-  overflow: visible;
-  transform: none;
-}
-.proactive-sheet-head strong {
-  color: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 800;
-  display: block;
-  padding-right: 1.5rem;
-  line-height: 1.35;
-}
-.proactive-sheet-head span {
-  color: #34d399;
-  font-size: 0.75rem;
-  font-weight: 700;
-  display: block;
-  margin-top: 0.2rem;
-}
-.proactive-ctx-pill[hidden] {
-  display: none !important;
-}
-.proactive-ctx-pill {
-  margin-top: 0.45rem;
-  padding: 0.28rem 0.55rem;
-  border-radius: 6px;
-  background: #1e293b;
-  border: 1px solid #334155;
-  color: #bae6fd;
-  font-size: 0.73rem;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.proactive-mode-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.5rem;
-}
-.proactive-mode-chip {
-  padding: 0.26rem 0.6rem;
-  border-radius: 999px;
-  border: 1px solid #334155;
-  background: #1e293b;
-  color: #e2e8f0;
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.proactive-mode-chip:hover {
-  border-color: #38bdf8;
-  color: #ffffff;
-}
-.proactive-mode-chip.active {
-  background: #0284c7;
-  border-color: #38bdf8;
-  color: #ffffff;
-}
 .inline-qrfq-trust {
   margin-top: 0.45rem;
   font-size: 0.76rem;
   color: #cbd5e1;
   line-height: 1.4;
 }
-.proactive-sheet-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-top: 0.65rem;
-}
-.proactive-sheet-card .proactive-sheet-input {
-  width: 100%;
-  flex: none;
-  background: #ffffff;
-  color: #0f172a;
-  border: 1px solid #cbd5e1;
-  border-radius: 0.5rem;
-  padding: 0.55rem 0.75rem;
-  font-size: 0.85rem;
-}
-.proactive-sheet-card .proactive-sheet-btn {
-  width: 100%;
-  background: #0369a1;
-  color: #ffffff;
-  border: none;
-  border-radius: 0.5rem;
-  padding: 0.58rem 0.85rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.proactive-sheet-card .proactive-sheet-btn:hover {
-  background: #075985;
-}
-.proactive-sheet-card .proactive-alt-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem 0.65rem;
-  margin-top: 0.55rem;
-}
-.proactive-sheet-card .proactive-wa-link {
-  display: inline-block;
-  margin-top: 0;
-  text-align: center;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #86efac;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.proactive-sheet-card .proactive-wa-link:hover {
-  color: #bbf7d0;
-}
-.proactive-copy-email-btn,
 .inline-qrfq-copy-btn {
   display: inline-flex;
   align-items: center;
@@ -1160,24 +1007,14 @@ img {
   cursor: pointer;
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
-.proactive-copy-email-btn:hover,
 .inline-qrfq-copy-btn:hover {
   background: rgba(56, 189, 248, 0.26);
   color: #e0f2fe;
 }
-.proactive-copy-email-btn.is-copied,
 .inline-qrfq-copy-btn.is-copied {
   background: rgba(16, 185, 129, 0.22);
   border-color: rgba(52, 211, 153, 0.5);
   color: #86efac;
-}
-@media (max-width: 640px) {
-  .proactive-sheet-card {
-    left: 0.85rem;
-    right: 0.85rem;
-    bottom: 5rem;
-    width: auto;
-  }
 }
 
 .quote-shortlist-bar[hidden] {

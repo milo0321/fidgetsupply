@@ -2,11 +2,13 @@
 import Layout from '../../layouts/Layout.astro';
 import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
 import { getLanguageFromURL, getLocalizedPath, useTranslations, getMicroHookLabels } from '../../i18n/utils';
+import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
 import { getComplianceTableData, getLocalizedPageFaqs } from '../../i18n/pageContentLocalization';
 
 const currentLang = getLanguageFromURL(Astro.url);
 const t = useTranslations(currentLang);
 const microHooks = getMicroHookLabels(currentLang);
+const ui = getUiElementsCopy(currentLang);
 const compTable = getComplianceTableData(currentLang);
 
 const complianceFaqs = [
@@ -133,8 +135,8 @@ const pageDescription = COMPLIANCE_META_DESC_MAP[currentLang] || COMPLIANCE_META
             <strong class="glass-kpi-val">&lt; 0.00525 G</strong>
           </div>
           <div class="glass-kpi-card">
-            <span class="glass-kpi-label">Age Grading</span>
-            <strong class="glass-kpi-val">14+ Adult EDC</strong>
+            <span class="glass-kpi-label">{ui.csAgeLabel}</span>
+            <strong class="glass-kpi-val">{ui.csAgeVal}</strong>
           </div>
         </div>
 
@@ -150,8 +152,8 @@ const pageDescription = COMPLIANCE_META_DESC_MAP[currentLang] || COMPLIANCE_META
 
       <div class="hero-showcase-card">
         <div class="hero-showcase-top">
-          <span class="sku-pill">CAPTIVE MAGNET &amp; XRF AUDIT</span>
-          <span class="hero-showcase-price">100% Lab Verified</span>
+          <span class="sku-pill">{ui.csShowcasePill}</span>
+          <span class="hero-showcase-price">{ui.csShowcaseVerified}</span>
         </div>
         <div class="hero-showcase-img-wrap">
           <img
@@ -163,9 +165,9 @@ const pageDescription = COMPLIANCE_META_DESC_MAP[currentLang] || COMPLIANCE_META
           />
         </div>
         <div class="hero-showcase-meta">
-          <span>3-Layer Magnet Lock</span>
-          <span>XRF Alloy Screening</span>
-          <span>Amazon GCC Ready</span>
+          <span>{ui.csMeta1}</span>
+          <span>{ui.csMeta2}</span>
+          <span>{ui.csMeta3}</span>
         </div>
       </div>
     </div>

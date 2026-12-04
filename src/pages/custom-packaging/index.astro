@@ -2,11 +2,13 @@
 import Layout from '../../layouts/Layout.astro';
 import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
 import { getLanguageFromURL, getLocalizedPath, useTranslations, getMicroHookLabels } from '../../i18n/utils';
+import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
 import { getPackagingBullets, getLocalizedPageFaqs } from '../../i18n/pageContentLocalization';
 
 const currentLang = getLanguageFromURL(Astro.url);
 const t = useTranslations(currentLang);
 const microHooks = getMicroHookLabels(currentLang);
+const ui = getUiElementsCopy(currentLang);
 const pkgBullets = getPackagingBullets(currentLang);
 
 const packagingFaqs = [
@@ -135,20 +137,20 @@ const pageDescription = PACKAGING_META_DESC_MAP[currentLang] || PACKAGING_META_D
 
         <div class="hero-glass-grid">
           <div class="glass-kpi-card">
-            <span class="glass-kpi-label">Vacuum-Sealed Pouch</span>
-            <strong class="glass-kpi-val">$0.00 Included</strong>
+            <span class="glass-kpi-label">{ui.cpKpi1Label}</span>
+            <strong class="glass-kpi-val">{ui.cpKpi1Val}</strong>
           </div>
           <div class="glass-kpi-card">
-            <span class="glass-kpi-label">Stock-Mold EVA Case</span>
+            <span class="glass-kpi-label">{ui.cpKpi2Label}</span>
             <strong class="glass-kpi-val">+$0.75+ / {t('unit.pc')}</strong>
           </div>
           <div class="glass-kpi-card">
-            <span class="glass-kpi-label">Rigid Gift Box (500+)</span>
+            <span class="glass-kpi-label">{ui.cpKpi3Label}</span>
             <strong class="glass-kpi-val">+$1.45+ / {t('unit.pc')}</strong>
           </div>
           <div class="glass-kpi-card">
-            <span class="glass-kpi-label">Amazon FNSKU</span>
-            <strong class="glass-kpi-val">$0.00 Free</strong>
+            <span class="glass-kpi-label">{ui.cpKpi4Label}</span>
+            <strong class="glass-kpi-val">{ui.cpKpi4Val}</strong>
           </div>
         </div>
 
@@ -170,7 +172,7 @@ const pageDescription = PACKAGING_META_DESC_MAP[currentLang] || PACKAGING_META_D
 
       <div class="hero-showcase-card">
         <div class="hero-showcase-top">
-          <span class="sku-pill">EVA CASE · TIN BOX · RIGID GIFT BOX</span>
+          <span class="sku-pill">{ui.cpShowcasePill}</span>
           <span class="hero-showcase-price">MOQ 100 {t('unit.pcs')}</span>
         </div>
         <div class="hero-showcase-img-wrap">
@@ -183,9 +185,9 @@ const pageDescription = PACKAGING_META_DESC_MAP[currentLang] || PACKAGING_META_D
           />
         </div>
         <div class="hero-showcase-meta">
-          <span>75-Shore-C EVA Foam</span>
-          <span>FNSKU &amp; 14+ Labels</span>
-          <span>IATA PI-953 Shielded</span>
+          <span>{ui.cpShowcaseMeta1}</span>
+          <span>{ui.cpShowcaseMeta2}</span>
+          <span>{ui.cpShowcaseMeta3}</span>
         </div>
       </div>
     </div>
@@ -229,32 +231,32 @@ const pageDescription = PACKAGING_META_DESC_MAP[currentLang] || PACKAGING_META_D
 
     <section class="section">
       <div class="section-header-center">
-        <span class="badge badge-emerald">REAL FACTORY PACKING LINE PROOF</span>
-        <h2 class="section-title">Step-by-Step Anti-Oxidation Vacuum Sealing &amp; EVA Case Packing</h2>
+        <span class="badge badge-emerald">{ui.cpProofBadge}</span>
+        <h2 class="section-title">{ui.cpProofTitle}</h2>
       </div>
       <div class="packing-proof-grid">
         <figure class="packing-proof-card">
           <img
             src="/images/factory/packing-vacuum-sealed.webp"
-            alt="Real factory photo of precision metal fidget spinners individually vacuum-sealed in textured anti-oxidation pouches"
+            alt={ui.cpStep1Strong}
             width="800"
             height="600"
             loading="lazy"
           />
           <figcaption>
-            <strong>Step 1 — Individual Anti-Oxidation Vacuum Sealing (Included):</strong> Every metal fidget is vacuum-sealed in a heavy-duty textured barrier pouch prior to export, protecting R188 bearings and plated/CNC surfaces from ocean &amp; air humidity.
+            <strong>{ui.cpStep1Strong}</strong> {ui.cpStep1Desc}
           </figcaption>
         </figure>
         <figure class="packing-proof-card">
           <img
             src="/images/factory/packing-eva-zipper-case.webp"
-            alt="Real factory photo of a vacuum-sealed metal fidget placed inside a black shockproof felt-lined EVA zipper case"
+            alt={ui.cpStep2Strong}
             width="800"
             height="600"
             loading="lazy"
           />
           <figcaption>
-            <strong>Step 2 — Stock-Mold Shockproof EVA Zipper Case (MOQ 100 Logo):</strong> Vacuum-sealed units seat snugly inside felt-lined black EVA zipper cases ($0 EVA mold fee) for dual impact + moisture protection.
+            <strong>{ui.cpStep2Strong}</strong> {ui.cpStep2Desc}
           </figcaption>
         </figure>
       </div>

@@ -5,12 +5,14 @@ import ProductCard from '../../components/ProductCard.astro';
 import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
 import { COLLECTIONS } from '../../data/collections';
 import { getLanguageFromURL, getLocalizedPath, useTranslations, getMicroHookLabels } from '../../i18n/utils';
+import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
 import { getLocalizedPageFaqs } from '../../i18n/pageContentLocalization';
 import { localizeTitle } from '../../i18n/productLocalization';
 
 const currentLang = getLanguageFromURL(Astro.url.pathname);
 const t = useTranslations(currentLang);
 const microHooks = getMicroHookLabels(currentLang);
+const ui = getUiElementsCopy(currentLang);
 const allProducts = await getCollection('products');
 const sortedProducts = allProducts.sort((a, b) => a.data.rowId - b.data.rowId);
 const primaryCollections = COLLECTIONS.filter((c) => c.group === 'primary');
@@ -209,13 +211,13 @@ const CATALOG_META_DESC_MAP: Record<string, string> = {
       </div>
       <div class="catalog-qrfq-modes" role="group" aria-label="Quick quote mode">
         <button type="button" class="qrfq-mode-chip active" data-mode-sku="All 140 Ready Molds (Full Catalog & Price List)">
-          ★ 140-SKU Sheet
+          {ui.chip140Sheet}
         </button>
         <button type="button" class="qrfq-mode-chip" data-mode-sku="1-Pc Paid Evaluation Sample (Buyer-Paid Unit + Courier)">
-          1-Pc Paid Sample
+          {ui.chipPaidSample}
         </button>
         <button type="button" class="qrfq-mode-chip" data-mode-sku="100-Pc 50W Fiber Laser Custom Logo Quote">
-          100-Pc 50W Laser
+          {ui.chipLaser100}
         </button>
       </div>
       <div class="inline-qrfq-controls">
@@ -230,7 +232,7 @@ const CATALOG_META_DESC_MAP: Record<string, string> = {
           ⚡ {microHooks.sheet140} →
         </button>
       </div>
-      <div class="inline-qrfq-trust">No credit card · Free 12h PDF &amp; 1:1 logo proof · $0 mold fee</div>
+      <div class="inline-qrfq-trust">{ui.qrfqTrustLine}</div>
       <div class="inline-qrfq-status" hidden>{microHooks.pdpSentConfirm}</div>
     </form>
 
@@ -339,13 +341,13 @@ const CATALOG_META_DESC_MAP: Record<string, string> = {
       </div>
       <div class="catalog-qrfq-modes" role="group" aria-label="Quick quote mode">
         <button type="button" class="qrfq-mode-chip active" data-mode-sku="All 140 Ready Molds (Full Catalog & Price List)">
-          ★ 140-SKU Sheet
+          {ui.chip140Sheet}
         </button>
         <button type="button" class="qrfq-mode-chip" data-mode-sku="1-Pc Paid Evaluation Sample (Buyer-Paid Unit + Courier)">
-          1-Pc Paid Sample
+          {ui.chipPaidSample}
         </button>
         <button type="button" class="qrfq-mode-chip" data-mode-sku="100-Pc 50W Fiber Laser Custom Logo Quote">
-          100-Pc 50W Laser
+          {ui.chipLaser100}
         </button>
       </div>
       <div class="inline-qrfq-controls">
@@ -360,7 +362,7 @@ const CATALOG_META_DESC_MAP: Record<string, string> = {
           ⚡ {microHooks.sheet140} →
         </button>
       </div>
-      <div class="inline-qrfq-trust">No credit card · Free 12h PDF &amp; 1:1 logo proof · $0 mold fee</div>
+      <div class="inline-qrfq-trust">{ui.qrfqTrustLine}</div>
       <div class="inline-qrfq-status" hidden>{microHooks.pdpSentConfirm}</div>
     </form>
 

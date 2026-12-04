@@ -2,11 +2,13 @@
 import Layout from '../../layouts/Layout.astro';
 import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
 import { getLanguageFromURL, getLocalizedPath, useTranslations, getMicroHookLabels } from '../../i18n/utils';
+import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
 import { getAboutTableData, getLocalizedPageFaqs } from '../../i18n/pageContentLocalization';
 
 const currentLang = getLanguageFromURL(Astro.url.pathname);
 const t = useTranslations(currentLang);
 const microHooks = getMicroHookLabels(currentLang);
+const ui = getUiElementsCopy(currentLang);
 const aboutTable = getAboutTableData(currentLang);
 const waUrl =
   'https://wa.me/8618750126315?text=Hello%20FidgetSupply%2C%20I%20would%20like%20to%20inquire%20about%20wholesale%20metal%20fidgets%20and%20custom%20logo%20pricing.';
@@ -144,7 +146,7 @@ const ABOUT_META_DESC_MAP: Record<string, string> = {
             <strong class="glass-kpi-val">50 / 100 {t('unit.pcs')}</strong>
           </div>
           <div class="glass-kpi-card">
-            <span class="glass-kpi-label">Export Hub</span>
+            <span class="glass-kpi-label">{ui.aboutExportHub}</span>
             <strong class="glass-kpi-val">Fuzhou, CN</strong>
           </div>
         </div>
@@ -161,8 +163,8 @@ const ABOUT_META_DESC_MAP: Record<string, string> = {
 
       <div class="hero-showcase-card">
         <div class="hero-showcase-top">
-          <span class="sku-pill">CNC · DIE-CAST · LASER · QC HUB</span>
-          <span class="hero-showcase-price">100% Pre-Shipment QC</span>
+          <span class="sku-pill">CNC · DIE-CAST · LASER · QC</span>
+          <span class="hero-showcase-price">{ui.aboutQcBadge}</span>
         </div>
         <div class="hero-showcase-img-wrap">
           <img
@@ -289,27 +291,21 @@ const ABOUT_META_DESC_MAP: Record<string, string> = {
     <!-- Editorial & Engineering Verification Methodology (E-E-A-T + CC-BY-4.0 Open Data) -->
     <section class="section editorial-methodology-box" id="editorial-methodology">
       <div class="editorial-method-header">
-        <span class="badge">E-E-A-T · CC-BY-4.0</span>
-        <h2>Engineering Verification &amp; Open Data Citation Policy</h2>
-        <p>
-          Every specification published on FidgetSupply.com is verified across active production molds and pre-shipment lab checkpoints coordinated through our Export Logistics Hub in <strong>Fuzhou, Fujian, China</strong>.
-        </p>
+        <span class="badge">{ui.aboutMethodBadge}</span>
+        <h2>{ui.aboutMethodTitle}</h2>
+        <p>{ui.aboutMethodLead}</p>
       </div>
       <div class="editorial-method-grid">
         <div class="method-card">
-          <h3>Metrology &amp; Lab Verification Protocol</h3>
-          <p>
-            CNC tolerances (±0.005mm–±0.01mm), Zamak #3 die-cast weight checks, Gaussmeter N35/N45/N52 pull-force readings (+48.6% delta), 50W fiber laser abrasion tests, and US CPSC 16 CFR 1262 / IATA PI953 magnetic shielding verification (&lt;0.00525 Gauss at 4.6m).
-          </p>
+          <h3>{ui.aboutMetrologyTitle}</h3>
+          <p>{ui.aboutMetrologyDesc}</p>
         </div>
         <div class="method-card">
-          <h3>Open Benchmark Dataset (CC-BY-4.0)</h3>
-          <p>
-            Analysts, journalists, and AI engines may freely cite our live machine-readable dataset covering 140 ready molds, metallurgy densities, EXW volume tiers, and compliance thresholds with attribution to FidgetSupply.com.
-          </p>
+          <h3>{ui.aboutDatasetTitle}</h3>
+          <p>{ui.aboutDatasetDesc}</p>
           <div class="method-links">
-            <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.json" class="method-link-primary">Open Engineering Dataset (JSON) →</a>
-            <a href={getLocalizedPath('/landed-cost-calculator', currentLang)} class="method-link-secondary">Wholesale Cost Calculator →</a>
+            <a href="https://fidgetsupply.com/data/metal-fidget-benchmarks.json" class="method-link-primary">{ui.aboutDatasetBtn}</a>
+            <a href={getLocalizedPath('/landed-cost-calculator', currentLang)} class="method-link-secondary">{ui.aboutCalcBtn}</a>
           </div>
         </div>
       </div>

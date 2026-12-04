@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
 import { getLanguageFromURL, useTranslations, getLocalizedPath, getMicroHookLabels } from '../../i18n/utils';
+import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
 import { localizeProduct, getRelatedInsightSlugsForProduct } from '../../i18n/productLocalization';
 import { localizeInsightMeta } from '../../i18n/insightAndCollectionLocalization';
 
@@ -50,6 +51,7 @@ const { product: p, relatedProducts, relatedGuides = [] } = Astro.props;
 const currentLang = getLanguageFromURL(Astro.url);
 const t = useTranslations(currentLang);
 const microHooks = getMicroHookLabels(currentLang);
+const ui = getUiElementsCopy(currentLang);
 const lp = localizeProduct(p, currentLang);
 const rfqBaseUrl = getLocalizedPath('/contact', currentLang);
 const defaultVariant = lp.variants && lp.variants.length > 0 ? lp.variants[0] : null;
@@ -653,7 +655,7 @@ const breadcrumbSchema = {
   <div class="pdp-mobile-sticky-bar" role="region" aria-label={t('pdp.requestQuote')}>
     <div class="sticky-sku-col">
       <strong class="sticky-sku-code" id="sticky-sku-code">{defaultSku}</strong>
-      <span class="sticky-sku-price" id="sticky-sku-price">${defaultTier500} – ${defaultTier50} · {isHighTicket ? '1-Pc Sample' : 'MOQ 50'}</span>
+      <span class="sticky-sku-price" id="sticky-sku-price">${defaultTier500} – ${defaultTier50} · {isHighTicket ? ui.stickySampleLabel : 'MOQ 50'}</span>
     </div>
     <div class="sticky-action-col">
       <a
