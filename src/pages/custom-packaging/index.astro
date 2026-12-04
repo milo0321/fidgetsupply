@@ -113,6 +113,7 @@ const pageDescription = PACKAGING_META_DESC_MAP[currentLang] || PACKAGING_META_D
 <Layout
   title={currentLang === 'en' ? 'Fidget Spinner Packaging: EVA Cases & Tin Boxes (+$0.75)' : `${t('pkg.heroTitle')} (+$0.75) | FidgetSupply`}
   description={pageDescription}
+  preloadImage="/images/insights/eva-tin-packaging-hero.webp"
   activePage="custom-packaging"
   jsonLd={[packagingServiceSchema, faqSchema]}
 >
@@ -181,7 +182,9 @@ const pageDescription = PACKAGING_META_DESC_MAP[currentLang] || PACKAGING_META_D
             alt={t('pkg.heroTitle')}
             width="480"
             height="360"
+            fetchpriority="high"
             loading="eager"
+            decoding="async"
           />
         </div>
         <div class="hero-showcase-meta">
@@ -212,6 +215,15 @@ const pageDescription = PACKAGING_META_DESC_MAP[currentLang] || PACKAGING_META_D
           >
             💬 WhatsApp {t('nav.requestQuote')} →
           </a>
+          {' · '}
+          <button
+            type="button"
+            class="inline-qrfq-copy-btn"
+            data-copy-email="sales@fidgetsupply.com"
+            aria-label="Copy sales@fidgetsupply.com"
+          >
+            📋 sales@fidgetsupply.com
+          </button>
         </span>
       </div>
       <div class="inline-qrfq-controls">
@@ -242,6 +254,7 @@ const pageDescription = PACKAGING_META_DESC_MAP[currentLang] || PACKAGING_META_D
             width="800"
             height="600"
             loading="lazy"
+            decoding="async"
           />
           <figcaption>
             <strong>{ui.cpStep1Strong}</strong> {ui.cpStep1Desc}
@@ -254,6 +267,7 @@ const pageDescription = PACKAGING_META_DESC_MAP[currentLang] || PACKAGING_META_D
             width="800"
             height="600"
             loading="lazy"
+            decoding="async"
           />
           <figcaption>
             <strong>{ui.cpStep2Strong}</strong> {ui.cpStep2Desc}

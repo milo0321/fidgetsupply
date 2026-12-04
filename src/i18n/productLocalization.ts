@@ -2392,11 +2392,15 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
   const metaTitle =
     lang === 'en'
       ? p.metaTitle
-      : lang === 'ko' && p.tuningFork
-        ? (koTuningWithSub.length <= 58 ? koTuningWithSub : koTuningBaseTitle)
-        : lang === 'de' && p.sku === 'FS-148'
-          ? 'FS-148 Resonanzkammer Stimmgabel Spinner ($42.46+)'
-          : `${p.skuDisplay} ${locTitle} · $${p.tier500}+ | FidgetSupply`;
+      : lang === 'ko' && p.sku === 'FS-148'
+        ? 'FS-148 304 스테인리스 소리굽쇠 공명 스피너 (극성중공 스타일)'
+        : lang === 'ko' && p.sku === 'FS-150'
+          ? 'FS-150 20자석 PTFE 소리굽쇠 튜닝포크 슬라이더 ($10.19+)'
+          : lang === 'ko' && p.tuningFork
+            ? (koTuningWithSub.length <= 58 ? koTuningWithSub : koTuningBaseTitle)
+            : lang === 'de' && p.sku === 'FS-148'
+              ? 'FS-148 Resonanzkammer Stimmgabel Spinner ($42.46+)'
+              : `${p.skuDisplay} ${locTitle} · $${p.tier500}+ | FidgetSupply`;
   const metaDescription = META_DESC_MAP[lang] || overview.slice(0, 153);
 
   return {

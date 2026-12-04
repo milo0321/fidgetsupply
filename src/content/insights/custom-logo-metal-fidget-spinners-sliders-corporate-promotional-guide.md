@@ -6,8 +6,8 @@ updatedDate: "2026-12-03"
 author: "FidgetSupply Engineering Team"
 category: "Custom Branding & Packaging"
 summary: "Complete sourcing guide for wholesale affordable fidget spinners with logos, classic promotional fidget spinners, and custom fidget spinners with company logo: comparing 28 logo-ready metal molds ($0.74–$10.19, $0 tooling), 50W fiber laser vs. deep laser enamel color fill, and 10–15 day custom logo production."
-metaTitle: "Custom Logo Fidget Spinner & Metal Swag ($0.74+ · MOQ 100)"
-metaDescription: "Custom logo fidget spinner, logo fidget spinner & spinners with company logo ($0.74–$10.19, $0 mold, 1-pc sample, MOQ 100). Free 12h 50W laser proof."
+metaTitle: "Custom Logo Metal Fidget Spinners ($0.74+ · MOQ 100)"
+metaDescription: "Custom logo fidget spinner & wholesale affordable fidget spinners with logos ($0.74–$10.19, $0 mold, 1-pc paid sample, MOQ 100). Free 12h 50W laser proof."
 featuredImage: "/images/insights/custom-logo-spinners-sliders-hero.webp"
 readTime: "12 min read"
 tags: ["Custom Logo Fidget Spinner", "Spinners With Company Logo", "Promotional Metal Fidgets", "Corporate Gifts"]
@@ -81,6 +81,8 @@ To help promotional distributors and corporate buyers match exact unit budgets t
     </tbody>
   </table>
 </div>
+
+<p>For instant landed unit-cost + laser engraving + custom EVA/gift box margin modeling before requesting your sample, use our <a href="/landed-cost-calculator">Wholesale &amp; Custom Logo Landed Cost Calculator</a> or browse all <a href="/collections/custom-logo-metal-fidgets">28 flat-panel logo-ready molds</a>.</p>
 
 <h2 id="two-logo-dual-sided-customization">2.1 Dual-Sided Fundraising &amp; Co-Branded Metal Fidgets (Two Different Logos on One Piece)</h2>
 

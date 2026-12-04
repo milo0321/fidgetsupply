@@ -204,3 +204,5 @@
 /images/products/fs-148.webp /images/products/resonance-cnc-stainless-tuning-fork-spinner.webp 301
 /images/products/fs-149.webp /images/products/dual-bearing-8-ball-square-spinner.webp 301
 /images/products/fs-150.webp /images/products/compact-20-magnet-acoustic-tuning-fork-slider.webp 301
+/checkout /wholesale-catalog 301
+/checkout/* /wholesale-catalog 301

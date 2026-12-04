@@ -97,7 +97,7 @@ const pageDescription = COMPLIANCE_META_DESC_MAP[currentLang] || COMPLIANCE_META
 ---
 
 <Layout
-  title={currentLang === 'en' ? 'US CPSC 16 CFR 1262 Magnet Fidget Safety & GCC Labels' : `16 CFR 1262 · ${t('comp.heroTitle')} | FidgetSupply`}
+  title={currentLang === 'en' ? '16 CFR 1262 Magnet Fidget Safety & CPSIA GCC Labels' : `16 CFR 1262 · ${t('comp.heroTitle')} | FidgetSupply`}
   description={pageDescription}
   activePage="insights"
   jsonLd={[complianceWebPageSchema, faqSchema]}
@@ -192,6 +192,15 @@ const pageDescription = COMPLIANCE_META_DESC_MAP[currentLang] || COMPLIANCE_META
           >
             💬 WhatsApp {t('nav.requestQuote')} →
           </a>
+          {' · '}
+          <button
+            type="button"
+            class="inline-qrfq-copy-btn"
+            data-copy-email="sales@fidgetsupply.com"
+            aria-label="Copy sales@fidgetsupply.com"
+          >
+            📋 sales@fidgetsupply.com
+          </button>
         </span>
       </div>
       <div class="inline-qrfq-controls">

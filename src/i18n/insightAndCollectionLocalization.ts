@@ -165,8 +165,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: '片持ち音叉プロングと共鳴チャンバーが 2,800〜4,200 Hz の澄んだ金属音「チーン！」を生み出す仕組みと、音叉シリーズ全7モデル（FS-150・FS-129・FS-148等、金型代$0・MOQ 50個）の徹底比較。'
     },
     ko: {
-      title: '극성중공 소리굽쇠 피젯 슬라이더 7종 공장가·1개 샘플 ($5.52+)',
-      summary: '극성중공(극성 중공) 2,800Hz 소리굽쇠·튜닝포크 피젯 7종 공장 직거래 스펙·가격표: FS-150($10.19+), FS-129($22.29+), FS-148($42.46+), 금형비 $0, 1개 유료 샘플 및 MOQ 50.'
+      title: '극성중공 소리굽쇠 피젯 7종 비교표·도매가 ($5.52+ · 1개 샘플)',
+      summary: '극성중공(극성 중공) 2,800Hz 소리굽쇠 피젯 7종 스펙 비교 및 도매가 ($5.52~$261.54): FS-150($10.19+), FS-129($22.29+), FS-148($42.46+), 금형비 $0, 1개 샘플 및 MOQ 50.'
     },
     id: {
       title: 'Slider Fidget Garpu Tala Akustik: Rekayasa Ruang Resonansi & Panduan Grosir 2026–2027',
@@ -215,7 +215,7 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Fiber laser gravering (50W fiberlasergravering, +$0,15/stk., prøve $50) og dyb laser med emaljefyld (+$0,35/stk.) vs. UV-tryk på metal ($0 værktøj, MOQ 100).'
     },
     no: {
-      title: 'Fiberlaser Gravering (+$0.15/stk · MOQ 100)',
+      title: 'Fiberlaser Gravering på Metall (+$0.15/stk · MOQ 100)',
       summary: 'Fiberlaser gravering (50W MOPA, +$0,15/stk., betalt prøve $50) og dyp laser med emaljefyll (+$0,35/stk.) på metallfidgets vs. UV-trykk ($0 verktøy, MOQ 100).'
     },
     fi: {
@@ -305,8 +305,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'N45 vs N52 a N35 magnety: N52 má o +48 % vyšší tažnou sílu než N35 a +15,6 % oproti N45. Srovnání kolejnicových (FS-002) a PTFE sliderů (FS-125).'
     },
     ru: {
-      title: 'Неодимовые магниты N52 vs N50 и N35: сила и Гаусс',
-      summary: 'Сравнение N52 vs N50, N45 и N35: магнит N52 на +48,6% мощнее N35 (14 500 против 12 100 Гаусс). Сила для PTFE (FS-125) и рельсовых слайдеров.'
+      title: 'Неодимовые магниты N52 vs N50 и N35: сила (+48,6%)',
+      summary: 'N52 vs N50, N45 и N35 в чем разница: магнит N52 (14 500 Гаусс) на +48,6% мощнее N35 (12 100 Гаусс) и плотнее N50 (~14 200 Гс). Для PTFE (FS-125) и трек-слайдеров.'
     },
     ja: {
       title: '金属フィジェットスライダーにおける N35 vs N45 vs N52 ネオジム磁石：吸着力とクリック感の設計指針',
@@ -491,8 +491,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Waarom exact hetzelfde EDC-ontwerp $1,20–$6,00 kost in zinklegering tegenover $15–$380+ in 5-assig CNC roestvrij staal, Amber PEI of Zr702 zirkonium.'
     },
     es: {
-      title: 'Aleación de Zinc vs Acero Inoxidable: ¿Es Igual? (No)',
-      summary: '¿Aleación de zinc es lo mismo que acero inoxidable? No: diferencias de oxidación, peso y precio (Zamak #3 $0.74–$6 vs CNC 304/316 $7.43+, $0 molde).'
+      title: 'Aleación de Zinc vs Acero Inoxidable: No Son Iguales',
+      summary: 'No: Zamak #3 vs acero inoxidable 304/316 ($0.74–$6 vs $7.43+): diferencias reales de oxidación, peso y rentabilidad ($0 molde, MOQ 50, muestra 1 ud.).'
     },
     it: {
       title: 'Lega di Zinco Pressofusa vs. Acciaio Inox 304/316 CNC a 5 Assi, PEI e Zirconio: Analisi dei Costi',
@@ -1099,16 +1099,16 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Metallurgisk jämförelse av vakuum-PVD, Typ-II/III aluminiumanodisering, trumlad stonewash och handpolerad antik brons/silver-plätering.'
     },
     da: {
-      title: 'Hårdanodisering (Type-III), PVD & Stonewash Guide',
-      summary: 'Hårdanodisering (Type-III 25–50 µm) vs. PVD og stonewash på metal-fidgets: slidstyrke, 96t salttågetest og fabrikskvalitet ($0 form, MOQ 50, prøve OK).'
+      title: 'Hårdanodisering (Type-III 25–50µm HV 500) vs PVD Guide',
+      summary: 'Hårdanodisering (Type-III 25–50 µm HV 500) vs. PVD og stonewash på metal-fidgets: slidstyrke, 96t salttågetest og fabrikskvalitet ($0 form, MOQ 50, prøve OK).'
     },
     no: {
       title: 'PVD-Belegg vs. Hardanodisering & Stonewash (MOQ 50)',
       summary: 'PVD-belegg (vakuum-titannitrid), Type-III hardanodisering, stonewash og antikk patina på 140 metallfidget-former ($0 verktøykostnad, MOQ 50 stk.).'
     },
     fi: {
-      title: 'PVD Pinnoitus vs. Anodisointi & Stonewash (MOQ 50)',
-      summary: 'PVD pinnoitus (tyhjiö-PVD), Type-III anodisointi & stonewash 140 muotissa ($0 muotti, MOQ 50, maksullinen 1 kpl näyte).'
+      title: 'PVD Pinnoitus (HV 2200) vs. Anodisointi & Stonewash',
+      summary: 'PVD pinnoitus (tyhjiö-PVD HV 2200), Type-III anodisointi & stonewash 140 muotissa ($0 muotti, MOQ 50, maksullinen 1 kpl näyte).'
     },
     pl: {
       title: 'Powłoka PVD, Twarde Anodowanie + Stonewash EDC (MOQ 50)',
@@ -1477,7 +1477,7 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Komplett tribologi- og tuningguide for 0,13/0,18 mm PTFE-tape, silisiumnitrid (Si3N4) keramiske kuler, fosforbronsefjærer og tørr IPA-rensing av R188-lagre.'
     },
     fi: {
-      title: 'Liukuteippi (PTFE) & R188 Laakeriopas (MOQ 50)',
+      title: 'Liukuteippi (PTFE 0,13/0,18 mm) & R188 Laakerit (MOQ 50)',
       summary: 'Liukuteippi (0,13/0,18 mm PTFE-teflon), Si3N4-keraamikuulat & R188-laakerien huolto metallifidgeteihin ($0 muotti, MOQ 50, maksullinen näyte).'
     },
     pl: {
