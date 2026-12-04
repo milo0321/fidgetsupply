@@ -193,7 +193,7 @@ const crossCollections = COLLECTIONS.filter((c) => c.group === 'cross');
   <div class="footer-bottom">
     <div class="container footer-bottom-container">
       <div class="copyright-info">
-        <p>&copy; {currentYear} FidgetSupply.com. {t('footer.copyright')} &middot; <a href="https://geteie.com" target="_blank" rel="nofollow noopener noreferrer" class="parent-group-link">Geteie Group</a></p>
+        <p>&copy; {currentYear} FidgetSupply.com. {t('footer.copyright')}</p>
       </div>
       <div class="footer-bottom-right">
         <LanguagePicker currentLang={currentLang} variant="footer" />
@@ -451,17 +451,6 @@ const crossCollections = COLLECTIONS.filter((c) => c.group === 'cross');
   .copyright-info p {
     color: #64748b;
     margin: 0;
-  }
-
-  .parent-group-link {
-    color: #94a3b8;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    transition: color 0.15s ease;
-  }
-
-  .parent-group-link:hover {
-    color: #38bdf8;
   }
 
   .footer-bottom-right {

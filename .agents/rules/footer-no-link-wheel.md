@@ -2,9 +2,9 @@
 
 To prevent sitewide reciprocal link-wheel / PBN footprint penalties from Google Search:
 
-1. **Zero Sitewide Footer Sister-Domain Links (Option A — Strict No-Link-Wheel)**:
-   - `src/components/Footer.astro` MUST contain **zero** `<a>` links to any sister manufacturing domain (`ruixinggifts.com`, `ecopacksourcing.com`, `carrysourcing.com`, `medalpinsupply.com`, `cafesupplychain.com`, `towelsourcing.com`). Sitewide sister-network card grids in the Footer are permanently banned to prevent PBN / reciprocal link-wheel footprints across thousands of static pages.
-   - At most one lightweight corporate parent attribution link to `https://geteie.com` (`Geteie Group`) is permitted in `.footer-bottom`, and it MUST carry `rel="nofollow noopener noreferrer"`.
+1. **Zero Sitewide Footer Cross-Links (Strict No-Link-Wheel Policy)**:
+   - `src/components/Footer.astro` MUST contain **zero** `<a>` links to any sister manufacturing domain OR `geteie.com` (`ruixinggifts.com`, `ecopacksourcing.com`, `carrysourcing.com`, `medalpinsupply.com`, `cafesupplychain.com`, `towelsourcing.com`, `geteie.com`). All sitewide Footer sister/group links are permanently banned to prevent PBN / reciprocal link-wheel footprints across thousands of static pages.
+   - Cross-site citations belong exclusively inside real content pages and blog/insight articles where genuinely useful to procurement readers.
 
 2. **Star-Topology Entity Schema (Zero Clique Graph)**:
    - `Organization.parentOrganization` MUST point cleanly up to the corporate parent (`Geteie Group` at `https://geteie.com/#corporation`) using `@type: 'Corporation'`.

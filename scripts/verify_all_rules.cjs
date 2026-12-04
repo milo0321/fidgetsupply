@@ -782,9 +782,9 @@ const sisterDomains = [
   'cafesupplychain.com',
   'towelsourcing.com'
 ];
+const forbiddenFooterDomains = [...sisterDomains, 'geteie.com'];
 const footerSrc = fs.readFileSync(path.join(ROOT, 'src/components/Footer.astro'), 'utf8');
-let footerSisterLinks = 0;
-let footerParentLinks = 0;
+let footerCrossLinks = 0;
 const footerAnchorRe = /<a\b[^>]*>/gi;
 let fa;
 while ((fa = footerAnchorRe.exec(footerSrc)) !== null) {
@@ -792,18 +792,13 @@ while ((fa = footerAnchorRe.exec(footerSrc)) !== null) {
   const hm = tag.match(/href=["']https?:\/\/([^/"'\s]+)[^"']*["']/i);
   if (!hm) continue;
   const host = hm[1].toLowerCase().replace(/^www\./, '');
-  if (sisterDomains.includes(host)) {
-    footerSisterLinks++;
-    fail(`Sitewide sister-domain link in Footer.astro (${host}) is forbidden under Option A (zero Footer link-wheel policy); use sparse contextual in-body editorial links instead`);
-  } else if (host === 'geteie.com') {
-    footerParentLinks++;
-    if (!/rel=["'][^"']*\bnofollow\b/i.test(tag)) {
-      fail('Parent link (geteie.com) in Footer.astro must include rel="nofollow noopener noreferrer"');
-    }
+  if (forbiddenFooterDomains.includes(host)) {
+    footerCrossLinks++;
+    fail(`Sitewide sister/group link in Footer.astro (${host}) is forbidden under strict zero-Footer-cross-link policy; keep citations inside real product/blog pages only`);
   }
 }
-if (footerSisterLinks === 0) {
-  pass(`Footer.astro has 0 sister-domain links (Option A strict anti-link-wheel enforced; ${footerParentLinks} nofollow Geteie Group parent attribution link).`);
+if (footerCrossLinks === 0) {
+  pass('Footer.astro has 0 sister-domain or group-parent links (strict zero-Footer-cross-link policy enforced).');
 }
 
 const layoutSrcForSchema = fs.readFileSync(path.join(ROOT, 'src/layouts/Layout.astro'), 'utf8');

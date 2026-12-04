@@ -32,9 +32,9 @@
 </section>
 ```
 
-### 2. 全矩阵 7 站 **Option A（绝对零 Footer 群链 + 单向母公司星形归属）**安全原则
+### 2. 全矩阵 7 站 **严格零 Footer 互链 + 仅保留真实页面/博客内链** 原则
 
-- **全站页脚（Footer）零姊妹站外链红线（Option A）**：全矩阵 7 个站点（`fidgetsupply.com` / `ruixinggifts.com` / `medalpinsupply.com` / `carrysourcing.com` / `ecopacksourcing.com` / `cafesupplychain.com` / `towelsourcing.com`）的 `src/components/Footer.astro` **彻底移除多站点互推卡片栏，姊妹域链接数必须为 `0`**，杜绝全站数千页面相互挂链形成站群（Link Wheel / PBN）算法风险；仅在版权行保留极简的 `· <a href="https://geteie.com" target="_blank" rel="nofollow noopener noreferrer" class="parent-group-link">Geteie Group</a>`（必须 `rel="nofollow noopener noreferrer"`）。
+- **全站页脚（Footer）零外链互推红线**：全矩阵 7 个站点（`fidgetsupply.com` / `ruixinggifts.com` / `medalpinsupply.com` / `carrysourcing.com` / `ecopacksourcing.com` / `cafesupplychain.com` / `towelsourcing.com`）的 `src/components/Footer.astro` **保持绝对纯净（姊妹域外链数 = `0`，`geteie.com` 外链数 = `0`）**，仅保留真实产品/攻略页正文中的场景化引用，彻底消除任何站群（Link Wheel / PBN）算法特征。
 - **星形实体 Schema**：全站 JSON-LD 统一采用 `parentOrganization -> Geteie Group`（星形拓扑），不在 `sameAs` / `sponsor` / `subOrganization` 中互填姊妹域名。
 - **有效传递权重的安全做法**：仅在与该行业高度相关的**单篇正文攻略/产品说明页面内按场景自然引用** 1–2 个精确锚文本深链（不设任何全站 Header/Footer 横向互链）：
   - `Metal EDC Fidget Supply Chain: FidgetSupply.com` -> `https://fidgetsupply.com`
