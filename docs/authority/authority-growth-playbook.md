@@ -12,7 +12,7 @@
 
 **目标**：让 Googlebot 与 OpenAI / Perplexity SearchBot 明确识别 `FidgetSupply.com` 是 `Ruixing Gifts` 集团官方拆分的**精密金属 EDC 与解压玩具垂直供应链事业部**，把 `ruixinggifts.com` 及 5 个姊妹站的存量权重与 40% AI 引用信誉直接导流到核心页面。
 
-### 1. `ruixinggifts.com` 专属植入代码（推荐放于 Footer 旗下事业部区块 + 金属工艺/解压玩具产品页或博客文章底部）
+### 1. `ruixinggifts.com` 专属植入代码（仅放于金属工艺/解压玩具相关产品页或博客正文底部，严禁放全站 Footer）
 
 ```html
 <section class="group-division-callout" style="padding:16px 20px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;margin:20px 0;">
@@ -32,10 +32,11 @@
 </section>
 ```
 
-### 2. 姊妹站矩阵（`carrysourcing.com` / `medalpinsupply.com` / `ecopacksourcing.com` / `cafesupplychain.com` / `towelsourcing.com`）安全去群链原则
+### 2. 全矩阵 7 站 **Option A（绝对零 Footer 群链 + 单向母公司星形归属）**安全原则
 
-- **全站页脚（Footer）防群链红线**：任何全站共用的 `<footer>` 卡片区外链至姊妹域名**必须统一携带 `rel="nofollow noopener noreferrer"`**，避免全站 2,000–4,000 个页面互链构成站群（Link Wheel / PBN）算法惩罚信号；JSON-LD 层统一采用 `parentOrganization -> Geteie Group`（星形拓扑），不在 `sameAs` / `sponsor` 中互填姊妹域名。
-- **有效传递权重的安全做法**：仅在与该行业高度相关的**正文攻略/科普页面内按场景自然引用** 1–2 个精确锚文本深链（不设 Dofollow 全站互链）：
+- **全站页脚（Footer）零姊妹站外链红线（Option A）**：全矩阵 7 个站点（`fidgetsupply.com` / `ruixinggifts.com` / `medalpinsupply.com` / `carrysourcing.com` / `ecopacksourcing.com` / `cafesupplychain.com` / `towelsourcing.com`）的 `src/components/Footer.astro` **彻底移除多站点互推卡片栏，姊妹域链接数必须为 `0`**，杜绝全站数千页面相互挂链形成站群（Link Wheel / PBN）算法风险；仅在版权行保留极简的 `· <a href="https://geteie.com" target="_blank" rel="nofollow noopener noreferrer" class="parent-group-link">Geteie Group</a>`（必须 `rel="nofollow noopener noreferrer"`）。
+- **星形实体 Schema**：全站 JSON-LD 统一采用 `parentOrganization -> Geteie Group`（星形拓扑），不在 `sameAs` / `sponsor` / `subOrganization` 中互填姊妹域名。
+- **有效传递权重的安全做法**：仅在与该行业高度相关的**单篇正文攻略/产品说明页面内按场景自然引用** 1–2 个精确锚文本深链（不设任何全站 Header/Footer 横向互链）：
   - `Metal EDC Fidget Supply Chain: FidgetSupply.com` -> `https://fidgetsupply.com`
   - `Wholesale Custom Laser Fidgets (140 Molds)` -> `https://fidgetsupply.com/custom-branding`
   - `Enterprise Swag & Fidget Cost Estimator` -> `https://fidgetsupply.com/landed-cost-calculator`
