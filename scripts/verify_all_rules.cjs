@@ -422,6 +422,9 @@ let staticRedirectCount = 0;
 if (fs.existsSync(publicRedirectsPath)) {
   const pubLines = fs.readFileSync(publicRedirectsPath, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
   staticRedirectCount = pubLines.length;
+  let seenDynamic = false;
+  let staticOnlyCount = 0;
+  let dynamicCount = 0;
   for (const line of pubLines) {
     const src = line.split(/\s+/)[0];
     if (src.length > 1 && src.endsWith('/')) {
@@ -431,6 +434,22 @@ if (fs.existsSync(publicRedirectsPath)) {
       fail(`Duplicate redirect source in public/_redirects: ${src}`);
     }
     seenRedirects.add(src);
+    const isDynamic = src.includes('*') || src.includes(':');
+    if (isDynamic) {
+      seenDynamic = true;
+      dynamicCount++;
+    } else if (seenDynamic) {
+      dynamicCount++;
+      fail(`Static _redirects rule "${src}" appears after a dynamic rule (* or :); move all static rules above dynamic rules to avoid Cloudflare 100-dynamic-rule limit [code: 100324].`);
+    } else {
+      staticOnlyCount++;
+    }
+  }
+  if (staticOnlyCount > 2000) {
+    fail(`Static _redirects rule limit (2000) exceeded in public/_redirects: ${staticOnlyCount}`);
+  }
+  if (dynamicCount > 100) {
+    fail(`Dynamic _redirects rule limit (100) exceeded in public/_redirects: ${dynamicCount} [code: 100324]`);
   }
 }
 const sitemapFile = path.join(ROOT, 'dist/sitemap-0.xml');

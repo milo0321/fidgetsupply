@@ -202,7 +202,12 @@ export default {
 
     // 3. Legacy Shopify / BigCartel / bare /collections route 301 redirects
     const lowerPath = path.toLowerCase();
-    if (lowerPath === '/checkout' || lowerPath.startsWith('/checkout/') || lowerPath === '/cart' || lowerPath.startsWith('/cart/')) {
+    if (lowerPath === '/checkout' || lowerPath.startsWith('/checkout/')) {
+      url.pathname = '/wholesale-catalog';
+      url.search = '';
+      return Response.redirect(url.toString(), 301);
+    }
+    if (lowerPath === '/cart' || lowerPath.startsWith('/cart/')) {
       url.pathname = '/contact';
       url.search = '';
       return Response.redirect(url.toString(), 301);
