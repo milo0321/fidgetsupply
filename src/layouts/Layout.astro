@@ -336,6 +336,12 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
             <strong>{microHooks.getFullSheetPdf}</strong>
             <span>{microHooks.mixMoqBadge}</span>
           </div>
+          <div id="proactive-ctx-pill" class="proactive-ctx-pill" hidden></div>
+          <div class="proactive-mode-chips" role="group" aria-label="Quick quote mode">
+            <button type="button" class="proactive-mode-chip active" data-proactive-mode="1-Pc Paid Sample">1-Pc Paid Sample</button>
+            <button type="button" class="proactive-mode-chip" data-proactive-mode="50+ Blank Stock">50+ Blank</button>
+            <button type="button" class="proactive-mode-chip" data-proactive-mode="100+ 50W Laser Logo">100+ 50W Laser</button>
+          </div>
           <div class="proactive-sheet-row">
             <input
               type="email"
@@ -1129,16 +1135,39 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
             sessionStorage.setItem(shownKey, '1');
             localStorage.setItem(tsKey, String(Date.now()));
           } catch (_) {}
-          var ctxLabel = (document.title || 'FidgetSupply').split('|')[0].trim().slice(0, 70) + ' [' + window.location.pathname + ']';
+          var ctxHeading = (document.querySelector('h1') && document.querySelector('h1').textContent) || document.title || 'FidgetSupply';
+          var ctxClean = ctxHeading.split('|')[0].trim().slice(0, 58);
+          var ctxLabel = ctxClean + ' [' + window.location.pathname + ']';
+          var ctxPill = document.getElementById('proactive-ctx-pill');
+          if (ctxPill) {
+            ctxPill.textContent = ctxClean;
+            ctxPill.hidden = false;
+          }
+          var activeMode = '1-Pc Paid Sample';
           var proactiveForm = card.querySelector('.proactive-inline-form');
-          if (proactiveForm) {
-            proactiveForm.setAttribute('data-inline-sku', 'Proactive Engaged Buyer — ' + ctxLabel);
-          }
           var proactiveWaLink = document.getElementById('proactive-wa-link');
-          if (proactiveWaLink) {
-            var waMsg = 'Hi FidgetSupply, I am viewing ' + ctxLabel + ' and would like the 140-SKU Wholesale Price Sheet & 1-Pc Sample details.';
-            proactiveWaLink.setAttribute('href', 'https://wa.me/8618750126315?text=' + encodeURIComponent(waMsg));
+          function syncProactiveIntent() {
+            if (proactiveForm) {
+              proactiveForm.setAttribute('data-inline-sku', activeMode + ' — ' + ctxLabel);
+            }
+            if (proactiveWaLink) {
+              var waMsg = 'Hi FidgetSupply, I am viewing ' + ctxLabel + ' (' + activeMode + ') and would like pricing & dispatch details.';
+              proactiveWaLink.setAttribute('href', 'https://wa.me/8618750126315?text=' + encodeURIComponent(waMsg));
+            }
           }
+          syncProactiveIntent();
+          card.querySelectorAll('.proactive-mode-chip').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+              var mode = chip.getAttribute('data-proactive-mode');
+              if (!mode) return;
+              activeMode = mode;
+              card.querySelectorAll('.proactive-mode-chip').forEach(function (c) { c.classList.remove('active'); });
+              chip.classList.add('active');
+              syncProactiveIntent();
+              var pInput = card.querySelector('.proactive-sheet-input');
+              if (pInput) pInput.focus();
+            });
+          });
           triggered = true;
           card.hidden = false;
           try {

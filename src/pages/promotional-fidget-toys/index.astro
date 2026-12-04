@@ -18,7 +18,7 @@ const promoProducts = allProducts
   .slice(0, 8);
 
 const PAGE_TITLES: Record<string, string> = {
-  en: 'Promotional Fidget Toys With Logo & Branded Swag ($0.74+)',
+  en: 'Branded Fidget Toys + Custom Logo Spinners ($0.74+ MOQ 100)',
   de: 'Fidget Spinner Werbegeschenk · Logo Laser ($0.74+)',
   fr: 'Fidget Toys Promotionnels avec Logo & Gravure ($0.74+)',
   nl: 'Promotionele Fidget Toys met Logo & Lasergravure ($0.74+)',
@@ -189,6 +189,15 @@ const breadcrumbSchema = {
           >
             💬 WhatsApp {t('nav.requestQuote')} →
           </a>
+          {' · '}
+          <button
+            type="button"
+            class="inline-qrfq-copy-btn"
+            data-copy-email="sales@fidgetsupply.com"
+            aria-label="Copy sales@fidgetsupply.com"
+          >
+            📋 sales@fidgetsupply.com
+          </button>
         </span>
       </div>
       <div class="inline-qrfq-controls">
@@ -203,6 +212,7 @@ const breadcrumbSchema = {
           ⚡ {microHooks.sheet140} →
         </button>
       </div>
+      <div class="inline-qrfq-trust">No credit card · Free 12h PDF &amp; 1:1 logo proof · $0 mold fee</div>
       <div class="inline-qrfq-status" hidden></div>
     </form>
 

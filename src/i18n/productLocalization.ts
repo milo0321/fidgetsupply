@@ -618,6 +618,18 @@ const TITLE_TERMS: Array<[RegExp, Partial<Record<SupportedLanguage, string>>]> =
     no: 'Aluminium', fi: 'Alumiini', pl: 'Aluminium', cs: 'Hliník',
     ru: 'Алюминий', ja: 'アルミニウム', ko: '알루미늄', id: 'Aluminium', ar: 'ألمنيوم'
   }],
+  [/\bAnodized\b/gi, {
+    de: 'Eloxiert', fr: 'Anodisé', nl: 'Geanodiseerd', es: 'Anodizado',
+    it: 'Anodizzato', pt: 'Anodizado', sv: 'Anodiserad', da: 'Anodiseret',
+    no: 'Anodisert', fi: 'Anodisoitu', pl: 'Anodowane', cs: 'Eloxovaný',
+    ru: 'Анодированный', ja: 'アルマイト', ko: '아노다이징', id: 'Anodisa', ar: 'المؤكسد'
+  }],
+  [/\bLarge-Bore Bearing\b/gi, {
+    de: 'Großbohrungs-Lager', fr: 'Roulement Grand Alésage', nl: 'Grote Boring Lager', es: 'Rodamiento de Gran Diámetro',
+    it: 'Cuscinetto Foro Largo', pt: 'Rolamento de Furo Grande', sv: 'Kullager med Stor Diameter', da: 'Stort Boring Kugleleje',
+    no: 'Stort Boring Kulelager', fi: 'Suuriaukkoinen Laakeri', pl: 'Łożysko Szerokootworowe', cs: 'Velkoprůměrové Ložisko',
+    ru: 'Широкий подшипник', ja: '大口径ベアリング', ko: '대구경 베어링', id: 'Bearing Lubang Besar', ar: 'محمل واسع القطر'
+  }],
   [/\bBrass\b/gi, {
     de: 'Messing', fr: 'Laiton', nl: 'Messing', es: 'Latón',
     it: 'Ottone', pt: 'Latão', sv: 'Mässing', da: 'Messing',

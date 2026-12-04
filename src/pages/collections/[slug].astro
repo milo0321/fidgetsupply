@@ -254,12 +254,12 @@ const breadcrumbSchema = {
 const COLLECTION_SEO_TITLES: Record<string, string> = {
   'magnetic-fidget-sliders': `Magnetic Fidget Sliders + Magnet Slides ($${minColPrice}+ · Sample)`,
   'metal-fidget-spinners-gyros': `Metal Fidget Spinners + R188 CNC Gyros ($${minColPrice}+ · Sample)`,
-  'mechanical-edc-fidgets': `Mechanical Fidget Toys & Ratchet EDC ($${minColPrice}+ · 1-Pc Sample)`,
+  'mechanical-edc-fidgets': `Mechanical Fidget Toys + Ratchet EDC ($${minColPrice}+ · Sample)`,
   'edc-gourds-hand-pieces': `Wholesale Metal EDC Gourds & Hand Pieces ($${minColPrice}+ · MOQ 50)`,
   'haptic-fidget-coins': `Haptic Coins + Clicker Fidget Coins ($${minColPrice}+ · Sample)`,
   'magnetic-fidget-rings': `Magnetic Fidget Rings + Metal Spinner Rings ($${minColPrice}+)`,
   'custom-logo-metal-fidgets': `Custom Logo Fidget Spinners + Metal Swag ($${minColPrice}+ MOQ 100)`,
-  'tuning-fork-fidget-sliders': `Tuning Fork Fidget Slider Wholesale ($${minColPrice}+ · Sample)`,
+  'tuning-fork-fidget-sliders': `Tuning Fork Fidget Slider + 2,800Hz EDC ($${minColPrice}+ Sample)`,
   'cnc-stainless-steel-pei-edc': `CNC Stainless, PEI & Zr702 Fidgets ($${minColPrice}+ · 1-Pc Sample)`
 };
 const COLLECTION_SEO_DESCS: Record<string, string> = {
@@ -377,10 +377,12 @@ const COL_LOCALE_TITLES: Record<string, Partial<Record<string, string>>> = {
     cs: `Magnetický Fidget Slider + EDC ($${minColPrice}+ · Vzorek)`
   },
   'metal-fidget-spinners-gyros': {
-    sv: `Fidget Spinner Metall + R188 ($${minColPrice}+ · Prov)`
+    sv: `Fidget Spinner Metall + R188 ($${minColPrice}+ · Prov)`,
+    fi: `Metallinen Fidget Spinner + Gyro ($${minColPrice}+ · Näyte)`
   },
   'haptic-fidget-coins': {
-    de: `Haptic Coins + Metall Fidget Coin ($${minColPrice}+ · Muster)`
+    de: `Haptic Coins + Metall Fidget Coin ($${minColPrice}+ · Muster)`,
+    da: `Haptic Coins + Metal Klikmønter ($${minColPrice}+ · Prøve)`
   }
 };
 const customLocaleTitle = COL_LOCALE_TITLES[collection.slug]?.[currentLang];
@@ -525,6 +527,17 @@ const customLocaleTitle = COL_LOCALE_TITLES[collection.slug]?.[currentLang];
             </button>
           </span>
         </div>
+        <div class="catalog-qrfq-modes" role="group" aria-label="Quick quote mode">
+          <button type="button" class="qrfq-mode-chip active" data-mode-sku={`${cleanShortName} (${products.length} Models · $${minColPrice}–$${maxColPrice})`}>
+            ★ Collection Sheet
+          </button>
+          <button type="button" class="qrfq-mode-chip" data-mode-sku={`1-Pc Paid Sample — ${cleanShortName} ($${minColPrice}+)`}>
+            1-Pc Paid Sample
+          </button>
+          <button type="button" class="qrfq-mode-chip" data-mode-sku={`100-Pc 50W Laser Quote — ${cleanShortName} ($${minColPrice}+)`}>
+            100-Pc 50W Laser
+          </button>
+        </div>
         <div class="inline-qrfq-controls">
           <input
             type="email"
@@ -537,6 +550,7 @@ const customLocaleTitle = COL_LOCALE_TITLES[collection.slug]?.[currentLang];
             ⚡ {microHooks.sheet140} →
           </button>
         </div>
+        <div class="inline-qrfq-trust">No credit card · Free 12h PDF &amp; 1:1 logo proof · $0 mold fee</div>
         <div class="inline-qrfq-status" hidden data-sent-msg={microHooks.pdpSentConfirm}>{microHooks.pdpSentConfirm}</div>
       </form>
 
@@ -570,6 +584,17 @@ const customLocaleTitle = COL_LOCALE_TITLES[collection.slug]?.[currentLang];
             </button>
           </span>
         </div>
+        <div class="catalog-qrfq-modes" role="group" aria-label="Quick quote mode">
+          <button type="button" class="qrfq-mode-chip active" data-mode-sku={`${cleanShortName} (${products.length} Models · $${minColPrice}–$${maxColPrice})`}>
+            ★ Collection Sheet
+          </button>
+          <button type="button" class="qrfq-mode-chip" data-mode-sku={`1-Pc Paid Sample — ${cleanShortName} ($${minColPrice}+)`}>
+            1-Pc Paid Sample
+          </button>
+          <button type="button" class="qrfq-mode-chip" data-mode-sku={`100-Pc 50W Laser Quote — ${cleanShortName} ($${minColPrice}+)`}>
+            100-Pc 50W Laser
+          </button>
+        </div>
         <div class="inline-qrfq-controls">
           <input
             type="email"
@@ -582,6 +607,7 @@ const customLocaleTitle = COL_LOCALE_TITLES[collection.slug]?.[currentLang];
             ⚡ {microHooks.sheet140} →
           </button>
         </div>
+        <div class="inline-qrfq-trust">No credit card · Free 12h PDF &amp; 1:1 logo proof · $0 mold fee</div>
         <div class="inline-qrfq-status" hidden data-sent-msg={microHooks.pdpSentConfirm}>{microHooks.pdpSentConfirm}</div>
       </form>
     </section>
@@ -845,6 +871,38 @@ const customLocaleTitle = COL_LOCALE_TITLES[collection.slug]?.[currentLang];
     margin-top: 2rem;
     margin-bottom: 0;
   }
+  .catalog-qrfq-modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.65rem 0 0.75rem;
+  }
+  .qrfq-mode-chip {
+    padding: 0.36rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #e2e8f0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .qrfq-mode-chip:hover {
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .qrfq-mode-chip.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .inline-qrfq-trust {
+    margin-top: 0.5rem;
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    line-height: 1.4;
+  }
   .col-guides-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -942,3 +1000,20 @@ const customLocaleTitle = COL_LOCALE_TITLES[collection.slug]?.[currentLang];
     }
   }
 </style>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('.qrfq-mode-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var form = chip.closest('.inline-quick-sheet-form');
+        var sku = chip.getAttribute('data-mode-sku');
+        if (!form || !sku) return;
+        form.querySelectorAll('.qrfq-mode-chip').forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        form.setAttribute('data-inline-sku', sku);
+        var input = form.querySelector('.inline-qrfq-input');
+        if (input) input.focus();
+      });
+    });
+  })();
+</script>

@@ -1111,11 +1111,11 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'PVD pinnoitus (tyhjiö-PVD), Type-III anodisointi & stonewash 140 muotissa ($0 muotti, MOQ 50, maksullinen 1 kpl näyte).'
     },
     pl: {
-      title: 'Powłoka PVD, Twarde Anodowanie Typu III, Stonewash i Antyczna Patyna: Przewodnik Wykończeń Powierzchni EDC',
+      title: 'Powłoka PVD, Twarde Anodowanie + Stonewash EDC (MOQ 50)',
       summary: 'Porównanie metalurgiczne próżniowego PVD, anodowania aluminium Typu II/III, bębnowanego wykończenia stonewash oraz antycznego brązu i srebra.'
     },
     cs: {
-      title: 'Povlak PVD, Tvrdé Eloxování Typu III, Stonewash a Antická Patina: Průvodce Povrchovými Úpravami Kovových Fidgetů',
+      title: 'Povlak PVD, Tvrdé Eloxování + Stonewash EDC (MOQ 50)',
       summary: 'Metalurgické srovnání vakuového PVD, eloxování hliníku typu II/III, omílaného stonewash povrchu a ručně kartáčovaného antického bronzu/stříbra.'
     },
     ru: {
@@ -1411,7 +1411,7 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Jak głęboki odlew ciśnieniowy EDM (0,8–2,2 mm) oraz obróbka 5-osiowa CNC tworzą wiralowe fidgety Mecha, Czaszka, Miecz Excalibur i Ciastko w 100% bezpieczne prawnie (IP-safe).'
     },
     cs: {
-      title: '3D Reliéfní Kovové EDC Fidgety ($1.85+): Mecha, Gotická Lebka a Drak ($0 Forma / MOQ 50 ks)',
+      title: '3D Reliéfní Kovové EDC Fidgety: Mecha + Lebka ($1.85+)',
       summary: 'Hluboké tlakové lití EDM (0,8–2,2 mm) a 5osé CNC: virální fidgety Mecha, Gotická Lebka, Meč Excalibur a Sušenka ($0 poplatek za formu, MOQ 50 ks).'
     },
     ru: {
