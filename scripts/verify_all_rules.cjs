@@ -770,6 +770,57 @@ if (fs.existsSync(distDir)) {
   fail('dist/ directory not found. Run npm run build first.');
 }
 
+// ---------------------------------------------------------------------------
+// RULE 12: Footer Anti-Link-Wheel & Star-Topology Entity Schema Audit
+// ---------------------------------------------------------------------------
+console.log('\n=== 12. Footer Anti-Link-Wheel & Star-Topology Schema Audit ===');
+const sisterDomains = [
+  'ruixinggifts.com',
+  'ecopacksourcing.com',
+  'carrysourcing.com',
+  'medalpinsupply.com',
+  'cafesupplychain.com',
+  'towelsourcing.com'
+];
+const footerSrc = fs.readFileSync(path.join(ROOT, 'src/components/Footer.astro'), 'utf8');
+let footerSisterLinks = 0;
+const footerAnchorRe = /<a\b[^>]*>/gi;
+let fa;
+while ((fa = footerAnchorRe.exec(footerSrc)) !== null) {
+  const tag = fa[0];
+  const hm = tag.match(/href=["']https?:\/\/([^/"'\s]+)[^"']*["']/i);
+  if (!hm) continue;
+  const host = hm[1].toLowerCase().replace(/^www\./, '');
+  if (sisterDomains.includes(host)) {
+    footerSisterLinks++;
+    if (!/rel=["'][^"']*\bnofollow\b/i.test(tag)) {
+      fail(`Dofollow sister-domain link in Footer.astro (${host}) creates sitewide link-wheel risk; must include rel="nofollow noopener noreferrer"`);
+    }
+  }
+}
+if (footerSisterLinks === 0) {
+  pass('Footer.astro has zero sister-domain links.');
+} else {
+  pass(`All ${footerSisterLinks} sister-domain links in Footer.astro enforce rel="nofollow noopener noreferrer".`);
+}
+
+const layoutSrcForSchema = fs.readFileSync(path.join(ROOT, 'src/layouts/Layout.astro'), 'utf8');
+const sameAsMatch = layoutSrcForSchema.match(/sameAs:\s*\[([\s\S]*?)\]/);
+if (sameAsMatch) {
+  for (const sd of [...sisterDomains, 'geteie.com']) {
+    if (sameAsMatch[1].toLowerCase().includes(sd)) {
+      fail(`Sister/parent domain "${sd}" forbidden inside Organization.sameAs in src/layouts/Layout.astro (sameAs is strictly for external entity profiles)`);
+    }
+  }
+}
+if (/\bsponsor:\s*\[/.test(layoutSrcForSchema) || /\bsubOrganization:\s*\[/.test(layoutSrcForSchema)) {
+  fail('Horizontal sibling sponsor/subOrganization clique forbidden in src/layouts/Layout.astro');
+}
+if (!layoutSrcForSchema.includes('https://geteie.com/#corporation') || !layoutSrcForSchema.includes('parentOrganization')) {
+  fail('Missing Geteie Group star-topology parentOrganization in src/layouts/Layout.astro');
+}
+pass('Layout.astro Organization JSON-LD enforces Geteie star topology with zero sister-domain sameAs/sponsor clique leaks.');
+
 if (errors > 0) {
   console.error(`\n❌ Verification failed with ${errors} error(s).`);
   process.exit(1);

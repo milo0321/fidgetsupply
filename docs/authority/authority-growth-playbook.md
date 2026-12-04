@@ -32,12 +32,14 @@
 </section>
 ```
 
-### 2. 姊妹站矩阵（`carrysourcing.com` / `medalpinsupply.com` / `ecopacksourcing.com` / `cafesupplychain.com` / `towelsourcing.com`）全站页脚 / 合作伙伴栏文本链接
+### 2. 姊妹站矩阵（`carrysourcing.com` / `medalpinsupply.com` / `ecopacksourcing.com` / `cafesupplychain.com` / `towelsourcing.com`）安全去群链原则
 
-- **建议文案（多锚文本轮换，避免单一关键词堆砌）**：
+- **全站页脚（Footer）防群链红线**：任何全站共用的 `<footer>` 卡片区外链至姊妹域名**必须统一携带 `rel="nofollow noopener noreferrer"`**，避免全站 2,000–4,000 个页面互链构成站群（Link Wheel / PBN）算法惩罚信号；JSON-LD 层统一采用 `parentOrganization -> Geteie Group`（星形拓扑），不在 `sameAs` / `sponsor` 中互填姊妹域名。
+- **有效传递权重的安全做法**：仅在与该行业高度相关的**正文攻略/科普页面内按场景自然引用** 1–2 个精确锚文本深链（不设 Dofollow 全站互链）：
   - `Metal EDC Fidget Supply Chain: FidgetSupply.com` -> `https://fidgetsupply.com`
   - `Wholesale Custom Laser Fidgets (140 Molds)` -> `https://fidgetsupply.com/custom-branding`
   - `Enterprise Swag & Fidget Cost Estimator` -> `https://fidgetsupply.com/landed-cost-calculator`
+  - `2026 Metal EDC Metallurgy Benchmarks` -> `https://fidgetsupply.com/research`
 
 ---
 
