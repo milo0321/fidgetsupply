@@ -1,6 +1,7 @@
 import type { SupportedLanguage } from './config';
 
 export interface UiElementsCopy {
+  footerWholesaleTitle: string;
   footerPriceMatrix: string;
   footerSampleKit: string;
   footerCorporateGifts: string;
@@ -102,6 +103,7 @@ export interface UiElementsCopy {
 
 const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
   en: {
+    footerWholesaleTitle: 'Wholesale & OEM',
     footerPriceMatrix: '140-SKU Price Matrix',
     footerSampleKit: '1-Pc Sample Kit',
     footerCorporateGifts: 'Corporate Logo Gifts',
@@ -201,6 +203,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Open Full Calculator & Inquiry →'
   },
   de: {
+    footerWholesaleTitle: 'Großhandel & OEM',
     footerPriceMatrix: '140-SKU Preisliste',
     footerSampleKit: '1-Stk. Musterpaket',
     footerCorporateGifts: 'Firmen-Logogeschenke',
@@ -300,6 +303,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Vollkalkulator & Anfrage öffnen →'
   },
   fr: {
+    footerWholesaleTitle: 'Vente en Gros & OEM',
     footerPriceMatrix: 'Tarifaire 140 Moules',
     footerSampleKit: 'Kit Échantillon 1 Pce',
     footerCorporateGifts: 'Cadeaux d’Entreprise',
@@ -399,6 +403,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Ouvrir le Calculateur Complet →'
   },
   nl: {
+    footerWholesaleTitle: 'Groothandel & OEM',
     footerPriceMatrix: '140-SKU Prijslijst',
     footerSampleKit: '1 St. Monsterpakket',
     footerCorporateGifts: 'Relatiegeschenken Logo',
@@ -498,6 +503,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Volledige Calculator & Offerte →'
   },
   es: {
+    footerWholesaleTitle: 'Mayorista y OEM',
     footerPriceMatrix: 'Tarifa 140 Moldes',
     footerSampleKit: 'Muestra 1 Ud.',
     footerCorporateGifts: 'Regalos Corporativos',
@@ -597,6 +603,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Abrir Calculadora Completa →'
   },
   it: {
+    footerWholesaleTitle: 'Ingrosso & OEM',
     footerPriceMatrix: 'Listino 140 Stampi',
     footerSampleKit: 'Campione 1 Pz.',
     footerCorporateGifts: 'Regali Aziendali Logo',
@@ -696,6 +703,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Apri Calcolatore Completo →'
   },
   pt: {
+    footerWholesaleTitle: 'Atacado & OEM',
     footerPriceMatrix: 'Tabela 140 Moldes',
     footerSampleKit: 'Amostra 1 Un.',
     footerCorporateGifts: 'Brindes Corporativos Logo',
@@ -795,6 +803,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Abrir Calculadora Completa →'
   },
   sv: {
+    footerWholesaleTitle: 'Partihandel & OEM',
     footerPriceMatrix: '140-SKU Prislista',
     footerSampleKit: '1 St. Provpaket',
     footerCorporateGifts: 'Företagsgåvor med Logo',
@@ -894,6 +903,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Öppna Fullständig Kalkylator →'
   },
   da: {
+    footerWholesaleTitle: 'Engros & OEM',
     footerPriceMatrix: '140-SKU Prisliste',
     footerSampleKit: '1 Stk. Prøvepakke',
     footerCorporateGifts: 'Firmagaver med Logo',
@@ -993,6 +1003,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Åbn Fuld Prisberegner →'
   },
   no: {
+    footerWholesaleTitle: 'Engros & OEM',
     footerPriceMatrix: '140-SKU Prisliste',
     footerSampleKit: '1 Stk. Prøvepakke',
     footerCorporateGifts: 'Firmagaver med Logo',
@@ -1092,6 +1103,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Åpne Full Kalkulator →'
   },
   fi: {
+    footerWholesaleTitle: 'Tukkumyynti & OEM',
     footerPriceMatrix: '140-SKU Hinnasto',
     footerSampleKit: '1 kpl Näytepaketti',
     footerCorporateGifts: 'Yrityslahjat Logolla',
@@ -1191,6 +1203,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Avaa Täysi Laskuri →'
   },
   pl: {
+    footerWholesaleTitle: 'Hurt i OEM',
     footerPriceMatrix: 'Cennik 140 Form',
     footerSampleKit: 'Zestaw Próbny 1 Szt.',
     footerCorporateGifts: 'Upominki Firmowe z Logo',
@@ -1290,6 +1303,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Otwórz Pełny Kalkulator →'
   },
   cs: {
+    footerWholesaleTitle: 'Velkoobchod a OEM',
     footerPriceMatrix: 'Ceník 140 Forem',
     footerSampleKit: 'Vzorek 1 Ks',
     footerCorporateGifts: 'Firemní Dárky s Logem',
@@ -1389,6 +1403,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Otevřít Plnou Kalkulačku →'
   },
   ru: {
+    footerWholesaleTitle: 'Опт и OEM',
     footerPriceMatrix: 'Прайс 140 Моделей',
     footerSampleKit: 'Образец (1 шт.)',
     footerCorporateGifts: 'Корпоративные Подарки',
@@ -1488,6 +1503,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Открыть полный калькулятор →'
   },
   ja: {
+    footerWholesaleTitle: '卸売・OEM製造',
     footerPriceMatrix: '全140金型卸売価格表',
     footerSampleKit: '1個サンプル評価',
     footerCorporateGifts: '法人ノベルティ・記念品',
@@ -1587,6 +1603,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: '詳細計算ツール・見積りへ →'
   },
   ko: {
+    footerWholesaleTitle: '도매 및 OEM',
     footerPriceMatrix: '140종 도매 단가표',
     footerSampleKit: '1개 샘플 키트',
     footerCorporateGifts: '기업 로고 VIP 기프트',
@@ -1686,6 +1703,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: '전체 원가 계산기 및 견적 열기 →'
   },
   id: {
+    footerWholesaleTitle: 'Grosir & OEM',
     footerPriceMatrix: 'Daftar Harga 140 SKU',
     footerSampleKit: 'Paket Sampel 1 Pcs',
     footerCorporateGifts: 'Souvenir Logo Perusahaan',
@@ -1785,6 +1803,7 @@ const UI_ELEMENTS_DICT: Record<SupportedLanguage, UiElementsCopy> = {
     embedOpenFull: 'Buka Kalkulator Lengkap →'
   },
   ar: {
+    footerWholesaleTitle: 'الجملة وتصنيع OEM',
     footerPriceMatrix: 'قائمة أسعار 140 قالباً',
     footerSampleKit: 'باقة عينة (1 قطعة)',
     footerCorporateGifts: 'هدايا الشركات بالشعار',
