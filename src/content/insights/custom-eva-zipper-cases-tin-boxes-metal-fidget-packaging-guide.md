@@ -109,7 +109,7 @@ One of the most overlooked engineering functions of metal fidget packaging is **
 
 Under **IATA Dangerous Goods Regulations Packing Instruction 953 (PI-953)**, any air-freight carton containing permanent magnets (<a href="/collections/magnetic-fidget-sliders">Magnetic Fidget Sliders</a>, <a href="/collections/haptic-fidget-coins">Haptic Coins</a>, <a href="/collections/magnetic-fidget-rings">Magnetic Rings</a>) must produce a stray magnetic field strength below **0.00525 Gauss (`2°` compass deflection)** measured at a distance of `2.1 meters (7 feet)` from any outer wall of the master carton.
 
-Here is how our packaging engineering guarantees 100% pass rates during Hong Kong / Shenzhen airport magnetic inspection (`DGM Testing`):
+Here is how our packaging engineering guarantees 100% pass rates during international air cargo magnetic inspection (`DGM Testing`):
 - **Ferromagnetic Tinplate Flux Shunting**: Packing N52/N54 magnetic sliders inside our **Tier 3 0.23mm tinplate steel boxes** naturally shunts up to **65% of external dipole magnetic flux lines** through the ferromagnetic steel walls of the tin box itself!
 - **Alternating Polarity Checkerboard Packing + Permalloy/Iron Shielding Sheets**: Inside each master carton, individual EVA cases or boxes are arranged in an alternating North-South dipole grid so adjacent magnetic fields cancel each other out. For high-density N52/N54 shipments (<a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a>, <a href="/products/mechanical-pumpkin-n54-haptic-coin">FS-053</a>), we line the six inner walls of the master carton with `0.35mm` silicon-iron magnetic shielding plates—allowing seamless door-to-door DHL/FedEx DDP air delivery worldwide.
 

@@ -217,13 +217,22 @@ const defaultSchemas = [
     },
     // Verified external official profiles (append LinkedIn, YouTube, Crunchbase, etc. once registered)
     sameAs: [
-      'https://github.com/FidgetSupply'
+      'https://github.com/FidgetSupply',
+      'https://www.brownbook.net/business/56191431/fidgetsupply',
+      'https://www.kaggle.com/datasets/geteiegroup/metal-fidget-benchmarks',
+      'https://huggingface.co/datasets/GeteieGroup/metal-fidget-benchmarks'
     ],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Fuzhou',
       addressRegion: 'Fujian',
+      postalCode: '350000',
       addressCountry: 'CN'
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 26.0745,
+      longitude: 119.2965
     },
     contactPoint: {
       '@type': 'ContactPoint',
@@ -304,6 +313,8 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
     <!-- Factory Metadata -->
     <meta name="geo.region" content="CN-35" />
     <meta name="geo.placename" content="Fuzhou, Fujian, China" />
+    <meta name="geo.position" content="26.0745;119.2965" />
+    <meta name="ICBM" content="26.0745, 119.2965" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
