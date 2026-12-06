@@ -404,13 +404,16 @@ const breadcrumbSchema = {
           </div>
         </div>
 
-        <!-- Single Focused Conversion Zone (Option A: Direct 1-Field Email/WhatsApp Box + Full Form Link) -->
+        <!-- Single Focused Conversion Zone (Option A: Direct 1-Field Email Box + Full Form Link) -->
         <form
           class="inline-quick-sheet-form pdp-direct-lead-box"
           id="pdp-inline-lead-form"
           data-inline-sku={`${defaultSku} (${lp.title}) — ${isHighTicket ? '1-Pc Paid Evaluation Sample' : '50 pcs Blank Stock'}`}
           novalidate
         >
+          <div id="pdp-locked-config-pill" class="pdp-locked-config-pill">
+            {defaultSku} · {defaultCalcQty} {t('unit.pcs')} · {defaultModeLabel}
+          </div>
           <div class="pdp-direct-input-row">
             <input
               type="email"
@@ -446,16 +449,8 @@ const breadcrumbSchema = {
                 rel="noopener noreferrer"
                 class="inline-qrfq-wa-link"
               >
-                💬 WhatsApp →
+                WhatsApp →
               </a>
-              <button
-                type="button"
-                class="pdp-copy-email-btn"
-                data-copy-email="sales@fidgetsupply.com"
-                aria-label="Copy sales@fidgetsupply.com"
-              >
-                📋 Email
-              </button>
               <a
                 id="pdp-rfq-btn"
                 data-rfq-base={rfqBaseUrl}
@@ -768,6 +763,10 @@ const breadcrumbSchema = {
             'data-inline-sku',
             `${currentSku} — ${currentQty} pcs (${mode}, $${unitTotal.toFixed(2)}/pc)`
           );
+          const lockedPill = document.getElementById('pdp-locked-config-pill');
+          if (lockedPill) {
+            lockedPill.textContent = `${currentSku} · ${currentQty.toLocaleString()} pcs · ${mode} · $${unitTotal.toFixed(2)}/pc`;
+          }
         }
       }
 
@@ -874,10 +873,17 @@ const breadcrumbSchema = {
       cell.addEventListener('click', () => {
         const selectedQty = parseInt(cell.getAttribute('data-tier-qty') || '50', 10);
         currentQty = selectedQty;
+        tierCells.forEach((c) => c.classList.remove('active-tier'));
+        cell.classList.add('active-tier');
         qtyChips.forEach((c) => {
           c.classList.toggle('active', parseInt(c.getAttribute('data-qty') || '0', 10) === selectedQty);
         });
         updateRfqHref();
+        const inlineInput = document.querySelector('#pdp-inline-lead-form .inline-qrfq-input');
+        if (inlineInput && inlineInput instanceof HTMLInputElement) {
+          inlineInput.style.borderColor = '#0284c7';
+          inlineInput.style.boxShadow = '0 0 0 3px rgba(2, 132, 199, 0.16)';
+        }
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'tier_cell_select', { sku: currentSku, qty: currentQty });
         }
@@ -1199,6 +1205,21 @@ const breadcrumbSchema = {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     background: #ffffff;
+  }
+  .tier-cell.active-tier {
+    background: #eff6ff;
+    box-shadow: inset 0 0 0 2px #0284c7;
+  }
+  .pdp-locked-config-pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #0369a1;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+    padding: 0.25rem 0.6rem;
+    margin-bottom: 0.45rem;
+    display: inline-block;
   }
   .tier-cell {
     padding: 0.9rem 1rem;
@@ -1870,7 +1891,22 @@ const breadcrumbSchema = {
     .tiers-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .tier-cell {
+    .tier-cell.active-tier {
+    background: #eff6ff;
+    box-shadow: inset 0 0 0 2px #0284c7;
+  }
+  .pdp-locked-config-pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #0369a1;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+    padding: 0.25rem 0.6rem;
+    margin-bottom: 0.45rem;
+    display: inline-block;
+  }
+  .tier-cell {
       padding: 0.7rem 0.5rem;
       text-align: center;
       align-items: center;

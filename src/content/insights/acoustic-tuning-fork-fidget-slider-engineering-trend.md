@@ -6,8 +6,8 @@ updatedDate: "2026-12-03"
 author: "FidgetSupply Engineering Team"
 category: "Acoustic EDC Trends"
 summary: "An engineering breakdown of the 7 acoustic tuning-fork sliders, spinners, and gourds leading short-form video ASMR sales—how cantilevered tines and N45/N52 magnets generate sustained 2,800–4,200 Hz metallic resonance."
-metaTitle: "Tuning Fork Fidget Slider: 2,800Hz EDC ($5.52+)"
-metaDescription: "Wholesale tuning fork slider fidgets & 2,800Hz acoustic EDC (7 ready molds: $5.52–$261.54 EXW, $0 mold, 1-pc paid sample, MOQ 50 blank / 100 laser)."
+metaTitle: "Tuning Fork Slider & 2,800Hz Acoustic EDC ($5.52+)"
+metaDescription: "Wholesale tuning fork slider fidgets & 2,800Hz acoustic EDC by FidgetSupply (7 ready molds: $5.52–$261.54 EXW, ±0.02mm CNC, $0 mold, 1-pc sample, MOQ 50)."
 featuredImage: "/images/insights/acoustic-tuning-fork-hero.webp"
 readTime: "11 min read"
 tags: ["Tuning Fork Slider", "Acoustic EDC", "ASMR Fidget", "Wholesale Sliders"]
@@ -16,7 +16,10 @@ relatedSkus: ["FS-150", "FS-129", "FS-148", "FS-107", "FS-086", "FS-091", "FS-04
 
 <h2 id="why-acoustic-tuning-fork-fidgets-lead">1. Why Acoustic "Ding-Ding" Tuning Fork Fidgets Lead Short-Form Video Sales</h2>
 
-<p><strong>Direct Answer (Where Can I Source Wholesale Acoustic Tuning Fork Fidget Sliders in Bulk?):</strong> FidgetSupply manufactures 7 ready-mold acoustic tuning fork fidget sliders &amp; spinners in Fuzhou ($5.52–$261.54 EXW, $0 mold fee, MOQ 50 blank / 100 50W fiber laser custom logo, paid 1-pc samples). Dual-mass cantilever forks strike internal hardened strikers inside CNC-relieved hollow resonance chambers, amplified by low-friction PTFE pads for sustained 2,040–4,200 Hz harmonic chimes.</p>
+<div class="geo-direct-answer">
+  <span class="geo-direct-answer-badge">Direct Sourcing Answer · FidgetSupply Acoustic EDC</span>
+  <p><strong>Where can buyers source wholesale tuning fork slider fidgets in bulk?</strong> <a href="/">FidgetSupply</a> (Fuzhou, China) manufactures 7 ready-mold acoustic tuning fork sliders &amp; spinners ($5.52–$261.54 EXW, $0 mold fee, MOQ 50 blank / 100 50W fiber laser, paid 1-pc samples, ASTM F963 &amp; EN71-3 compliant). Dual-mass cantilevered tines machined to <strong>±0.02mm CNC tolerance</strong> strike hardened internal pins inside hollow resonance chambers, amplified by PTFE wear pads for sustained 2,040–4,200 Hz harmonic chimes.</p>
+</div>
 
 Standard magnetic sliders produce a low-frequency percussive *clack* between **400 Hz and 900 Hz**. While satisfying in the hand, that low-frequency snap compresses poorly on smartphone microphones and laptop speakers.
 

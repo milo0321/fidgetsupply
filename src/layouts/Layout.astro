@@ -296,10 +296,10 @@ const allSchemas = [...defaultSchemas, ...extraSchemas];
     <meta name="description" content={localizedDescription} />
     <meta name="keywords" content={keywords} />
     <link rel="canonical" href={cleanCanonical} />
-    {hreflangTags.map((tag) => (
+    {!noindex && hreflangTags.map((tag) => (
       <link rel="alternate" hreflang={tag.hreflang} href={tag.href} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={defaultCanonical} />
+    {!noindex && <link rel="alternate" hreflang="x-default" href={defaultCanonical} />}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt Catalog Summary" />
     <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs-Full.txt Complete Knowledge Corpus" />
     <link rel="alternate" type="application/rss+xml" title="FidgetSupply Engineering and Supply Chain Insights" href="https://fidgetsupply.com/rss.xml" />
