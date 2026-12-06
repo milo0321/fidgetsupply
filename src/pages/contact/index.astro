@@ -1050,10 +1050,6 @@ const CONTACT_META_DESC_MAP: Record<string, string> = {
       if (rfqLineItems.length > 0) {
         renderRfqLineItems();
       }
-      var optionalDetailsEl = document.getElementById('rfqOptionalDetails');
-      if (optionalDetailsEl && (skuParam || rfqLineItems.length > 0)) {
-        optionalDetailsEl.open = true;
-      }
 
       var shouldJumpToForm = false;
       try {

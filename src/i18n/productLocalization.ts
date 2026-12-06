@@ -2400,7 +2400,17 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
             ? (koTuningWithSub.length <= 58 ? koTuningWithSub : koTuningBaseTitle)
             : lang === 'de' && p.sku === 'FS-148'
               ? 'FS-148 Resonanzkammer Stimmgabel Spinner ($42.46+)'
-              : `${p.skuDisplay} ${locTitle} · $${p.tier500}+ | FidgetSupply`;
+              : lang === 'sv' && p.sku === 'FS-149'
+                ? 'FS-149 Kullager Fidget Spinner · Dubbla R188 ($8.07+)'
+                : lang === 'sv' && p.sku === 'FS-076'
+                  ? 'FS-076 Kullager Fidget Spinner · 304 Stål R188 ($15.92+)'
+                  : lang === 'fi' && p.sku === 'FS-145'
+                    ? 'FS-145 18-Magneettinen Fidget Spinner · R188 ($7.43+)'
+                    : lang === 'es' && p.sku === 'FS-119'
+                      ? 'FS-119 Anillo Giratorio 8 Bolas Acero+Latón ($9.55+)'
+                      : lang === 'es' && p.sku === 'FS-083'
+                        ? 'FS-083 Ruleta Giratoria Mecánica Inox + Latón ($53.08+)'
+                        : `${p.skuDisplay} ${locTitle} · $${p.tier500}+ | FidgetSupply`;
   const metaDescription = META_DESC_MAP[lang] || overview.slice(0, 153);
 
   return {

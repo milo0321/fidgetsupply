@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-04T15:14:31.451Z",
+  "auditedAt": "2026-12-06T09:17:12.730Z",
   "datasets": {
     "moldCount": 140,
     "csvRows": 25
@@ -16,13 +16,22 @@
     "embed/cost-calculator/index.html": true
   },
   "sameAsUrls": [
-    "https://github.com/FidgetSupply"
+    "https://github.com/FidgetSupply",
+    "https://www.brownbook.net/business/56191431/fidgetsupply",
+    "https://www.kaggle.com/datasets/geteiegroup/metal-fidget-benchmarks",
+    "https://huggingface.co/datasets/GeteieGroup/metal-fidget-benchmarks",
+    "https://www.crunchbase.com/organization/fidgetsupply"
   ],
   "registeredExternalProfiles": [
     {
       "name": "GitHub Organization",
       "url": "https://github.com/FidgetSupply",
       "estimatedDa": 96
+    },
+    {
+      "name": "Crunchbase",
+      "url": "https://www.crunchbase.com/organization/fidgetsupply",
+      "estimatedDa": 91
     }
   ],
   "missingExternalProfiles": [
@@ -33,10 +42,6 @@
     {
       "name": "LinkedIn Company Page",
       "estimatedDa": 99
-    },
-    {
-      "name": "Crunchbase",
-      "estimatedDa": 91
     },
     {
       "name": "Made-in-China / B2B Directory",

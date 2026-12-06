@@ -2,7 +2,7 @@
 title: "Die-Cast Zinc Alloy vs. CNC 304/316 Stainless Steel & PEI (Ultem): Wholesale EDC Cost & Margin Breakdown"
 slug: "zinc-alloy-die-casting-vs-cnc-stainless-steel-edc-cost"
 publishDate: "2026-10-18"
-updatedDate: "2026-12-04"
+updatedDate: "2026-12-06"
 author: "FidgetSupply Engineering Team"
 category: "Materials & Manufacturing"
 summary: "Compare Zamak #3 die-cast zinc alloy, CNC 6063-T6 aluminum, 304/316 stainless steel, Amber PEI (Ultem), 3K carbon fiber, and Zr702 zirconium across unit cost, CNC cycle time, retail positioning, and branding methods."

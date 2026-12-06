@@ -203,8 +203,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Perché la nostra fabbrica sconsiglia serigrafia e stampa UV su metallo liscio (l’inchiostro si sfoglia con l’uso) e raccomanda l’incisione laser fibra 50W (+$0,15–$0,30/pz., campione $50) o l’incisione profonda con smalto (+$0,35–$0,60/pz., campione $80–$150).'
     },
     pt: {
-      title: 'Benefícios da Máquina Laser Fibra 50W (ZLF-50W)',
-      summary: 'Benefícios da máquina laser de fibra 50W (Fiber ZLF-50W, +$0,15–$0,30/un., amostra $50) e laser profundo + esmalte (+$0,35–$0,60/un., amostra $80–$150) vs. serigrafia ou impressão UV que descasca em metal liso.'
+      title: 'Laser Fibra 50W (ZLF-50W) vs. UV em Metal (+$0,15/un · MOQ 100)',
+      summary: 'Benefícios do laser fibra 50W (ZLF-50W, +$0,15–$0,30/un., amostra $50) e gravação profunda com esmalte (+$0,35–$0,60/un.) em 28 moldes sem taxa de molde.'
     },
     sv: {
       title: '50W Fiberlasergravyr & Djup Laser Färgfyllning vs. Screentryck / UV på Metallfidgets',
@@ -239,7 +239,7 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: '平滑な金属表面でシルク印刷・UV印刷が剥がれやすい理由と、当工場が推奨する50Wファイバーレーザー刻印（+$0.15〜$0.30/個、試作$50）および深彫りレーザー＋色入れ加工（+$0.35〜$0.60/個、試作$80〜$150）の耐久性とコストを徹底解説。'
     },
     ko: {
-      title: '금속 피젯 로고 각인 비교: 50W 파이버 레이저 & 심층 컬러 필링 vs 실크스크린 / UV 인쇄',
+      title: '50W 파이버 레이저 각인 vs 심층 컬러 채움 (+$0.15/개 · MOQ 100)',
       summary: '매끄러운 금속 표면에서 실크스크린·UV 잉크가 벗겨지는 이유와 당사 공장이 권장하는 50W 파이버 레이저 각인(+$0.15~$0.30/개, 샘플 $50) 및 심층 레이저 음각 + 컬러 필링(+$0.35~$0.60/개, 샘플 $80~$150)의 내구성과 비용 분석.'
     },
     id: {
@@ -491,8 +491,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Waarom exact hetzelfde EDC-ontwerp $1,20–$6,00 kost in zinklegering tegenover $15–$380+ in 5-assig CNC roestvrij staal, Amber PEI of Zr702 zirkonium.'
     },
     es: {
-      title: 'Aleación de Zinc vs Acero Inoxidable: No Son Iguales',
-      summary: 'No: Zamak #3 vs acero inoxidable 304/316 ($0.74–$6 vs $7.43+): diferencias reales de oxidación, peso y rentabilidad ($0 molde, MOQ 50, muestra 1 ud.).'
+      title: '¿Aleación de Zinc es lo Mismo que Acero Inoxidable? Comparativa',
+      summary: 'No: Zamak #3 (6,6 g/cm³, $0.74–$6) no es acero inoxidable 304/316 (7,9 g/cm³, $9.15+). Diferencias reales de oxidación, peso y rentabilidad (MOQ 50, $0 molde).'
     },
     it: {
       title: 'Lega di Zinco Pressofusa vs. Acciaio Inox 304/316 CNC a 5 Assi, PEI e Zirconio: Analisi dei Costi',
@@ -1477,8 +1477,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Komplett tribologi- og tuningguide for 0,13/0,18 mm PTFE-tape, silisiumnitrid (Si3N4) keramiske kuler, fosforbronsefjærer og tørr IPA-rensing av R188-lagre.'
     },
     fi: {
-      title: 'Liukuteippi (PTFE 0,13/0,18 mm) & R188 Laakerit (MOQ 50)',
-      summary: 'Liukuteippi (0,13/0,18 mm PTFE-teflon), Si3N4-keraamikuulat & R188-laakerien huolto metallifidgeteihin ($0 muotti, MOQ 50, maksullinen näyte).'
+      title: 'Liukuteippi (PTFE 0,13/0,18 mm) & R188 Laakerit — Huolto-opas',
+      summary: 'Liukuteippi metallislidereihin (0,13/0,18 mm PTFE-teflon), Si3N4-keraamikuulat & R188-laakerien puhdistus ($0 muotti, MOQ 50, maksullinen 1 kpl näyte).'
     },
     pl: {
       title: 'Taśma PTFE Teflon, Kulki Ceramiczne Si3N4 i Konserwacja Łożysk R188: Przewodnik Tuningu i Części Zamiennych EDC',
@@ -1543,7 +1543,7 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Komplett tull- och logistikguide för import av metallfidgets till EU, USA, Storbritannien och Amazon FBA — HS-koder, IATA PI953 (PI-953) magnetisk skärmning och Flyg/Sjö-DDP.'
     },
     da: {
-      title: 'IATA PI-953 (PI953), HS-Toldkoder (9503.00) & DDP-Fragt',
+      title: 'IATA PI953 Magnetisk Luftfragt, HS-Toldkoder & DDP-Import',
       summary: 'IATA PI953 (PI-953) (PI953 <0,00525 Gauss) magnetisk luftfragt, HS-toldkoder (9503.00) og dør-til-dør DDP-import af metalfidgets til Danmark & EU (MOQ 50).'
     },
     no: {
