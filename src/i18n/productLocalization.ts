@@ -2357,17 +2357,21 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
     it: `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 stampo, MOQ 50 pz.). ${shortMat}, ${p.weight}, logo laser 50W da 100 pz.`,
     pt: `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 molde, MOQ 50 un.). ${shortMat} Cinza Cromo, ${p.weight}, laser 50W (100 un.).`,
     sv: isSpinner
-      ? `${p.skuDisplay} ${locTitle} (Kullager Fidget Spinner, Sprocket & SKF/R188: $${p.tier500}–$${p.tier50}, $0 verktyg, MOQ 50 st). 50W laser.`
-      : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 verktygskostnad, MOQ 50 st). ${shortMat}, ${p.weight}, 50W laserlogo från 100 st.`,
+      ? `${p.skuDisplay} Kullager Fidget Spinner · ${locTitle} ($${p.tier500}–$${p.tier50}, $0 verktyg, MOQ 50 st). ${shortMat}, SKF/R188-lager + 50W laser.`
+      : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 verktyg, MOQ 50 st). ${shortMat}, ${p.weight}, 50W laserlogo från 100 st.`,
     da: isSpinner
       ? `${p.skuDisplay} ${locTitle} (SKF/R188 Fidget Spinner: $${p.tier500}–$${p.tier50}, $0 værktøjsgebyr, MOQ 50 stk.). ${shortMat}, fiber laser gravering.`
       : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 værktøjsgebyr, MOQ 50 stk.). ${shortMat}, ${p.weight}, SKF/R188 & 50W laserlogo.`,
-    no: `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 verktøygebyr, MOQ 50 stk.). ${shortMat}, ${p.weight}, 50W fiberlaser gravering.`,
+    no: p.sku === 'FS-048'
+      ? `${p.skuDisplay} Pianotangenter-slider (32 magneter N45, $${p.tier500}–$${p.tier50}, $0 formgebyr, MOQ 50 stk., 1 stk prøve). ${shortMat}, 50W laserlogo.`
+      : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 verktøygebyr, MOQ 50 stk.). ${shortMat}, ${p.weight}, 50W fiberlaser gravering.`,
     fi: isSpinner
       ? `${p.skuDisplay} ${locTitle} (fidget spinner omalla painatuksella: $${p.tier500}–$${p.tier50}, $0 muottikulu, MOQ 50 kpl). ${shortMat}, 50W laser.`
       : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 muottikulu, MOQ 50 kpl). ${shortMat}, ${p.weight}, omalla painatuksella / 50W laser.`,
     pl: `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 formy, MOQ 50 szt.). ${shortMat}, ${p.weight}, grawer laserowy 50W od 100 szt.`,
-    cs: `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 forma, MOQ 50 ks). ${shortMat}, ${p.weight}, 50W laserové logo od 100 ks.`,
+    cs: isRing
+      ? `${p.skuDisplay} Magnetický Fidget Prsten · ${locTitle} ($${p.tier500}–$${p.tier50}, $0 forma, MOQ 50 ks). ${shortMat}, ${p.weight}, 1 ks vzorek.`
+      : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 forma, MOQ 50 ks). ${shortMat}, ${p.weight}, 50W laserové logo od 100 ks.`,
     ru: isRing
       ? `${p.skuDisplay} Кольцо спиннер · ${locTitle} ($${p.tier500}–$${p.tier50}, $0 пресс-форма, MOQ 50 шт. · образец 1 шт.). ${shortMat}, лазер 50W.`
       : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 пресс-форма, MOQ 50 шт.). ${shortMat}, ${p.weight}, лазерный логотип 50W от 100 шт.`,
@@ -2416,9 +2420,13 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
                             ? 'FS-003 3단 28자석 레이스트랙 메탈 슬라이더 ($3.40+)'
                             : lang === 'ru' && p.sku === 'FS-013'
                               ? 'FS-013 Тактильная Фиджет-Монета 304 Сталь ($7.43+)'
-                              : lang === 'it' && p.sku === 'FS-050'
-                                ? 'FS-050 Infinity Cube Slider 26 Magneti N50 ($6.16+)'
-                                : `${p.skuDisplay} ${locTitle} · $${p.tier500}+ | FidgetSupply`;
+                              : lang === 'cs' && p.sku === 'FS-069'
+                                ? 'FS-069 Magnetický Fidget Prsten Mosaz/Alu ($6.79+)'
+                                : lang === 'no' && p.sku === 'FS-048'
+                                  ? 'FS-048 32-Magnet Pianotangenter Slider ($6.37+)'
+                                  : lang === 'it' && p.sku === 'FS-050'
+                                    ? 'FS-050 Infinity Cube Slider 26 Magneti N50 ($6.16+)'
+                                    : `${p.skuDisplay} ${locTitle} · $${p.tier500}+ | FidgetSupply`;
   const metaDescription = META_DESC_MAP[lang] || overview.slice(0, 153);
 
   return {

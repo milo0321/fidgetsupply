@@ -491,8 +491,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Waarom exact hetzelfde EDC-ontwerp $1,20–$6,00 kost in zinklegering tegenover $15–$380+ in 5-assig CNC roestvrij staal, Amber PEI of Zr702 zirkonium.'
     },
     es: {
-      title: '¿Aleación de Zinc es lo Mismo que Acero Inoxidable? Comparativa',
-      summary: 'No: Zamak #3 (6,6 g/cm³, $0.74–$6) no es acero inoxidable 304/316 (7,9 g/cm³, $9.15+). Diferencias reales de oxidación, peso y rentabilidad (MOQ 50, $0 molde).'
+      title: 'Aleación de Zinc (Zinc Alloy) vs. Acero Inox ($0.74+)',
+      summary: '¿Aleación de zinc (Zamak #3) es acero inoxidable? No: 6,6 g/cm³ ($0.74–$6) vs. 304/316 CNC ($9.15+). Costos, oxidación y MOQ 50 ($0 molde).'
     },
     it: {
       title: 'Lega di Zinco Pressofusa vs. Acciaio Inox 304/316 CNC a 5 Assi, PEI e Zirconio: Analisi dei Costi',
@@ -737,8 +737,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Sammenlignende guide til 12-magnets haptiske mynter, CNC-dreide kalebasser (inkl. PEI Ultem) og bærbare 16-magnets spinnerringer i 27+ former.'
     },
     fi: {
-      title: 'Haptiset Fidget-kolikot, CNC EDC-kurpitsat & Magneettiset Spinner-sormukset: Ergonomia- & Tukkuopas',
-      summary: 'Vertaileva opas 12 magneetin haptisiin kolikoihin, CNC-koneistettuihin kämmenkappaleisiin (ml. PEI Ultem) ja 16 magneetin sormuksiin yli 27 muotissa.'
+      title: 'Haptiset Kolikot, EDC-kurpitsat + Sormukset ($2.76+)',
+      summary: 'Vertaa 12-magneetin kolikoita, CNC-kapseleita (PEI Ultem) ja 16-magneetin sormuksia 27+ muotissa ($0 muotti, MOQ 50, 1 kpl näyte).'
     },
     pl: {
       title: 'Monety Haptyczne, Tykwy EDC CNC i Magnetyczne Pierścienie: Przewodnik Ergonomii i Zakupów Hurtowych',
@@ -1181,8 +1181,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Hvordan profilbyråer, SaaS-team og HR-ledere velger skreddersydde skrivebordsfidgets i metall i 3 budsjettnivåer fra 100 stk. MOQ.'
     },
     fi: {
-      title: 'Johdon Liikelahjat, Messujen VIP-Swag & Perehdytyspakkaukset: Metallifidgetien Yritysopas',
-      summary: 'Kuinka mainostoimistot, SaaS-tiimit ja HR-johtajat valitsevat logolla varustetut metalliset pöytäfidgetit 3 budjettitasolla alkaen 100 kpl eristä.'
+      title: 'VIP-Swag + Liikelahjat: Metallifidgetit Logolla (100+)',
+      summary: 'Metalliset VIP-swag-lahjat ja messu-fidgetit 3 budjettitasolla ($2.50–$45): 50W laserlogo alkaen 100 kpl, $0 muottikulu, 1 kpl näyte.'
     },
     pl: {
       title: 'Ekskluzywne Upominki Korporacyjne, VIP Swag na Targi Tech i Pakiety Onboardingowe: Przewodnik po Fidgetach',
