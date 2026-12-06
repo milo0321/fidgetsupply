@@ -2410,7 +2410,15 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
                       ? 'FS-119 Anillo Giratorio 8 Bolas Acero+Latón ($9.55+)'
                       : lang === 'es' && p.sku === 'FS-083'
                         ? 'FS-083 Ruleta Giratoria Mecánica Inox + Latón ($53.08+)'
-                        : `${p.skuDisplay} ${locTitle} · $${p.tier500}+ | FidgetSupply`;
+                        : lang === 'ko' && p.sku === 'FS-114'
+                          ? 'FS-114 호광검 멀티메탈 EDC (아연·304·지르코늄 $55.20+)'
+                          : lang === 'ko' && p.sku === 'FS-003'
+                            ? 'FS-003 3단 28자석 레이스트랙 메탈 슬라이더 ($3.40+)'
+                            : lang === 'ru' && p.sku === 'FS-013'
+                              ? 'FS-013 Тактильная Фиджет-Монета 304 Сталь ($7.43+)'
+                              : lang === 'it' && p.sku === 'FS-050'
+                                ? 'FS-050 Infinity Cube Slider 26 Magneti N50 ($6.16+)'
+                                : `${p.skuDisplay} ${locTitle} · $${p.tier500}+ | FidgetSupply`;
   const metaDescription = META_DESC_MAP[lang] || overview.slice(0, 153);
 
   return {

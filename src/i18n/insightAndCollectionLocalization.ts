@@ -749,8 +749,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Srovnávací průvodce 12magnetovými haptickými mincemi, CNC kalabasami/kapslemi (vč. PEI Ultem) a 16magnetovými prsteny napříč 27+ formami.'
     },
     ru: {
-      title: 'Тактильные Монеты, ЧПУ-Тыквы (Хулу) и Магнитные Кольца-Спиннеры: Гид по Эргономике и Оптовым Закупкам',
-      summary: 'Сравнительный обзор 12-магнитных тактильных монет, точеных ЧПУ-тыкв/капсул (включая янтарный PEI Ultem) и 16-магнитных колец в 27+ моделях.'
+      title: 'Haptic Coins (Тактильные Фиджет-Монеты), Кольца и EDC ($2.76+)',
+      summary: '12-магнитные тактильные монеты (FS-013, FS-030), ЧПУ-тыквы PEI Ultem (FS-099) и 16-магнитные кольца в 27+ формах: $0 оснастка, образец 1 шт., MOQ 50 шт.'
     },
     ja: {
       title: 'ハプティックコイン・CNC瓢箪ハンドピース・磁気スピナーリング卸売ガイド（$1.46〜・金型代$0・MOQ 50）',
@@ -1707,8 +1707,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
         "summary": "Przewodnik po 6-osiowych żyroskopach CNC ze stali nierdzewnej, jajkach z aluminium i totemach (FS-066, FS-118, FS-064) od MOQ 50 szt."
     },
     "cs": {
-        "title": "Víceosé Kardanové Gyroskopy, Rotující Stolní Vejce a Kinetické Totemy: Průvodce",
-        "summary": "Průvodce 6osými CNC nerezovými gyroskopy, eloxovanými hliníkovými vejci a totemy (FS-066, FS-118, FS-064) od MOQ 50 ks."
+        "title": "Gyroskopy a Víceosé Kovové EDC Spinnery · CNC 304 ($0.74+)",
+        "summary": "Kardanové CNC gyroskopy z nerezu 304 (FS-066, FS-118) a stolní rotující vajíčka (FS-064): 4–8 min točení, $0 za formu, placený 1 ks vzorek, MOQ 50 ks."
     },
     "ru": {
         "title": "Многоосевые карданные гироскопы, вращающиеся настольные яйца и кинетические тотемы",
@@ -1929,8 +1929,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
         "summary": "Odkryj bestsellerowe metalowe fidgety upominkowe: pady retro, pianina, strąki groszku i ciastka (FS-040, FS-022, FS-027) od MOQ 50 szt."
     },
     "cs": {
-        "title": "Kovové Fidgety Retro Gamepad, Klavír, Hrášek a Sušenka ($1.46+ · $0 Forma / MOQ 50 ks)",
-        "summary": "Dárkové kovové fidgety s vysokou konverzí: retro gamepady (FS-040), klavíry (FS-048), lusky hrášku (FS-022) a sušenky (FS-027) s $0 za formu od MOQ 50 ks."
+        "title": "Retro Gamepad, Piano & Sušenkový Kovový Fidget ($2.76+ · MOQ 50)",
+        "summary": "Dárkové kovové fidgety: retro gamepady (FS-040), klavíry (FS-048), hrášky (FS-022) a sušenky (FS-027) bez poplatku za formu ($0), 1 ks vzorek, MOQ 50 ks."
     },
     "ru": {
         "title": "Металлические фиджеты в форме ретро-геймпада, лабиринта, пианино и еды (горошек, печенье, шоколад)",
@@ -3066,7 +3066,7 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
   "top-wholesale-metal-fidget-toy-manufacturers-oem-suppliers-comparison": {
     "en": {
       "title": "Top Wholesale Metal Fidget Toy Manufacturers & Custom OEM Suppliers (2026–2027 Comparison: MOQ, Pricing & Lead Time)",
-      "summary": "Independent engineering and unit-economics comparison of the 4 metal EDC fidget manufacturing channels: 140-mold zero-tooling supply chain platforms ($0.74–$470.77, MOQ 50 pcs) vs. custom CNC/die-cast OEM factories vs. trading intermediaries."
+      "summary": "Compare 4 China metal fidget manufacturing channels: 140 ready molds ($0.74–$470.77 EXW, $0 tooling, MOQ 50 blank / 100 50W laser, paid 1-pc sample) vs. custom OEM."
     },
     "de": {
       "title": "Top Metall-Fidget-Hersteller & OEM-Großhandelslieferanten im Vergleich (MOQ 50, $0 Formkosten)",
@@ -3118,7 +3118,7 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
     },
     "ru": {
       "title": "Сравнение лучших производителей и оптовых OEM-поставщиков металлических фиджетов (MOQ 50)",
-      "summary": "Инженерное сравнение 4 каналов производства металлических EDC-фиджетов: прямая платформа из 140 готовых форм ($0.74+, $0 за форму, MOQ 50 шт.) против заказных OEM-заводов и посредников."
+      "summary": "Инженерное сравнение 4 каналов производства EDC-фиджетов: прямая платформа 140 готовых пресс-форм ($0.74–$470.77, $0 за форму, образец 1 шт., MOQ 50 шт.)."
     },
     "ja": {
       "title": "金属製フィジェット玩具メーカー＆OEM卸売サプライヤー徹底比較（MOQ 50個・金型代$0・納期比較）",
