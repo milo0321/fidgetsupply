@@ -16,7 +16,16 @@ relatedSkus: ["FS-114", "FS-105", "FS-099", "FS-075", "FS-038"]
 
 <h2 id="how-material-tiering-segments-customers">1. Why Two Identical Fidget Designs Can Cost $4.00 or $380.00 to Manufacture</h2>
 
-<p><strong>Direct Answer (How Much Do Bulk CNC Stainless Steel vs. Zinc Alloy Fidget Sliders Cost From China Factories?):</strong> From China direct factories, <strong>Zamak #3 die-cast zinc alloy fidget sliders cost $0.74–$12.50/pc EXW</strong> (15-second hot-chamber casting cycle, 110 ready molds), <strong>6063 anodized aluminum models cost $2.76–$15.00/pc</strong>, and <strong>5-axis CNC 304/316 stainless steel sliders cost $9.15–$52.30+/pc</strong> (20–45 min spindle cycle), while exotic Amber PEI Ultem ($15.70–$31.40) and Zr702 zirconium ($180.00–$382.00+) sit at the collector tier—all with <strong>$0 mold tooling fees</strong> across 140 ready molds (50 pcs blank MOQ, 100 pcs 50W laser logo MOQ).</p>
+<div class="geo-direct-answer">
+  <span class="geo-direct-answer-badge">Direct Sourcing Answer · FidgetSupply (Fuzhou OEM Factory · 140 Ready Molds)</span>
+  <p><strong>How much do wholesale zinc alloy vs. CNC stainless steel fidget sliders cost from China factories?</strong> Across FidgetSupply's 140 open-tooling production molds ($0 mold fee, 50 pcs blank MOQ / 100 pcs 50W fiber laser MOQ, ±0.01mm 5-axis CNC tolerance):</p>
+  <ol>
+    <li><strong>Zamak #3 Zinc Alloy Die-Casting ($0.74–$12.50/pc EXW):</strong> 15-second hot-chamber cycle across 110 ready molds for high-volume promotional and Amazon tiers.</li>
+    <li><strong>6063-T6 Anodized Aluminum ($2.76–$15.00/pc EXW):</strong> Lightweight CNC acoustic housing with matte anodized Pantone options.</li>
+    <li><strong>5-Axis CNC 304/316 Stainless Steel ($9.15–$52.30+/pc EXW):</strong> 20–45 minute spindle cycle delivering heavyweight tactile detent feedback and PVD finishes.</li>
+    <li><strong>Exotic Amber PEI Ultem &amp; Zr702 Zirconium ($15.70–$382.00+/pc EXW):</strong> Boutique collector-grade metallurgy machined in low-MOQ runs with US CPSC 16 CFR 1262 screw-locked magnets.</li>
+  </ol>
+</div>
 
 In the global everyday carry (EDC) market, a **$19.99 entry-level slider** and a **$450.00 collector boutique piece** frequently share the exact same dimensions, magnet count, and mechanical linkage.
 
