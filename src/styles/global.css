@@ -979,10 +979,15 @@ img {
     padding: 0.95rem 1rem;
   }
   .inline-qrfq-controls {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     width: 100%;
   }
   .inline-qrfq-input,
   .inline-qrfq-btn {
+    flex: 0 0 auto;
     width: 100%;
   }
 }
@@ -1384,11 +1389,19 @@ img {
 }
 @media (max-width: 640px) {
   .quote-shortlist-bar {
-    left: 0.75rem;
-    right: 0.75rem;
-    bottom: 5rem;
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: max(0.65rem, env(safe-area-inset-bottom));
     width: auto;
+    z-index: 100001;
   }
+  body:has(#quote-shortlist-bar:not([hidden])) .whatsapp-widget-wrapper {
+    display: none !important;
+  }
+}
+
+body:has(.mobile-nav-drawer.open) .whatsapp-widget-wrapper {
+  display: none !important;
 }
 
 
