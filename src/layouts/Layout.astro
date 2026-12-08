@@ -58,6 +58,17 @@ function htmlEncodedLen(s: string): number {
   );
 }
 
+function stripUnbalancedParens(text: string): string {
+  let out = text;
+  while ((out.match(/\(/g) || []).length > (out.match(/\)/g) || []).length) {
+    out = out.replace(/\s*\([^()]*$/, '');
+  }
+  while ((out.match(/（/g) || []).length > (out.match(/）/g) || []).length) {
+    out = out.replace(/\s*（[^（）]*$/, '');
+  }
+  return out;
+}
+
 function calibrateSeoTitle(raw: string, langCode: SupportedLanguage): string {
   let clean = (raw || '').replace(/\s+/g, ' ').trim();
   if (langCode === 'en') {
@@ -70,39 +81,88 @@ function calibrateSeoTitle(raw: string, langCode: SupportedLanguage): string {
     return clean;
   }
 
-  // Strip redundant brand suffix and non-price parenthetical notes on localized pages to save character budget
+  // Normalize brand suffix and ampersands first
   clean = clean
     .replace(/\s*\|\s*FidgetSupply(\.com)?$/i, '')
-    .replace(/\s*\((?!\+?\$\d)[^)]+\)$/, '')
     .replace(/\s&\s/g, ' + ')
     .trim();
 
+  // Preserve trailing price/offer token so price anchors are never truncated
+  let priceToken = '';
+  const parenPriceMatch = clean.match(/\s*(\([^)]*\$[^)]*\)|（[^）]*\$[^）]*）)\s*$/);
+  if (parenPriceMatch) {
+    priceToken = parenPriceMatch[1].trim();
+    clean = clean.slice(0, parenPriceMatch.index).trim();
+  } else {
+    const dotPriceMatch = clean.match(/\s*[·|•]\s*(\$\d[\d.,]*\+?)\s*$/);
+    if (dotPriceMatch) {
+      priceToken = `(${dotPriceMatch[1]})`;
+      clean = clean.slice(0, dotPriceMatch.index).trim();
+    }
+  }
+  if (priceToken && htmlEncodedLen(priceToken) > 22) {
+    const shortPrice = priceToken.match(/\$[\d.,]+\+?/);
+    if (shortPrice) {
+      priceToken = `(${shortPrice[0]})`;
+    }
+  }
+
+  // Strip remaining trailing non-price parenthetical notes to save character budget
+  clean = clean
+    .replace(/\s*\([^)]*\)$/, '')
+    .replace(/\s*（[^）]*）$/, '')
+    .trim();
+
   const suffix = ` · ${langCode.toUpperCase()}`;
-  const maxBase = 60 - suffix.length; // 55 chars
-  if (htmlEncodedLen(clean) > maxBase) {
+  const tail = `${priceToken ? ` ${priceToken}` : ''}${suffix}`;
+  const maxBody = Math.max(12, 60 - htmlEncodedLen(tail));
+
+  // Prefer complete main clause before subtitle separator when over budget
+  if (htmlEncodedLen(clean) > maxBody) {
+    const colonMatch = clean.match(/^(.{12,}?)\s*[:：]\s+.+$/);
+    if (
+      colonMatch &&
+      htmlEncodedLen(colonMatch[1]) <= maxBody &&
+      htmlEncodedLen(colonMatch[1]) >= Math.min(16, Math.floor(maxBody * 0.45))
+    ) {
+      clean = colonMatch[1].trim();
+    }
+  }
+
+  if (htmlEncodedLen(clean) > maxBody) {
     if (clean.includes(' ') && !['ja'].includes(langCode)) {
       const words = clean.split(' ');
       let acc = '';
       for (const w of words) {
         const next = acc ? `${acc} ${w}` : w;
-        if (htmlEncodedLen(next) <= maxBase) {
+        if (htmlEncodedLen(next) <= maxBody) {
           acc = next;
         } else {
           break;
         }
       }
-      clean = (acc || clean.slice(0, maxBase))
-        .replace(/[\s:,\-–—/+|&·.]+$/, '')
-        .replace(/\s+(vs\.?|y|i|e|et|und|en|og|och|ja|против|dan|및|para|per|pour|für|voor|til|de|del|di|da|do|la|le|les|el|a|à)$/i, '')
-        .replace(/\s+(para|per|pour|de|del|di)$/i, '')
-        .replace(/[\s:,\-–—/+|&·.]+$/, '');
+      clean = acc || clean.slice(0, maxBody);
     } else {
-      clean = clean.slice(0, maxBase).replace(/[\s:,\-–—/+|&·、。.]+$/, '');
+      while (htmlEncodedLen(clean) > maxBody && clean.length > 1) {
+        clean = clean.slice(0, -1);
+      }
     }
   }
-  let result = `${clean}${suffix}`;
-  if (result.length < 35 && htmlEncodedLen(`${clean} | FidgetSupply${suffix}`) <= 60) {
-    result = `${clean} | FidgetSupply${suffix}`;
+
+  clean = stripUnbalancedParens(clean)
+    .replace(/[\s:,\-–—/+|&·、。.]+$/, '')
+    .replace(/\s+(?:vs\.?|y|i|e|et|und|en|og|och|ja|против|dan|및|para|per|pour|für|voor|til|de|del|di|da|do|la|le|les|el|a|à)$/i, '')
+    .replace(/\s+(?:para|per|pour|de|del|di)$/i, '')
+    .replace(/[\s:,\-–—/+|&·、。.]+$/, '');
+  clean = stripUnbalancedParens(clean).replace(/[\s:,\-–—/+|&·、。.]+$/, '');
+
+  let result = `${clean}${tail}`.replace(/\s+/g, ' ').trim();
+  while (htmlEncodedLen(result) > 60 && clean.length > 8) {
+    clean = stripUnbalancedParens(clean.slice(0, -1)).replace(/[\s:,\-–—/+|&·、。.]+$/, '');
+    result = `${clean}${tail}`.replace(/\s+/g, ' ').trim();
+  }
+  if (result.length < 35 && htmlEncodedLen(`${clean} | FidgetSupply${tail}`) <= 60) {
+    result = `${clean} | FidgetSupply${tail}`;
   }
   return result;
 }

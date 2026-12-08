@@ -650,6 +650,19 @@ if (fs.existsSync(distDir)) {
           fail(`Page ${relFile} <title> exceeds 60 chars (decoded=${decodedTitle.length}, raw=${rawTitle.length}): "${rawTitle}"`);
           seoGeoErrors++;
         }
+        const openAscii = (decodedTitle.match(/\(/g) || []).length;
+        const closeAscii = (decodedTitle.match(/\)/g) || []).length;
+        const openFull = (decodedTitle.match(/（/g) || []).length;
+        const closeFull = (decodedTitle.match(/）/g) || []).length;
+        if (openAscii !== closeAscii || openFull !== closeFull) {
+          fail(`Page ${relFile} <title> has unbalanced parentheses: "${rawTitle}"`);
+          seoGeoErrors++;
+        }
+        const isProdDetail = /\/products\/[^/]+\/index\.html$/.test(relFile);
+        if (!isEnPage && isProdDetail && !decodedTitle.includes('$')) {
+          fail(`Localized product page ${relFile} <title> lost its price anchor ($): "${rawTitle}"`);
+          seoGeoErrors++;
+        }
       }
       if (dm) {
         const rawDesc = dm[1];

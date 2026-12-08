@@ -2393,17 +2393,17 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
     .replace(/소리굽쇠/g, '')
     .replace(/\s+/g, ' ')
     .trim();
-  const koTuningBaseTitle = `극성중공 소리굽쇠 ${p.skuDisplay} ($${p.tier500}+) · 1개 샘플·도매`;
-  const koTuningWithSub = `${koTuningBaseTitle} ${koCleanTuningTitle}`;
+  const koTuningBaseTitle = `극성중공 소리굽쇠 ${p.skuDisplay} ($${p.tier500}+)`;
+  const koTuningWithSub = `극성중공 ${p.skuDisplay} 소리굽쇠 ${koCleanTuningTitle} ($${p.tier500}+)`;
   const metaTitle =
     lang === 'en'
       ? p.metaTitle
       : lang === 'ko' && p.sku === 'FS-148'
-        ? 'FS-148 304 스테인리스 소리굽쇠 공명 스피너 (극성중공 스타일)'
+        ? 'FS-148 304 스테인리스 극성중공 소리굽쇠 스피너 ($42.46+)'
         : lang === 'ko' && p.sku === 'FS-150'
           ? 'FS-150 20자석 PTFE 소리굽쇠 튜닝포크 슬라이더 ($10.19+)'
           : lang === 'ko' && p.tuningFork
-            ? (koTuningWithSub.length <= 58 ? koTuningWithSub : koTuningBaseTitle)
+            ? (koTuningWithSub.length <= 55 ? koTuningWithSub : koTuningBaseTitle)
             : lang === 'de' && p.sku === 'FS-148'
               ? 'FS-148 Resonanzkammer Stimmgabel Spinner ($42.46+)'
               : lang === 'sv' && p.sku === 'FS-149'
@@ -2434,7 +2434,7 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
                                         ? 'FS-047 6063 Aluminium Magnet-Slider N52 ($3.18+)'
                                         : lang === 'it' && p.sku === 'FS-050'
                                           ? 'FS-050 Infinity Cube Slider 26 Magneti N50 ($6.16+)'
-                                          : `${p.skuDisplay} ${locTitle} · $${p.tier500}+ | FidgetSupply`;
+                                          : `${p.skuDisplay} ${locTitle} ($${p.tier500}+)`;
   const metaDescription = META_DESC_MAP[lang] || overview.slice(0, 153);
 
   return {
