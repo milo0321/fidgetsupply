@@ -96,18 +96,6 @@ const isEnabled = cleanDigits.length >= 7;
           >{t('whatsapp.defaultMessage')}</textarea>
         </div>
 
-        <!-- OPTIONAL WORK EMAIL FOR DESKTOP FALLBACK REPLY -->
-        <div class="wa-email-row">
-          <input
-            type="email"
-            id="whatsappFallbackEmail"
-            class="wa-email-input"
-            placeholder={`${t('contact.workEmail')} (for email fallback reply)`}
-            autocomplete="email"
-            aria-label={t('contact.workEmail')}
-          />
-        </div>
-
         <!-- START WHATSAPP CHAT BUTTON (Direct 1-Click Launch) -->
         <button type="button" id="whatsappSubmitBtn" class="btn-start-chat">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -117,6 +105,18 @@ const isEnabled = cleanDigits.length >= 7;
         </button>
 
         <div id="whatsappFallbackStatus" class="wa-fallback-status" hidden></div>
+
+        <!-- OPTIONAL WORK EMAIL FOR DESKTOP FALLBACK REPLY (HIDDEN BY DEFAULT UNTIL CLICK IF NO EMAIL) -->
+        <div class="wa-email-row" id="whatsappFallbackEmailRow" hidden>
+          <input
+            type="email"
+            id="whatsappFallbackEmail"
+            class="wa-email-input"
+            placeholder={`${t('contact.workEmail')} (for email fallback reply)`}
+            autocomplete="email"
+            aria-label={t('contact.workEmail')}
+          />
+        </div>
 
         <!-- PRIVACY FOOTNOTE -->
         <p class="chat-footnote">
@@ -395,6 +395,10 @@ const isEnabled = cleanDigits.length >= 7;
   }
 
   /* WORK EMAIL FALLBACK INPUT */
+  .wa-email-row[hidden] {
+    display: none;
+  }
+
   .wa-email-row {
     width: 100%;
   }
@@ -565,6 +569,7 @@ const isEnabled = cleanDigits.length >= 7;
       var backdrop = document.getElementById('whatsappBackdrop');
       var greetingText = document.getElementById('whatsappGreetingText');
       var textarea = document.getElementById('whatsappInquiryTextarea');
+      var emailRow = document.getElementById('whatsappFallbackEmailRow');
       var emailInput = document.getElementById('whatsappFallbackEmail');
       var fallbackStatus = document.getElementById('whatsappFallbackStatus');
       var submitBtn = document.getElementById('whatsappSubmitBtn');
@@ -632,6 +637,9 @@ const isEnabled = cleanDigits.length >= 7;
             var storedEmail = localStorage.getItem('rx_user_email') || '';
             if (storedEmail) emailInput.value = storedEmail;
           } catch (_) {}
+        }
+        if (emailRow) {
+          emailRow.hidden = true;
         }
         if (fallbackStatus) {
           fallbackStatus.hidden = true;
@@ -747,15 +755,17 @@ const isEnabled = cleanDigits.length >= 7;
         if (fallbackStatus) {
           fallbackStatus.hidden = false;
           if (hasValidEmail) {
+            if (emailRow) emailRow.hidden = true;
             fallbackStatus.className = 'wa-fallback-status is-confirmed';
             fallbackStatus.textContent =
               'Sent! If WhatsApp did not open on your desktop, we also received your inquiry & email (' +
               verifiedEmail +
               ') and will reply from sales@fidgetsupply.com.';
           } else {
+            if (emailRow) emailRow.hidden = false;
             fallbackStatus.className = 'wa-fallback-status is-hint';
             fallbackStatus.textContent =
-              'No WhatsApp on this computer? Enter your work email above and click Send so we can reply via sales@fidgetsupply.com.';
+              'No WhatsApp on this computer? Enter your work email below and click Send so we can reply via sales@fidgetsupply.com.';
           }
         } else {
           closeModal();
