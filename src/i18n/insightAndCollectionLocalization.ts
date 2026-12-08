@@ -161,8 +161,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Как консольные зубцы камертона и резонансные полости создают чистый металлический звон 2 800–4 200 Гц — сравнение всех 7 акустических моделей (FS-150, FS-129, FS-148).'
     },
     ja: {
-      title: '音叉（チューニングフォーク）共鳴フィジェットスライダー：金型代$0・全7モデル音響＆卸売ガイド（MOQ 50）',
-      summary: '片持ち音叉プロングと共鳴チャンバーが 2,800〜4,200 Hz の澄んだ金属音「チーン！」を生み出す仕組みと、音叉シリーズ全7モデル（FS-150・FS-129・FS-148等、金型代$0・MOQ 50個）の徹底比較。'
+      title: '音叉共鳴フィジェットスライダー7選：音響＆卸売ガイド ($5.52+)',
+      summary: '片持ち音叉プロングが2,800〜4,200Hzの金属音を生む音叉シリーズ全7金型（FS-150・FS-129・FS-148）徹底比較（$5.52〜、金型代$0、MOQ 50個・試作1個OK）。'
     },
     ko: {
       title: '극성중공 소리굽쇠 피젯 7종 비교표·도매가 ($5.52+ · 1개 샘플)',
@@ -187,8 +187,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Warum unser Werk von Siebdruck & UV-Druck auf glattem Metall abrät (mangelnde Farbhaftung führt zum Abblättern) — und stattdessen 50W-MOPA-Faserlasergravur (+$0,15–$0,30/Stk., Muster $50) oder tiefe Lasergravur mit Emaille-Farbfüllung (+$0,35–$0,60/Stk., Muster $80–$150) empfiehlt.'
     },
     fr: {
-      title: 'Gravure Laser Fibre 50W & Laser Profond + Émail vs Sérigraphie / UV sur Fidgets Métal',
-      summary: 'Pourquoi notre usine déconseille la sérigraphie et l’impression UV sur métal lisse (l’encre s’écaille au frottement) — et recommande la gravure laser fibre 50W (+0,15–0,30 $/pc, éch. 50 $) ou la gravure laser profonde + couleur (+0,35–0,60 $/pc, éch. 80–150 $).'
+      title: 'Gravure Laser Fibre 50W vs UV sur Métal (+$0,15/pc)',
+      summary: 'Pourquoi éviter UV/sérigraphie sur métal lisse et choisir laser fibre 50W (+0,15 $/pc, éch. 50 $) ou gravure profonde émail (+0,35 $/pc, MOQ 100).'
     },
     nl: {
       title: '50W Fiberlasergravure & Diepe Laser Kleurvulling vs. Zeefdruk / UV op Metalen Fidgets',
@@ -203,8 +203,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Perché la nostra fabbrica sconsiglia serigrafia e stampa UV su metallo liscio (l’inchiostro si sfoglia con l’uso) e raccomanda l’incisione laser fibra 50W (+$0,15–$0,30/pz., campione $50) o l’incisione profonda con smalto (+$0,35–$0,60/pz., campione $80–$150).'
     },
     pt: {
-      title: 'Laser Fibra 50W (ZLF-50W) vs. UV em Metal (+$0,15/un · MOQ 100)',
-      summary: 'Benefícios do laser fibra 50W (ZLF-50W, +$0,15–$0,30/un., amostra $50) e gravação profunda com esmalte (+$0,35–$0,60/un.) em 28 moldes sem taxa de molde.'
+      title: 'Laser Fibra 50W ZLF-50W vs UV em Metal (+$0,15/un)',
+      summary: 'Benefícios do laser fibra 50W (ZLF-50W, +$0,15–$0,30/un., amostra $50) e gravação profunda (+$0,35/un.) vs UV em 28 moldes ($0 molde, MOQ 100).'
     },
     sv: {
       title: '50W Fiberlasergravyr & Djup Laser Färgfyllning vs. Screentryck / UV på Metallfidgets',
@@ -215,8 +215,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Fiber laser gravering (50W fiberlasergravering, +$0,15/stk., prøve $50) og dyb laser med emaljefyld (+$0,35/stk.) vs. UV-tryk på metal ($0 værktøj, MOQ 100).'
     },
     no: {
-      title: 'Fiberlaser Gravering på Metall (+$0.15/stk · MOQ 100)',
-      summary: 'Fiberlaser gravering (50W MOPA, +$0,15/stk., betalt prøve $50) og dyp laser med emaljefyll (+$0,35/stk.) på metallfidgets vs. UV-trykk ($0 verktøy, MOQ 100).'
+      title: 'Fiberlaser Gravering vs UV på Metall (+$0.15/stk)',
+      summary: 'Fiberlaser gravering (50W MOPA, +$0,15/stk., prøve $50) og dyp laser + emalje (+$0,35/stk.) vs UV-trykk ($0 verktøy, MOQ 100 stk.).'
     },
     fi: {
       title: '50W Kuitulaserkaiverrus & Syvä Laserkaiverrus Väritäytöllä vs. Silkkipaino / UV Metallifidgeteissä',
@@ -285,8 +285,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'N45 vs N52 & N35 magneter: N52 ger +48% starkare dragkraft än N35 och +15,6% mer än N45. Jämför spårsliders (FS-002) & PTFE-sliders (FS-125).'
     },
     da: {
-      title: 'N35 vs. N52 & N45 Neodymmagneter (+48% Trækkraft): Fidget Slider Guide',
-      summary: 'N35 vs N52 & N52 vs N35 magneter (+48% trækkraft): hvorfor skinnesliders (FS-002) bruger N35–N40, mens frie PTFE-sliders (FS-125) kræver kraftige N50–N52.'
+      title: 'N35 vs. N52 + N45 Neodymmagneter (+48% Trækkraft)',
+      summary: 'N35 vs N52 & N45 magneter (+48% trækkraft): skinnesliders (FS-002) bruger N35–N40, mens PTFE-sliders (FS-125) kræver N50–N52 ($0 værktøj, MOQ 50).'
     },
     no: {
       title: 'N35 vs. N45 vs. N52 Neodymmagneter i Metall Fidget Sliders: Trekkraft & Taktil Kalibrering',
@@ -1403,8 +1403,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Hvordan 0,8–2,2 mm dyp EDM-trykkstøping og 5-akset CNC skaper virale Mecha-, Hodeskalle-, Sverd- og Kjeks/Corgi-fidgets med 100 % IP-sikkerhet.'
     },
     fi: {
-      title: '3D-Veistetyt Metalliset EDC-Fidgetit: Mecha-panssari, Goottikallo, Lohikäärme & Pop-Art Korkeareliefit',
-      summary: 'Kuinka 0,8–2,2 mm syvä EDM-painevalu ja 5-akselinen CNC luovat näyttävät Mecha-, Kallo-, Miekka- ja Keksi/Corgi-fidgetit 100 % IP-turvallisesti.'
+      title: '3D EDC Fidget: Mecha, Kallo + Lohikäärme ($1.85+)',
+      summary: '3D-veistetyt EDC fidgetit (0,8–2,2 mm EDM ja 5-akselinen CNC): Mecha, kallo, miekka ja keksi 100 % IP-turvallisesti ($0 muotti, MOQ 50, 1 kpl näyte).'
     },
     pl: {
       title: 'Rzeźbione 3D Metalowe Fidgety EDC: Pancerz Mecha, Gotycka Czaszka, Smok i Motywy Pop-Art',
@@ -2033,8 +2033,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
         "summary": "Compare sub-55g ultralight 6061/6063 anodized aluminum EDC fidgets vs 120g–185g heavyweight brass and stainless steel models. Mass & ergonomics guide."
     },
     "de": {
-        "title": "Ultraleichtes 6063-Aluminium (<55g) vs. Schwergewichts-Messing & Edelstahl (120g–185g) EDC-Gewichtsguide",
-        "summary": "Vergleich von ultraleichten 6061/6063-Aluminium-Fidgets (<55g) mit schweren Messing- und Edelstahlmodellen (120g–185g, FS-047 vs. FS-142)."
+        "title": "6063 Aluminium Fidgets (<55g) vs. Messing ($2.55+)",
+        "summary": "Ultraleichte 6063-Aluminium-Fidgets (<55g, FS-047, FS-074) vs. Messing & Edelstahl (120–185g, FS-142): $0 Form, MOQ 50, 1-Stk. Muster."
     },
     "fr": {
         "title": "Aluminium Anodisé 6063 Ultraléger (<55g) vs Laiton & Inox Lourds (120g–185g) : Guide de Poids EDC",
@@ -2887,8 +2887,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       "summary": "Vaiheittainen 15 päivän lanseerausopas Amazon FBA-, TikTok Shop- ja Shopify-yrittäjille: luo oma MOPA-laserkaiverrettu metallifidget-brändi 100 kpl MOQ:lla, 0 $ muottimaksuilla ja alle 1 500 $ pääomalla."
     },
     "pl": {
-      "title": "Jak Stworzyć Własną Markę Metalowych Fidgetów EDC poniżej 1500 USD: Przewodnik z Kosztem Formy 0 USD",
-      "summary": "15-dniowy plan startowy dla sprzedawców Amazon FBA, TikTok Shop i Shopify: uruchom własną markę metalowych fidgetów grawerowanych laserem MOPA od 100 szt. MOQ, 0 USD za matrycę i poniżej 1500 USD budżetu."
+      "title": "Własna Marka Metalowych Fidgetów EDC <$1500 ($0 Forma)",
+      "summary": "15-dniowy plan marki własnej metalowych fidgetów EDC dla Amazon FBA i Shopify: laser MOPA, MOQ 100 szt., $0 za formę i budżet poniżej $1,500."
     },
     "cs": {
       "title": "Jak Založit Vlastní Značku Kovových EDC Fidgetů do 1 500 USD: Průvodce s Nulovými Náklady na Formy ($0)",
@@ -3077,8 +3077,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       "summary": "Comparaison technique et économique des 4 canaux de fabrication de fidgets EDC en métal : plateforme directe à 140 moules prêts ($0.74+, MOQ 50 pcs) vs usines OEM sur mesure vs sociétés de négoce."
     },
     "nl": {
-      "title": "Top Metalen Fidget Speelgoed Fabrikanten & OEM Groothandel Leveranciers Vergelijking (MOQ 50)",
-      "summary": "Vergelijking van de 4 productiekanalen voor metalen EDC fidgets: 140-mallen platform zonder matrijskosten ($0.74+, MOQ 50 stuks) vs. maatwerk OEM-fabrieken vs. tussenhandelaren."
+      "title": "Metalen Fidget Fabrikanten + OEM Gids ($0.74+, MOQ 50)",
+      "summary": "Vergelijk 4 productiekanalen voor metalen EDC fidgets: 140 mallen direct ($0.74+, $0 matrijs, MOQ 50 st., 1 st. sample) vs. maatwerk OEM & tussenhandel."
     },
     "es": {
       "title": "Comparativa de los Mejores Fabricantes y Proveedores Mayoristas OEM de Fidgets Metálicos (MOQ 50)",

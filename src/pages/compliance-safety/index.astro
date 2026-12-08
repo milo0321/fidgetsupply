@@ -74,7 +74,7 @@ const complianceWebPageSchema = {
 };
 
 const COMPLIANCE_META_DESC_MAP: Record<string, string> = {
-  en: 'US CPSC 16 CFR 1262 (<50 kG²mm²) magnet retention, 10× 1.5m concrete drop logs, CPSIA GCC & tracking labels, RoHS 3 & IATA PI-953 for 140 EDC molds.',
+  en: '16 CFR 1262 (<50 kG²mm²) magnet safety, 10x 1.5m drop logs, CPSIA GCC labels, RoHS 3 + IATA PI-953 compliance across 140 metal molds.',
   es: 'Seguridad magnética US CPSC 16 CFR 1262 (<50 kG²mm²), retención con tornillos, cumplimiento UE RoHS 3 / REACH e IATA PI-953 para 140 moldes metálicos EDC.',
   de: 'US CPSC 16 CFR 1262 Magnetsicherheit (<50 kG²mm²), 3-fach verschraubte Magnetfixierung, EU RoHS 3 / REACH & IATA PI-953 Luftfracht-Konformität für 140 Formen.',
   fr: 'Sécurité magnétique US CPSC 16 CFR 1262 (<50 kG²mm²), rétention verrouillée par vis, conformité UE RoHS 3 / REACH et fret aérien IATA PI-953 sur 140 moules.',
@@ -97,7 +97,7 @@ const pageDescription = COMPLIANCE_META_DESC_MAP[currentLang] || COMPLIANCE_META
 ---
 
 <Layout
-  title={currentLang === 'en' ? '16 CFR 1262 Magnet Safety Compliance & CPSIA GCC (2026)' : `16 CFR 1262 · ${t('comp.heroTitle')} | FidgetSupply`}
+  title={currentLang === 'en' ? '16 CFR 1262 Magnet Safety, CPSIA GCC + RoHS (2026)' : `16 CFR 1262 · ${t('comp.heroTitle')} | FidgetSupply`}
   description={pageDescription}
   activePage="insights"
   jsonLd={[complianceWebPageSchema, faqSchema]}

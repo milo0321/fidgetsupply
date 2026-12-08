@@ -2381,7 +2381,9 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
       : isRing
         ? `${p.skuDisplay} 피젯 스피너 반지 · ${locTitle} (가격 $${p.tier500}–$${p.tier50}, 금형비 $0, MOQ 50개). ${shortMat} ${p.weight}, 50W 레이저 로고 각인.`
         : `${p.skuDisplay} ${locTitle} (도매 가격 $${p.tier500}–$${p.tier50}, 금형비 $0, MOQ 50개). ${shortMat}, ${p.weight}, 100개부터 50W 레이저 로고 각인.`,
-    id: `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 biaya cetakan, MOQ 50 pcs). ${shortMat}, ${p.weight}, logo laser 50W mulai 100 pcs.`,
+    id: p.sku === 'FS-118'
+      ? `${p.skuDisplay} CNC303 (303SS) Gimbal Gyro ${p.weight} ($${p.tier500}–$${p.tier50}, $0 cetakan, MOQ 50 pcs, sampel 1 pc). Bebas magnet, aman kargo udara IATA.`
+      : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 biaya cetakan, MOQ 50 pcs). ${shortMat}, ${p.weight}, logo laser 50W mulai 100 pcs.`,
     ar: `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}، قالب 0$، الحد الأدنى 50 قطعة). ${shortMat}، ${p.weight}، حفر شعار ليزر 50W من 100 قطعة.`
   };
 
@@ -2424,9 +2426,15 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
                                 ? 'FS-069 Magnetický Fidget Prsten Mosaz/Alu ($6.79+)'
                                 : lang === 'no' && p.sku === 'FS-048'
                                   ? 'FS-048 32-Magnet Pianotangenter Slider ($6.37+)'
-                                  : lang === 'it' && p.sku === 'FS-050'
-                                    ? 'FS-050 Infinity Cube Slider 26 Magneti N50 ($6.16+)'
-                                    : `${p.skuDisplay} ${locTitle} · $${p.tier500}+ | FidgetSupply`;
+                                  : lang === 'id' && p.sku === 'FS-118'
+                                    ? 'FS-118 CNC303 (303SS) Gimbal Gyro Model-7 ($8.92+)'
+                                    : lang === 'de' && p.sku === 'FS-074'
+                                      ? 'FS-074 6063 Aluminium Fidget Spinner ($9.13+)'
+                                      : lang === 'de' && p.sku === 'FS-047'
+                                        ? 'FS-047 6063 Aluminium Magnet-Slider N52 ($3.18+)'
+                                        : lang === 'it' && p.sku === 'FS-050'
+                                          ? 'FS-050 Infinity Cube Slider 26 Magneti N50 ($6.16+)'
+                                          : `${p.skuDisplay} ${locTitle} · $${p.tier500}+ | FidgetSupply`;
   const metaDescription = META_DESC_MAP[lang] || overview.slice(0, 153);
 
   return {
