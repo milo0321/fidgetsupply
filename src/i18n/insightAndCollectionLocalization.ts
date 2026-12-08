@@ -2887,7 +2887,7 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       "summary": "Vaiheittainen 15 päivän lanseerausopas Amazon FBA-, TikTok Shop- ja Shopify-yrittäjille: luo oma MOPA-laserkaiverrettu metallifidget-brändi 100 kpl MOQ:lla, 0 $ muottimaksuilla ja alle 1 500 $ pääomalla."
     },
     "pl": {
-      "title": "Własna Marka Metalowych Fidgetów EDC <$1500 ($0 Forma)",
+      "title": "Własna Marka Fidgetów EDC do $1500 ($0 Forma)",
       "summary": "15-dniowy plan marki własnej metalowych fidgetów EDC dla Amazon FBA i Shopify: laser MOPA, MOQ 100 szt., $0 za formę i budżet poniżej $1,500."
     },
     "cs": {
