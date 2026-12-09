@@ -282,20 +282,20 @@ const TOOLS_META: Record<SupportedLanguage, ToolsLocaleMeta> = {
 
 const BASE_LOGO_FAQS: ToolFaqItem[] = [
   {
-    question: 'Do any of the 5 studio base silhouettes require new mold tooling fees?',
-    answer: 'No. All 5 studio models—Magnetic Poker Slider, Haptic Fidget Coin, Tri-Arm Metal Spinner, Acoustic Tuning Fork Slider, and Knurled Magnetic Ring—are part of FidgetSupply.com’s 140 ready factory molds and carry $0 mold setup fees.'
+    question: 'Do you open custom molds or only customize existing ready molds?',
+    answer: 'FidgetSupply.com operates strictly on 100% ready-mold light customization across 140 active stock molds (FS-001 through FS-150) with $0.00 tooling fees. We do NOT accept custom mold-opening or bespoke shape tooling orders.'
   },
   {
-    question: 'What is the minimum order quantity (MOQ) for custom laser engraving or color fill?',
-    answer: 'Blank stock-mold samples start at 1–50 pcs, while custom 50W fiber laser engraving and UV printing start cleanly at 100 pcs per logo design across all 5 ready-mold shapes.'
+    question: 'What is the minimum order quantity (MOQ) for blank stock vs. custom laser engraving?',
+    answer: 'Blank unbranded ready-mold wholesale starts at 50 pcs/SKU (3–7 days dispatch). Custom 50W MOPA fiber laser engraving starts at 100 pcs/SKU, and deep laser engraving with Pantone enamel color fill starts at 100–200 pcs/SKU.'
   },
   {
-    question: 'How much does 50W fiber laser engraving vs. deep engraving + enamel fill cost per unit?',
-    answer: 'Clean 50W fiber laser etching adds approximately +$0.15/pc (permanent dark matte or frosted contrast on steel, aluminum, brass, or anodized coating). Deep CNC/laser engraving with hand-filled enamel color adds +$0.35/pc, and full-color UV ink imprint adds +$0.25/pc.'
+    question: 'How much does 50W MOPA fiber laser engraving vs. deep engraving + enamel fill cost?',
+    answer: '50W MOPA fiber laser etching adds +$0.15–$0.30/pc ($0 setup fee, paid physical sample $50 USD). Deep laser engraving (0.15–0.25 mm recessed cavity filled with Pantone enamel) adds +$0.35–$0.60/pc (paid sample $80–$150 USD). Our factory does NOT recommend surface UV ink or silk-screen printing on smooth metal because low surface energy causes ink to peel under everyday thumb friction.'
   },
   {
-    question: 'How does switching alloys from 6063 Aluminum to 304 Stainless Steel or C36000 Brass change weight and feel?',
-    answer: 'Using the exact same slider or coin mold cavity, PEI Ultem (1.27 g/cm³) creates an ultra-light ~18–25 g pocket toy, 6063 Aluminum (2.7 g/cm³) weighs ~30–45 g, Zamak-3 Zinc Alloy (6.6 g/cm³) sits at ~68–80 g, 304 Stainless Steel (7.93 g/cm³) feels solid at ~84–105 g, and C36000 Brass (8.5 g/cm³) delivers heavyweight heirloom heft (~90–115 g).'
+    question: 'How does choosing 6063 Aluminum vs. 304 Stainless Steel or Brass stock change weight?',
+    answer: 'Across our 140 ready-mold catalog SKUs of comparable pocket dimensions, PEI Ultem (1.27 g/cm³) creates an ultra-light ~18–25 g carry, 6063 Aluminum (2.7 g/cm³) weighs ~30–45 g, Zamak-3 Zinc Alloy (6.6 g/cm³) sits at ~68–80 g, 304 Stainless Steel (7.93 g/cm³) feels solid at ~84–105 g, and C36000 Brass (8.5 g/cm³) delivers heavyweight heirloom heft (~90–115 g).'
   },
   {
     question: 'Can I upload a transparent PNG, SVG, JPG, or WEBP logo directly inside the studio?',
@@ -303,23 +303,23 @@ const BASE_LOGO_FAQS: ToolFaqItem[] = [
   },
   {
     question: 'What happens when I click Submit Design & Request 24h Proof?',
-    answer: 'The page renders a composite PNG spec mockup combining your chosen mold, alloy, finish filter, laser/enamel setting, estimated unit weight, order gross weight, and your uploaded logo—then sends it directly to FidgetSupply’s Fuzhou engineering desk alongside all EXW parameters.'
+    answer: 'The page renders a composite PNG spec mockup combining your chosen ready mold, stock material family, finish tone preview, laser/enamel setting, estimated weight, order gross weight, and your uploaded logo—then sends it directly to FidgetSupply’s Fuzhou engineering desk alongside all EXW parameters.'
   },
   {
-    question: 'What neodymium magnet options are available for magnetic sliders and haptic coins?',
-    answer: 'Most ready-mold magnetic sliders run 8 to 24 recessed neodymium magnets in either balanced N40–N45 grade or crisp high-gauss N52 snap assemblies. Office-focused buyers can specify low-dB PTFE sliding rails for near-silent desk use.'
+    question: 'What neodymium magnet configurations come inside your ready-mold sliders?',
+    answer: 'Each ready-mold magnetic slider comes with its factory-engineered stock magnet assembly—typically 8 to 24 recessed neodymium magnets in N40–N45 or N52 grades, plus dedicated low-dB PTFE-rail stock SKUs for near-silent office use (no custom magnet re-tooling required).'
   },
   {
-    question: 'Can I bundle custom EVA zipper pouches or magnetic rigid gift boxes with my order?',
-    answer: 'Yes. Standard orders pack in individual resealable bags inside protective sleeves. Custom-embossed EVA zipper cases (+$0.65–$1.10/pc) and foam-inlaid rigid magnetic gift boxes (+$1.35/pc) are packed inline at our Fuzhou assembly facility.'
+    question: 'What wholesale packaging options are available without opening new molds?',
+    answer: 'Standard orders include an individual Anti-Oxidation Vacuum-Sealed Pouch ($0.00, MOQ 50 pcs). Low-MOQ branded upgrades use our Stock-Mold Black Shockproof EVA Zipper Case + Logo (+$0.75+/pc, MOQ 100 pcs, $0 EVA mold fee). Two-Piece Rigid Cardboard Gift Boxes + Foil run +$1.45+/pc (MOQ 500 pcs), while Made-to-Order Window Metal Tin Boxes require MOQ 1,000+ pcs.'
   },
   {
     question: 'Do FidgetSupply metal fidgets meet US CPSC magnet rules, EN71, and EU REACH nickel limits?',
     answer: 'Yes. All magnetic assemblies use permanently recessed, glued, or mechanical-pocketed neodymium cells compliant with adult collectible labeling (14+ Ages) and EU REACH / Prop 65 heavy-metal & nickel-release thresholds.'
   },
   {
-    question: 'How fast do custom logo pre-production samples and 100–500 pc bulk runs ship?',
-    answer: 'Digital laser placement vector proofs return within 24 hours. Branded physical sample prototypes ship in 5–7 business days via DHL/FedEx, and bulk production completes in 10–18 business days depending on CNC surface finishing.'
+    question: 'How much are custom logo physical samples and what are production lead times?',
+    answer: 'Free 1:1 digital vector placement proofs return within 12–24 hours. Pre-production physical custom logo samples are always paid and non-refundable ($50 USD for 50W fiber laser; $80–$150 USD for deep laser + color fill) with a 10–15 day lead time. Blank ready-mold stock dispatches in 3–7 days from Fuzhou, Fujian, China, and final courier speed depends on the carrier and customs.'
   }
 ];
 
@@ -357,12 +357,12 @@ const BASE_SIZE_FAQS: ToolFaqItem[] = [
     answer: 'Dual-layer magnetic poker sliders typically measure 8.5–10 mm thick (comparable to ~0.65× Zippo thickness), whereas triple-layer 24–32 magnet mechanical tracks measure 12.0–15.8 mm thick (~0.95–1.2× a Zippo lighter).'
   },
   {
-    question: 'How accurate are your ready-mold dimensions for custom packaging foam inserts?',
-    answer: 'CNC-milled and die-cast FidgetSupply tolerances hold ±0.08 mm on outer width/length. If you order custom die-cut EVA foam inserts from our Fuzhou packaging line, our engineers automatically add +1.5 mm perimeter finger clearance.'
+    question: 'How accurate are your ready-mold dimensions for stock EVA cases and gift boxes?',
+    answer: 'CNC-milled and die-cast FidgetSupply ready molds hold ±0.08 mm tolerances on outer width and length. This guarantees a clean drop-in fit inside our Stock-Mold Black EVA Zipper Case (+$0.75+/pc, MOQ 100 pcs, $0 EVA mold fee) or Two-Piece Rigid Cardboard Gift Box + foam tray (+$1.45+/pc, MOQ 500 pcs).'
   },
   {
-    question: 'Can we order a multi-alloy sample pack comparing Aluminum, Zinc, Stainless Steel, and PEI?',
-    answer: 'Yes. Through FidgetSupply’s paid 1-pc Sample Program, buyers regularly test one identical geometry across Aluminum, Zinc Alloy, and 304SS/PEI before locking bulk 100–500 pc production orders.'
+    question: 'Can we order multi-material evaluation samples comparing Aluminum, Zinc, 304SS, and PEI?',
+    answer: 'Yes. Through FidgetSupply’s paid, non-refundable 1-pc evaluation sample program (plus buyer-paid courier shipping), buyers regularly select 3–5 ready-mold stock SKUs across Aluminum, Zinc Alloy, 304SS, and PEI to compare real pocket heft before placing 50–500 pc wholesale orders.'
   }
 ];
 
@@ -373,15 +373,15 @@ export function getLogoStudioCopy(lang: SupportedLanguage): LogoStudioCopy {
     metaDesc: m.logoDesc,
     breadcrumb: m.logoCrumb,
     heroTitle: m.logoHero,
-    badge1: '$0 Ready-Mold Tooling',
+    badge1: '100% Ready Molds · $0 Tooling',
     badge2: '24h Laser Proof + PNG Export',
     appName: m.logoHero,
     appDesc: m.logoDesc,
     geoTitle: 'Direct Answer: Custom Logo Setup, Weight & MOQ',
-    geoAnswer: 'FidgetSupply engraves or full-color prints custom client logos onto 140 ready-to-produce metal fidget molds ( sliders, coins, spinners, tuning forks, rings) from 100 pcs MOQ with $0 mold tooling fees, +$0.15/pc 50W fiber laser etching, and 24-hour vector proofs in Fuzhou, Fujian, China.',
-    toolBadge: 'Photorealistic OEM Mockup Studio',
+    geoAnswer: 'FidgetSupply.com operates strictly on 100% ready-mold light customization across 140 stock molds (no custom mold opening, $0 tooling fee), offering 50W MOPA fiber laser engraving (+$0.15–$0.30/pc, MOQ 100) and deep laser + Pantone enamel fill (+$0.35–$0.60/pc, avoiding surface UV/silk-screen ink on metal) with 24-hour digital proofs from Fuzhou, Fujian, China.',
+    toolBadge: 'Ready-Mold Light Customization Studio',
     toolTitle: m.logoHero,
-    toolSub: 'Pick one of 5 ready-mold metal blanks ($0 setup), switch base alloy to compute weight, preview your logo live, and submit 1-click factory RFQ.',
+    toolSub: 'Pick a ready-mold metal blank ($0 tooling, no custom mold opening), preview your 50W laser or deep-fill logo live, and submit 1-click factory RFQ.',
     ctaStart: 'Launch Logo Studio',
     ctaCatalog: 'Browse All 140 Ready Molds',
     faqTitle: 'Custom Laser Engraving, Alloy Weight & OEM FAQ',
@@ -398,7 +398,7 @@ export function getSizeWeightChartCopy(lang: SupportedLanguage): SizeWeightChart
     breadcrumb: m.sizeCrumb,
     heroTitle: m.sizeHero,
     badge1: '1:1 Card Calibration',
-    badge2: 'Same-Mold 6-Alloy Weights',
+    badge2: '6 Stock Alloy Densities',
     appName: m.sizeHero,
     appDesc: m.sizeDesc,
     geoTitle: 'Direct Answer: EDC Fidget Sizes, Thicknesses & Alloy Weights',

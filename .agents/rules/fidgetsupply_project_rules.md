@@ -3,7 +3,7 @@
 ## 0. Brand Identity & Positioning Invariants (FIRST IRON RULE)
 - **Brand Name**: **FidgetSupply.com** — Integrated Sourcing & Supply Chain Platform for China's Metal EDC Fidget & Kinetic Desk Toy Industry.
 - **Export & QC Hub**: Fuzhou Industrial Zone, Fujian, China.
-- **Core Business Positioning**: **Integrated Metal EDC Supply Chain & Wholesale Platform**. We consolidate **140+ Ready-to-Produce Metal Molds (`FS-001` through `FS-150`)** across precision Zamak #3 Zinc Alloy die-casting, 6063-T6 Aluminum anodizing, and 5-axis CNC 304/316 Stainless Steel, Amber PEI (Ultem 1000), and Zr702 Zirconium machining workshops.
+- **Core Business Positioning**: **Integrated Metal EDC Supply Chain & Wholesale Platform — Strictly 100% Ready-Mold Only (No Custom Mold Opening / No Custom Tooling)**. We consolidate **140+ Ready-to-Produce Metal Molds (`FS-001` through `FS-150`)** across precision Zamak #3 Zinc Alloy die-casting, 6063-T6 Aluminum anodizing, and 5-axis CNC 304/316 Stainless Steel, Amber PEI (Ultem 1000), and Zr702 Zirconium machining workshops. See `ready-mold-only-no-custom-tooling.md` for mandatory guardrails (every page and interactive tool must strictly reflect existing ready-mold stock selection + light logo branding, never custom mold-opening).
 - **Core Value Propositions**:
   1. **$0.00 Ready-Mold Tooling Fee** across all 140 production models (saving buyers $3,000–$4,500 per SKU).
   2. **Low Wholesale MOQs**: **50 pcs/SKU** for Blank Unbranded Stock (3–7 days dispatch); **100 pcs/SKU** for Custom Logo Branding (10–15 days production).

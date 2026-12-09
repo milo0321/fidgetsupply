@@ -156,7 +156,7 @@ const breadcrumbSchema = {
           </div>
           <div class="glass-kpi-card">
             <span class="glass-kpi-label">Logo Marking</span>
-            <strong class="glass-kpi-val">50W Laser + UV</strong>
+            <strong class="glass-kpi-val">50W MOPA Laser</strong>
           </div>
           <div class="glass-kpi-card">
             <span class="glass-kpi-label">Logo OEM MOQ</span>
@@ -209,15 +209,18 @@ const breadcrumbSchema = {
         <!-- LEFT: 4-STEP CONFIGURATOR + 1-CLICK RFQ -->
         <div class="studio-left-col">
           <div class="studio-tabs" role="tablist" aria-label="EDC Studio Steps">
-            <button type="button" class="studio-tab active" data-step="1">1. Model &amp; Alloy</button>
+            <button type="button" class="studio-tab active" data-step="1">1. Stock Mold &amp; Material</button>
             <button type="button" class="studio-tab" data-step="2">2. Finish &amp; Text</button>
-            <button type="button" class="studio-tab" data-step="3">3. Box &amp; Magnet</button>
+            <button type="button" class="studio-tab" data-step="3">3. Box &amp; Sampling</button>
             <button type="button" class="studio-tab" data-step="4">4. Logo &amp; Quote</button>
           </div>
 
           <div class="studio-card">
             <!-- STEP 1: MODEL & BASE ALLOY -->
             <div class="step-pane active" data-pane="1">
+              <div class="ready-mold-notice" role="note">
+                <strong>100% Ready-Mold Light Customization Only</strong> — No custom mold opening. Choose an existing stock mold family and match catalog material specs ($0 tooling fee).
+              </div>
               <div class="calc-field">
                 <label>Ready-Mold Product Base ($0 Setup Fee)</label>
                 <div class="model-grid" id="fs-model-group">
@@ -245,7 +248,7 @@ const breadcrumbSchema = {
               </div>
 
               <div class="calc-field">
-                <label>Base Material / EDC Alloy Selection</label>
+                <label>Catalog Material Family (Existing Stock-Mold Reference)</label>
                 <div class="alloy-grid" id="fs-alloy-group">
                   <button type="button" class="alloy-btn active" data-alloy="zinc">
                     <strong>Zamak-3 Zinc Alloy</strong>
@@ -291,7 +294,7 @@ const breadcrumbSchema = {
             <!-- STEP 2: SURFACE FINISH & LOGO PROCESS -->
             <div class="step-pane" data-pane="2">
               <div class="calc-field">
-                <label>Surface Plating / CNC Coating</label>
+                <label>Stock Finish Tone Preview (For Logo Contrast Check)</label>
                 <div class="plating-swatch-grid" id="fs-finish-group">
                   <button type="button" class="plating-swatch-btn active" data-finish="brushedSilver">
                     <span class="swatch-metal-dot sw-silver"></span>
@@ -323,15 +326,15 @@ const breadcrumbSchema = {
               <div class="calc-field">
                 <label>Logo Marking Process</label>
                 <div class="proc-toggle-group" id="fs-mark-group">
-                  <button type="button" class="proc-btn active" data-mark="fiberLaser">50W Laser (+$0.15)</button>
-                  <button type="button" class="proc-btn" data-mark="deepFill">Deep + Color (+$0.35)</button>
-                  <button type="button" class="proc-btn" data-mark="uvPrint">CMYK UV Print (+$0.25)</button>
+                  <button type="button" class="proc-btn active" data-mark="fiberLaser">50W MOPA Laser (+$0.15)</button>
+                  <button type="button" class="proc-btn" data-mark="deepFill">Deep Laser + Color Fill (+$0.35)</button>
                 </div>
+                <p class="proc-field-note">Why no UV or silk-screen? Smooth metal causes surface ink to peel under thumb friction. Only 50W fiber laser &amp; recessed enamel fill stay permanent.</p>
               </div>
 
               <div class="calc-field is-disabled" id="fs-fill-palette-field">
                 <div class="swatch-header-row">
-                  <label>Enamel / UV Ink Color &amp; Optional Pantone PMS</label>
+                  <label>Recessed Enamel Fill Color &amp; Optional Pantone PMS</label>
                   <span class="selected-color-label" id="fs-ink-label">Cobalt Blue (#0284C7)</span>
                 </div>
                 <div class="enamel-swatch-row">
@@ -362,28 +365,28 @@ const breadcrumbSchema = {
 
               <div class="step-nav-row">
                 <button type="button" class="btn btn-outline step-next-btn" data-goto="1">← Back</button>
-                <button type="button" class="btn btn-primary step-next-btn" data-goto="3">Next: Box &amp; Magnet →</button>
+                <button type="button" class="btn btn-primary step-next-btn" data-goto="3">Next: Box &amp; Sampling →</button>
               </div>
             </div>
 
-            <!-- STEP 3: PACKAGING & MAGNET SPEC -->
+            <!-- STEP 3: PACKAGING & SAMPLING SPEC -->
             <div class="step-pane" data-pane="3">
               <div class="two-col-fields">
                 <div class="calc-field">
                   <label for="fs-packaging">Wholesale Packaging Option</label>
                   <select id="fs-packaging">
-                    <option value="polybag|0|Bulk Sleeve / Polybag" selected>Individual Sleeve / Polybag (+$0.00)</option>
-                    <option value="evaPlain|0.65|Black Zipper EVA Case">Black Zipper EVA Case (+$0.65/pc)</option>
-                    <option value="evaLogo|1.10|Custom Embossed Logo EVA Case">Custom Embossed Logo EVA Case (+$1.10/pc)</option>
-                    <option value="giftBox|1.35|Magnetic Foam-Inlay Gift Box">Magnetic Foam-Inlay Gift Box (+$1.35/pc)</option>
+                    <option value="vacuum|0|Anti-Oxidation Vacuum Pouch (MOQ 50)" selected>Anti-Oxidation Vacuum Pouch (+$0.00 · MOQ 50)</option>
+                    <option value="evaLogo|0.75|Stock-Mold Black EVA Case + Logo (MOQ 100)">Stock-Mold Black EVA Case + Logo (+$0.75/pc · MOQ 100)</option>
+                    <option value="giftBox|1.45|Two-Piece Rigid Gift Box + Foil (MOQ 500)">Two-Piece Rigid Gift Box + Foil (+$1.45/pc · MOQ 500)</option>
                   </select>
                 </div>
                 <div class="calc-field">
-                  <label for="fs-magnet">Magnet / Acoustic Tuning</label>
-                  <select id="fs-magnet">
-                    <option value="n45|0|Balanced N40-N45 Crisp Snap" selected>Balanced N40–N45 Tactile (+$0.00)</option>
-                    <option value="n52|0.25|High-Gauss N52 Heavy Click">High-Gauss N52 Crisp Snap (+$0.25/pc)</option>
-                    <option value="ptfe|0.20|Office-Quiet PTFE Low-dB Dampened">Office-Quiet PTFE Low-dB (+$0.20/pc)</option>
+                  <label for="fs-sample-mode">Proof &amp; Pre-Production Sampling</label>
+                  <select id="fs-sample-mode">
+                    <option value="proof|0|Free 24h Digital Vector Proof" selected>Free 24h Digital Vector Proof ($0)</option>
+                    <option value="laserSample|0|Paid 50W Laser Sample ($50 USD · 10-15d)">Paid 50W Laser Sample ($50 USD · 10–15 Days)</option>
+                    <option value="fillSample|0|Paid Deep Fill Sample ($80-$150 · 10-15d)">Paid Deep Laser + Fill Sample ($80–$150 USD · 10–15 Days)</option>
+                    <option value="blankStock|0|Blank Ready-Mold Stock (MOQ 50 · 3-7d)">Blank Ready-Mold Stock (MOQ 50 · 3–7d Dispatch)</option>
                   </select>
                 </div>
               </div>
@@ -583,8 +586,8 @@ const breadcrumbSchema = {
                   <strong class="spec-v spec-hi" id="fs-spec-exw">$3.55 / pc (incl. logo)</strong>
                 </div>
                 <div class="spec-cell">
-                  <span class="spec-k">Packaging &amp; Magnet</span>
-                  <strong class="spec-v" id="fs-spec-pack">Bulk Sleeve · N40–N45 Snap</strong>
+                  <span class="spec-k">Packaging &amp; Proof/Sample</span>
+                  <strong class="spec-v" id="fs-spec-pack">Vacuum Pouch · Free 24h Vector Proof</strong>
                 </div>
                 <div class="spec-cell">
                   <span class="spec-k">Logo &amp; Mold Fee</span>
@@ -725,9 +728,8 @@ const breadcrumbSchema = {
     };
 
     var MARKS = {
-      fiberLaser: { label: '50W Fiber Laser', addon: 0.15 },
-      deepFill:   { label: 'Deep Laser + Color', addon: 0.35 },
-      uvPrint:    { label: 'CMYK UV Print', addon: 0.25 }
+      fiberLaser: { label: '50W MOPA Fiber Laser', addon: 0.15 },
+      deepFill:   { label: 'Deep Laser + Enamel Fill', addon: 0.35 }
     };
 
     var skusRaw = document.getElementById('fs-factory-skus-data');
@@ -770,7 +772,7 @@ const breadcrumbSchema = {
     var elBrandTxt = document.getElementById('fs-brand-text');
     var elSubTxt = document.getElementById('fs-sub-text');
     var elPack = document.getElementById('fs-packaging');
-    var elMagnet = document.getElementById('fs-magnet');
+    var elSampleMode = document.getElementById('fs-sample-mode');
     var elUpload = document.getElementById('fs-logo-upload');
     var elClearLogo = document.getElementById('fs-clear-logo-btn');
     var elScale = document.getElementById('fs-logo-scale');
@@ -791,15 +793,15 @@ const breadcrumbSchema = {
       var m = MODELS[currentModel] || MODELS.poker;
       var a = ALLOYS[currentAlloy] || ALLOYS.zinc;
       var mk = MARKS[currentMark] || MARKS.fiberLaser;
-      var packParts = (elPack.value || 'polybag|0|Sleeve').split('|');
-      var magParts = (elMagnet.value || 'n45|0|N45').split('|');
+      var packParts = (elPack.value || 'vacuum|0|Anti-Oxidation Vacuum Pouch (MOQ 50)').split('|');
+      var sampleParts = (elSampleMode ? elSampleMode.value : 'proof|0|Free 24h Digital Vector Proof').split('|');
       var packCost = parseFloat(packParts[1] || '0');
-      var magCost = parseFloat(magParts[1] || '0');
+      var sampleAddon = parseFloat(sampleParts[1] || '0');
 
       var unitGrams = Math.max(14, Math.round(m.zincGrams * a.factor));
       var qtyNum = parseInt(((elQty ? elQty.value : '100') || '100').replace(/[^\d]/g, ''), 10) || 100;
       var volDisc = qtyNum >= 1000 ? 0.84 : qtyNum >= 500 ? 0.90 : qtyNum >= 300 ? 0.95 : qtyNum <= 50 ? 1.15 : 1.00;
-      var unitExw = ((m.baseExw * a.costMul) * volDisc) + mk.addon + packCost + magCost;
+      var unitExw = ((m.baseExw * a.costMul) * volDisc) + mk.addon + packCost + sampleAddon;
 
       var packWeightPerPc = packParts[0] === 'giftBox' ? 45 : packParts[0].indexOf('eva') === 0 ? 22 : 3;
       var grossKg = Math.max(1, Math.ceil(((unitGrams + packWeightPerPc) * qtyNum / 1000) * 1.08));
@@ -811,8 +813,8 @@ const breadcrumbSchema = {
         qtyNum: qtyNum,
         grossKg: grossKg,
         cartons: cartons,
-        packName: packParts[2] || 'Sleeve',
-        magName: magParts[2] || 'N40-N45'
+        packName: packParts[2] || 'Anti-Oxidation Vacuum Pouch',
+        sampleName: sampleParts[2] || 'Free 24h Digital Vector Proof'
       };
     }
 
@@ -846,15 +848,16 @@ const breadcrumbSchema = {
       var artLbl = uploadedLogoDataUrl ? 'Custom Brand Logo' : (elPresetMark.options[elPresetMark.selectedIndex] ? elPresetMark.options[elPresetMark.selectedIndex].text : 'Hex Crest');
 
       return (
-        'Model: ' + m.label + ' (' + m.sizeStr + ', $0 Mold)' +
-        ' | Alloy: ' + a.label +
-        ' | Finish: ' + fin.label +
+        'Scope: Ready-Mold Only ($0 Tooling, No Custom Mold Cutting)' +
+        ' | Model: ' + m.label + ' (' + m.sizeStr + ')' +
+        ' | Catalog Alloy Ref: ' + a.label +
+        ' | Finish Tone: ' + fin.label +
         ' | Logo Tech: ' + mk.label + ' (' + inkStr + ')' +
         ' | Est. Weight: ~' + eco.unitGrams + ' g/pc' +
         ' | Order Gross: ' + eco.qtyNum.toLocaleString() + ' pcs ≈ ' + eco.grossKg + ' kg (' + eco.cartons + ' cartons)' +
         ' | Est. EXW: $' + eco.unitExw + '/pc' +
         ' | Packaging: ' + eco.packName +
-        ' | Magnet: ' + eco.magName +
+        ' | Sample/Proof: ' + eco.sampleName +
         ' | Text: "' + (elBrandTxt.value || '').trim() + '" / "' + (elSubTxt.value || '').trim() + '"' +
         ' | Artwork: ' + artLbl
       );
@@ -964,7 +967,7 @@ const breadcrumbSchema = {
       document.getElementById('fs-spec-unit-weight').textContent = '~' + eco.unitGrams + ' g / pc';
       document.getElementById('fs-spec-order-weight').textContent = eco.qtyNum.toLocaleString() + ' pcs ≈ ' + eco.grossKg + ' kg (' + eco.cartons + ' cartons)';
       document.getElementById('fs-spec-exw').textContent = '$' + eco.unitExw + ' / pc (incl. logo & box)';
-      document.getElementById('fs-spec-pack').textContent = eco.packName + ' · ' + eco.magName;
+      document.getElementById('fs-spec-pack').textContent = eco.packName + ' · ' + eco.sampleName;
       document.getElementById('fs-spec-logo').textContent = '$0 Mold · ' + (uploadedLogoDataUrl ? 'Uploaded Logo' : bText);
 
       updateMatchedSkus();
@@ -1030,7 +1033,7 @@ const breadcrumbSchema = {
       });
     }
 
-    [elPack, elMagnet, elPresetMark, elQty].forEach(function (el) {
+    [elPack, elSampleMode, elPresetMark, elQty].forEach(function (el) {
       if (el) el.addEventListener('change', function () { renderStudio(true); });
     });
     [elBrandTxt, elSubTxt, elPms].forEach(function (el) {
@@ -1345,6 +1348,17 @@ const breadcrumbSchema = {
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
   }
   .studio-card { margin-bottom: 1.25rem; }
+  .ready-mold-notice {
+    padding: 0.65rem 0.85rem;
+    border-radius: 9px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    color: #0f172a;
+    font-size: 0.8rem;
+    line-height: 1.42;
+    margin-bottom: 0.95rem;
+  }
+  .ready-mold-notice strong { color: #0369a1; }
   .step-pane { display: none; }
   .step-pane.active { display: block; }
 
@@ -1439,7 +1453,8 @@ const breadcrumbSchema = {
   .sw-pei { background: radial-gradient(circle at 30% 30%, #fde047, #d97706 70%, #78350f); }
   .sw-black { background: radial-gradient(circle at 30% 30%, #475569, #1e293b 65%, #020617); }
 
-  .proc-toggle-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+  .proc-toggle-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+  .proc-field-note { margin: 0.38rem 0 0; font-size: 0.74rem; line-height: 1.42; color: #475569; }
   .proc-btn {
     padding: 0.55rem 0.45rem;
     border: 1px solid #cbd5e1;
