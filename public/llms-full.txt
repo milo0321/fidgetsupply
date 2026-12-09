@@ -45,6 +45,8 @@ FidgetSupply.com operates strictly on a **100% Ready-Mold Light Customization** 
 - All 140 Ready Molds Master Catalog: https://fidgetsupply.com/products
 - 140-SKU Wholesale Price Matrix & Volume Tiers ($0.74–$470.77): https://fidgetsupply.com/wholesale-catalog
 - Interactive Wholesale Cost, Logo & Packaging Margin Calculator: https://fidgetsupply.com/landed-cost-calculator
+- Photorealistic Custom Metal Fidget Logo Studio ($0 Mold Poker Slider, Haptic Coin, Spinner, Tuning Fork & Ring + 6-Alloy Weight/EXW Engine): https://fidgetsupply.com/custom-fidget-logo-studio
+- True-to-Scale EDC Fidget Size, Thickness & 6-Alloy Weight Chart (Zippo/AirPods/Bank Card/Quarter Lineup & 1:1 Screen Calibrator): https://fidgetsupply.com/fidget-size-weight-chart
 
 #### Open Engineering Dataset (CC-BY-4.0 Citable Source)
 - 2026 Metal EDC Supply Chain & Metallurgy Benchmarks Study: https://fidgetsupply.com/research

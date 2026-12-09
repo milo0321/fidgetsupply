@@ -3,6 +3,7 @@ import { COLLECTIONS } from '../data/collections';
 import LanguagePicker from './LanguagePicker.astro';
 import { getLanguageFromURL, getLocalizedPath, useTranslations } from '../i18n/utils';
 import { getUiElementsCopy } from '../i18n/uiElementsLocalization';
+import { getFidgetToolFooterLabels } from '../i18n/fidgetToolsLocalization';
 import type { SupportedLanguage } from '../i18n/config';
 
 interface Props {
@@ -12,6 +13,7 @@ interface Props {
 const { currentLang = getLanguageFromURL(Astro.url.pathname) } = Astro.props;
 const t = useTranslations(currentLang);
 const ui = getUiElementsCopy(currentLang);
+const toolLabels = getFidgetToolFooterLabels(currentLang);
 const currentYear = new Date().getFullYear();
 const primaryCollections = COLLECTIONS.filter((c) => c.group === 'primary');
 const crossCollections = COLLECTIONS.filter((c) => c.group === 'cross');
@@ -192,6 +194,8 @@ const crossCollections = COLLECTIONS.filter((c) => c.group === 'cross');
         <li><a href={getLocalizedPath('/wholesale-catalog', currentLang)}>{ui.footerPriceMatrix}</a></li>
         <li><a href={getLocalizedPath('/sample-kit', currentLang)}>{ui.footerSampleKit}</a></li>
         <li><a href={getLocalizedPath('/landed-cost-calculator', currentLang)}>{ui.footerCostCalc}</a></li>
+        <li><a href={getLocalizedPath('/custom-fidget-logo-studio', currentLang)}>{toolLabels.logoStudio}</a></li>
+        <li><a href={getLocalizedPath('/fidget-size-weight-chart', currentLang)}>{toolLabels.sizeChart}</a></li>
       </ul>
     </div>
   </div>

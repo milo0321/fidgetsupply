@@ -1,0 +1,1600 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
+import { getLanguageFromURL, getLocalizedPath, useTranslations } from '../../i18n/utils';
+import { getLogoStudioCopy } from '../../i18n/fidgetToolsLocalization';
+
+const currentLang = getLanguageFromURL(Astro.url);
+const t = useTranslations(currentLang);
+const ls = getLogoStudioCopy(currentLang);
+
+const pageUrl = `https://fidgetsupply.com${getLocalizedPath('/custom-fidget-logo-studio', currentLang)}`;
+const homeUrl = `https://fidgetsupply.com${getLocalizedPath('/', currentLang)}`;
+const catalogUrl = `https://fidgetsupply.com${getLocalizedPath('/wholesale-catalog', currentLang)}`;
+
+const FACTORY_SKUS = [
+  {
+    key: 'poker',
+    sku: 'FS-001',
+    slug: 'poker-king-magnetic-slider',
+    href: getLocalizedPath('/products/poker-king-magnetic-slider', currentLang),
+    img: '/images/products/poker-king-magnetic-slider.webp',
+    title: 'Poker King Magnetic Slider (FS-001)',
+    tag: '$3.92+ · 51×38×8.5mm · $0 Mold'
+  },
+  {
+    key: 'coin',
+    sku: 'FS-013',
+    slug: '304ss-12-magnet-haptic-fidget-coin',
+    href: getLocalizedPath('/products/304ss-12-magnet-haptic-fidget-coin', currentLang),
+    img: '/images/products/304ss-12-magnet-haptic-fidget-coin.webp',
+    title: '304SS 12-Magnet Haptic Coin (FS-013)',
+    tag: '38.3×10.4mm · 72g · 304SS'
+  },
+  {
+    key: 'tuningFork',
+    sku: 'FS-150',
+    slug: 'compact-20-magnet-acoustic-tuning-fork-slider',
+    href: getLocalizedPath('/products/compact-20-magnet-acoustic-tuning-fork-slider', currentLang),
+    img: '/images/products/compact-20-magnet-acoustic-tuning-fork-slider.webp',
+    title: '20-Magnet Tuning Fork Slider (FS-150)',
+    tag: '45×30×17mm · 74g · Acoustic Ding'
+  },
+  {
+    key: 'ring',
+    sku: 'FS-014',
+    slug: 'machinist-tri-metal-magnetic-spinner-ring',
+    href: getLocalizedPath('/products/machinist-tri-metal-magnetic-spinner-ring', currentLang),
+    img: '/images/products/machinist-tri-metal-magnetic-spinner-ring.webp',
+    title: 'Tri-Metal Spinner Ring (FS-014)',
+    tag: '33.8×14mm · 30g · $0 Mold'
+  },
+  {
+    key: 'spinner',
+    sku: 'FS-074',
+    slug: '6-ball-orbit-rainbow-aluminum-spinner',
+    href: getLocalizedPath('/products/6-ball-orbit-rainbow-aluminum-spinner', currentLang),
+    img: '/images/products/6-ball-orbit-rainbow-aluminum-spinner.webp',
+    title: '6-Ball Aluminum Spinner (FS-074)',
+    tag: '54×15.9mm · 55g · 6063 Alu'
+  },
+  {
+    key: 'carbonZr',
+    sku: 'FS-038',
+    slug: 'carbon-fiber-brass-16-magnet-slider',
+    href: getLocalizedPath('/products/carbon-fiber-brass-16-magnet-slider', currentLang),
+    img: '/images/products/carbon-fiber-brass-16-magnet-slider.webp',
+    title: 'Carbon & Brass Featherweight (FS-038)',
+    tag: '54×31×12mm · 28g · 3K Carbon'
+  },
+  {
+    key: 'ss304',
+    sku: 'FS-075',
+    slug: '304ss-akq-triple-layer-24-magnet-slider',
+    href: getLocalizedPath('/products/304ss-akq-triple-layer-24-magnet-slider', currentLang),
+    img: '/images/products/304ss-akq-triple-layer-24-magnet-slider.webp',
+    title: '304SS Triple-Layer 24-Magnet (FS-075)',
+    tag: '40×31.2mm · 106g · CNC Steel'
+  },
+  {
+    key: 'zinc',
+    sku: 'FS-024',
+    slug: 'royal-king-queen-poker-magnetic-slider',
+    href: getLocalizedPath('/products/royal-king-queen-poker-magnetic-slider', currentLang),
+    img: '/images/products/royal-king-queen-poker-magnetic-slider.webp',
+    title: 'Royal Poker Magnetic Slider (FS-024)',
+    tag: '$3.40+ · 45×33.6×8.5mm · 72g'
+  }
+];
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: ls.appName,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'All',
+  url: pageUrl,
+  description: ls.appDesc,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: ls.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer }
+  }))
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t('breadcrumb.home'), item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: t('nav.allCatalog'), item: catalogUrl },
+    { '@type': 'ListItem', position: 3, name: ls.breadcrumb, item: pageUrl }
+  ]
+};
+---
+
+<Layout
+  title={ls.metaTitle}
+  description={ls.metaDesc}
+  ogImage="/images/factory/fuzhou-metal-edc-fidget-factory-supply-hub.webp"
+  activePage="wholesale-catalog"
+  jsonLd={[appSchema, faqSchema, breadcrumbSchema]}
+>
+  <section class="grand-hero">
+    <div class="container grand-hero-grid">
+      <div class="grand-hero-info">
+        <nav class="hero-breadcrumb" aria-label={t('breadcrumb.home')}>
+          <a href={getLocalizedPath('/', currentLang)}>{t('breadcrumb.home')}</a>
+          <span class="bc-sep">/</span>
+          <a href={getLocalizedPath('/wholesale-catalog', currentLang)}>{t('nav.allCatalog')}</a>
+          <span class="bc-sep">/</span>
+          <span class="bc-current">{ls.breadcrumb}</span>
+        </nav>
+
+        <div class="hero-badges-row">
+          <span class="badge badge-gold">{ls.badge1}</span>
+          <span class="badge badge-emerald">{ls.badge2}</span>
+        </div>
+
+        <h1 class="grand-hero-title">{ls.heroTitle}</h1>
+        <p class="grand-hero-lead">{ls.metaDesc}</p>
+
+        <div class="hero-glass-grid">
+          <div class="glass-kpi-card">
+            <span class="glass-kpi-label">Ready Molds</span>
+            <strong class="glass-kpi-val">5 + 140 Catalog</strong>
+          </div>
+          <div class="glass-kpi-card">
+            <span class="glass-kpi-label">Mold Setup Fee</span>
+            <strong class="glass-kpi-val">$0 Ready Mold</strong>
+          </div>
+          <div class="glass-kpi-card">
+            <span class="glass-kpi-label">Logo Marking</span>
+            <strong class="glass-kpi-val">50W Laser + UV</strong>
+          </div>
+          <div class="glass-kpi-card">
+            <span class="glass-kpi-label">Logo OEM MOQ</span>
+            <strong class="glass-kpi-val">100 pcs</strong>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#fs-logo-studio" class="btn btn-accent btn-hero">{ls.ctaStart} ↓</a>
+          <a href={getLocalizedPath('/custom-branding', currentLang)} class="btn btn-secondary-dark btn-hero">
+            {ls.ctaCatalog}
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-showcase-card">
+        <div class="hero-showcase-top">
+          <span class="sku-pill">50W Fiber Laser &amp; CNC Line</span>
+          <span class="hero-showcase-price">$0 Mold · 100 pcs OEM</span>
+        </div>
+        <div class="hero-showcase-img-wrap">
+          <img
+            src="/images/factory/fuzhou-metal-edc-fidget-factory-supply-hub.webp"
+            alt="Fuzhou CNC metal fidget manufacturing and 50W laser engraving workshop"
+            width="800"
+            height="600"
+            loading="eager"
+          />
+        </div>
+        <div class="hero-showcase-meta">
+          <span>6 EDC Alloys</span>
+          <span>Live Weight &amp; EXW</span>
+          <span>24h Factory Vector Proof</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <GeoDirectAnswer title={ls.geoTitle} answer={ls.geoAnswer} />
+
+    <section id="fs-logo-studio" class="section">
+      <div class="section-header-center">
+        <span class="badge">{ls.toolBadge}</span>
+        <h2 class="section-title">{ls.toolTitle}</h2>
+        <p class="section-subtitle">{ls.toolSub}</p>
+      </div>
+
+      <div class="studio-grid">
+        <!-- LEFT: 4-STEP CONFIGURATOR + 1-CLICK RFQ -->
+        <div class="studio-left-col">
+          <div class="studio-tabs" role="tablist" aria-label="EDC Studio Steps">
+            <button type="button" class="studio-tab active" data-step="1">1. Model &amp; Alloy</button>
+            <button type="button" class="studio-tab" data-step="2">2. Finish &amp; Text</button>
+            <button type="button" class="studio-tab" data-step="3">3. Box &amp; Magnet</button>
+            <button type="button" class="studio-tab" data-step="4">4. Logo &amp; Quote</button>
+          </div>
+
+          <div class="studio-card">
+            <!-- STEP 1: MODEL & BASE ALLOY -->
+            <div class="step-pane active" data-pane="1">
+              <div class="calc-field">
+                <label>Ready-Mold Product Base ($0 Setup Fee)</label>
+                <div class="model-grid" id="fs-model-group">
+                  <button type="button" class="model-btn active" data-model="poker">
+                    <strong>Poker Slider</strong>
+                    <span>45×33.6 mm</span>
+                  </button>
+                  <button type="button" class="model-btn" data-model="coin">
+                    <strong>Haptic Coin</strong>
+                    <span>Ø 38.3 mm</span>
+                  </button>
+                  <button type="button" class="model-btn" data-model="spinner">
+                    <strong>Tri-Spinner</strong>
+                    <span>Ø 54.0 mm</span>
+                  </button>
+                  <button type="button" class="model-btn" data-model="tuningFork">
+                    <strong>Tuning Fork</strong>
+                    <span>45×30 mm</span>
+                  </button>
+                  <button type="button" class="model-btn" data-model="ring">
+                    <strong>Spinner Ring</strong>
+                    <span>Ø 33.8 mm</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="calc-field">
+                <label>Base Material / EDC Alloy Selection</label>
+                <div class="alloy-grid" id="fs-alloy-group">
+                  <button type="button" class="alloy-btn active" data-alloy="zinc">
+                    <strong>Zamak-3 Zinc Alloy</strong>
+                    <span>6.6 g/cm³ · Cost-Effective Die-Cast</span>
+                  </button>
+                  <button type="button" class="alloy-btn" data-alloy="aluminum">
+                    <strong>6063 Anodized Aluminum</strong>
+                    <span>2.7 g/cm³ · Lightweight Crisp Tactile</span>
+                  </button>
+                  <button type="button" class="alloy-btn" data-alloy="ss304">
+                    <strong>304 / 316 Stainless Steel</strong>
+                    <span>7.93 g/cm³ · Precision CNC Heavyweight</span>
+                  </button>
+                  <button type="button" class="alloy-btn" data-alloy="brass">
+                    <strong>C36000 Solid Brass</strong>
+                    <span>8.5 g/cm³ · Warm Acoustic &amp; Patina</span>
+                  </button>
+                  <button type="button" class="alloy-btn" data-alloy="pei">
+                    <strong>Amber PEI (Ultem 1000)</strong>
+                    <span>1.27 g/cm³ · Ultra-Light Aviation Polymer</span>
+                  </button>
+                  <button type="button" class="alloy-btn" data-alloy="carbonZr">
+                    <strong>Carbon Inlay / Zr702</strong>
+                    <span>Lightweight Frame · Collector Grade</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="live-weight-banner" aria-live="polite">
+                <span class="weight-banner-dot" aria-hidden="true"></span>
+                <span>
+                  Est. Unit Weight: <strong id="fs-step1-weight">~72 g / pc</strong>
+                  · Est. EXW (100+): <strong id="fs-step1-price">$3.55 / pc</strong>
+                  · <span id="fs-step1-mold">$0 Mold Fee</span>
+                </span>
+              </div>
+
+              <div class="step-nav-row">
+                <button type="button" class="btn btn-primary step-next-btn" data-goto="2">Next: Finish &amp; Text →</button>
+              </div>
+            </div>
+
+            <!-- STEP 2: SURFACE FINISH & LOGO PROCESS -->
+            <div class="step-pane" data-pane="2">
+              <div class="calc-field">
+                <label>Surface Plating / CNC Coating</label>
+                <div class="plating-swatch-grid" id="fs-finish-group">
+                  <button type="button" class="plating-swatch-btn active" data-finish="brushedSilver">
+                    <span class="swatch-metal-dot sw-silver"></span>
+                    <span>Brushed Silver</span>
+                  </button>
+                  <button type="button" class="plating-swatch-btn" data-finish="stonewash">
+                    <span class="swatch-metal-dot sw-stone"></span>
+                    <span>Stonewash Gray</span>
+                  </button>
+                  <button type="button" class="plating-swatch-btn" data-finish="gunmetal">
+                    <span class="swatch-metal-dot sw-gunmetal"></span>
+                    <span>PVD Gunmetal</span>
+                  </button>
+                  <button type="button" class="plating-swatch-btn" data-finish="brassGold">
+                    <span class="swatch-metal-dot sw-brass"></span>
+                    <span>Satin Brass / Gold</span>
+                  </button>
+                  <button type="button" class="plating-swatch-btn" data-finish="amberPei">
+                    <span class="swatch-metal-dot sw-pei"></span>
+                    <span>Amber Ultem</span>
+                  </button>
+                  <button type="button" class="plating-swatch-btn" data-finish="stealthBlack">
+                    <span class="swatch-metal-dot sw-black"></span>
+                    <span>Anodized Black</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="calc-field">
+                <label>Logo Marking Process</label>
+                <div class="proc-toggle-group" id="fs-mark-group">
+                  <button type="button" class="proc-btn active" data-mark="fiberLaser">50W Laser (+$0.15)</button>
+                  <button type="button" class="proc-btn" data-mark="deepFill">Deep + Color (+$0.35)</button>
+                  <button type="button" class="proc-btn" data-mark="uvPrint">CMYK UV Print (+$0.25)</button>
+                </div>
+              </div>
+
+              <div class="calc-field is-disabled" id="fs-fill-palette-field">
+                <div class="swatch-header-row">
+                  <label>Enamel / UV Ink Color &amp; Optional Pantone PMS</label>
+                  <span class="selected-color-label" id="fs-ink-label">Cobalt Blue (#0284C7)</span>
+                </div>
+                <div class="enamel-swatch-row">
+                  <button type="button" class="enamel-dot-btn active" data-hex="#0284c7" data-name="Cobalt Blue" style="background:#0284c7;"></button>
+                  <button type="button" class="enamel-dot-btn" data-hex="#0f172a" data-name="Jet Black" style="background:#0f172a;"></button>
+                  <button type="button" class="enamel-dot-btn" data-hex="#dc2626" data-name="Racing Red" style="background:#dc2626;"></button>
+                  <button type="button" class="enamel-dot-btn" data-hex="#059669" data-name="Emerald" style="background:#059669;"></button>
+                  <button type="button" class="enamel-dot-btn" data-hex="#d97706" data-name="Safety Amber" style="background:#d97706;"></button>
+                  <button type="button" class="enamel-dot-btn" data-hex="#f8fafc" data-name="Crisp White" style="background:#f8fafc;"></button>
+                  <label class="custom-color-chip" title="Custom HEX Color">
+                    <input type="color" id="fs-ink-custom" value="#0284c7" />
+                    <span>Custom</span>
+                  </label>
+                  <input type="text" id="fs-pantone" class="pms-input" maxlength="18" placeholder="PMS (e.g. 286 C)" />
+                </div>
+              </div>
+
+              <div class="two-col-fields">
+                <div class="calc-field">
+                  <label for="fs-brand-text">Engraved Brand / Wordmark</label>
+                  <input type="text" id="fs-brand-text" maxlength="18" value="APEX EDC" />
+                </div>
+                <div class="calc-field">
+                  <label for="fs-sub-text">Edition / Serial Line</label>
+                  <input type="text" id="fs-sub-text" maxlength="20" value="SERIES 01 · N52" />
+                </div>
+              </div>
+
+              <div class="step-nav-row">
+                <button type="button" class="btn btn-outline step-next-btn" data-goto="1">← Back</button>
+                <button type="button" class="btn btn-primary step-next-btn" data-goto="3">Next: Box &amp; Magnet →</button>
+              </div>
+            </div>
+
+            <!-- STEP 3: PACKAGING & MAGNET SPEC -->
+            <div class="step-pane" data-pane="3">
+              <div class="two-col-fields">
+                <div class="calc-field">
+                  <label for="fs-packaging">Wholesale Packaging Option</label>
+                  <select id="fs-packaging">
+                    <option value="polybag|0|Bulk Sleeve / Polybag" selected>Individual Sleeve / Polybag (+$0.00)</option>
+                    <option value="evaPlain|0.65|Black Zipper EVA Case">Black Zipper EVA Case (+$0.65/pc)</option>
+                    <option value="evaLogo|1.10|Custom Embossed Logo EVA Case">Custom Embossed Logo EVA Case (+$1.10/pc)</option>
+                    <option value="giftBox|1.35|Magnetic Foam-Inlay Gift Box">Magnetic Foam-Inlay Gift Box (+$1.35/pc)</option>
+                  </select>
+                </div>
+                <div class="calc-field">
+                  <label for="fs-magnet">Magnet / Acoustic Tuning</label>
+                  <select id="fs-magnet">
+                    <option value="n45|0|Balanced N40-N45 Crisp Snap" selected>Balanced N40–N45 Tactile (+$0.00)</option>
+                    <option value="n52|0.25|High-Gauss N52 Heavy Click">High-Gauss N52 Crisp Snap (+$0.25/pc)</option>
+                    <option value="ptfe|0.20|Office-Quiet PTFE Low-dB Dampened">Office-Quiet PTFE Low-dB (+$0.20/pc)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="step-nav-row">
+                <button type="button" class="btn btn-outline step-next-btn" data-goto="2">← Back</button>
+                <button type="button" class="btn btn-primary step-next-btn" data-goto="4">Next: Logo &amp; Quote →</button>
+              </div>
+            </div>
+
+            <!-- STEP 4: LOGO UPLOAD & PRESET GEOMETRIC MARKS -->
+            <div class="step-pane" data-pane="4">
+              <div class="calc-field">
+                <label for="fs-logo-upload">Upload Brand Logo (PNG, SVG, JPG, WEBP)</label>
+                <div class="upload-dropzone-wrap">
+                  <label for="fs-logo-upload" class="upload-dropzone">
+                    <input type="file" id="fs-logo-upload" class="sr-only-file" accept="image/png,image/svg+xml,image/jpeg,image/webp" />
+                    <span class="upload-icon-pill" aria-hidden="true">↑</span>
+                    <span class="upload-copy">
+                      <strong>Click to upload brand artwork</strong>
+                      <span id="fs-file-name">Transparent PNG or SVG works best · Previewed locally</span>
+                    </span>
+                  </label>
+                  <button type="button" id="fs-clear-logo-btn" class="btn-clear-logo" hidden>Remove Logo</button>
+                </div>
+              </div>
+
+              <div class="two-col-fields">
+                <div class="calc-field">
+                  <label for="fs-logo-scale">Logo Scale (<span id="fs-scale-val">82</span>%)</label>
+                  <div class="range-control-box">
+                    <input type="range" id="fs-logo-scale" min="40" max="125" value="82" />
+                    <span class="range-val-badge" id="fs-scale-badge">82%</span>
+                  </div>
+                </div>
+                <div class="calc-field">
+                  <label for="fs-preset-mark">Or Pick Laser Emblem Mark</label>
+                  <select id="fs-preset-mark">
+                    <option value="hexCrest" selected>Geometric Hex Crest</option>
+                    <option value="compass">EDC Compass Rose</option>
+                    <option value="bolt">Precision Tech Mark</option>
+                    <option value="none">Text Only (No Icon)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="step-nav-row">
+                <button type="button" class="btn btn-outline step-next-btn" data-goto="3">← Back</button>
+                <button type="button" id="fs-goto-rfq-btn" class="btn btn-primary">Continue to 24h RFQ ↓</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1-CLICK RFQ SUBMISSION BOX -->
+          <form id="fs-rfq-form" class="studio-rfq-card" novalidate>
+            <div class="rfq-head">
+              <h3>Submit This Mockup for 24h Factory Laser Proof &amp; EXW Quote</h3>
+              <p>Your rendered PNG mockup, selected ready-mold SKU, alloy density weight &amp; EXW estimate attach automatically.</p>
+            </div>
+
+            <div class="two-col-fields">
+              <div class="calc-field">
+                <label for="fs-qty">Estimated Order Quantity *</label>
+                <select id="fs-qty" required>
+                  <option value="50 pcs (Stock Sample)">50 pcs (Stock / Sample Tier)</option>
+                  <option value="100 pcs (Logo MOQ)" selected>100 pcs (Custom Logo MOQ)</option>
+                  <option value="300 pcs">300 pcs</option>
+                  <option value="500 pcs">500 pcs (Volume Tier)</option>
+                  <option value="1,000+ pcs">1,000+ pcs (Distribution Rate)</option>
+                </select>
+              </div>
+              <div class="calc-field">
+                <label for="fs-email">Work Email *</label>
+                <input type="email" id="fs-email" name="workEmail" placeholder="sourcing@yourbrand.com" required />
+              </div>
+            </div>
+
+            <div class="two-col-fields">
+              <div class="calc-field">
+                <label for="fs-name">Your Name / Brand</label>
+                <input type="text" id="fs-name" name="fullName" placeholder="e.g. Jordan Kim · Apex Merch" />
+              </div>
+              <div class="calc-field">
+                <label for="fs-notes">Target Launch Date or WhatsApp (Optional)</label>
+                <input type="text" id="fs-notes" name="notes" placeholder="Amazon FBA DDP / Gift delivery date" />
+              </div>
+            </div>
+
+            <input type="text" name="rx_bot_trap_hp9" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true" />
+            <div id="fs-turnstile-holder" style="margin-bottom: 0.75rem;"></div>
+
+            <button type="submit" id="fs-submit-btn" class="btn btn-primary btn-rfq-submit">
+              Submit Mockup &amp; Request 24h Quote →
+            </button>
+            <div id="fs-rfq-status" class="rfq-status" hidden></div>
+          </form>
+        </div>
+
+        <!-- RIGHT: PHOTOREALISTIC EDC STUDIO PREVIEW + 8-CELL SPEC SHEET + REAL SKUS -->
+        <div class="studio-right-col">
+          <div class="canvas-card">
+            <div class="stage-topbar">
+              <span class="stage-mode-pill">Photorealistic EDC Metal Stage</span>
+              <span class="stage-weight-pill" id="fs-stage-weight-pill">~72 g/pc · $3.55 EXW</span>
+            </div>
+
+            <div class="edc-stage">
+              <div class="studio-canvas-box" id="fs-canvas-box">
+                <img
+                  id="fs-blank-photo"
+                  src="/images/studio/blank-edc-poker-magnetic-slider-silver.webp"
+                  alt="Photorealistic blank brushed silver EDC fidget preview"
+                  width="429"
+                  height="640"
+                  loading="eager"
+                />
+                <svg id="fs-overlay-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 429 640" aria-hidden="true">
+                  <defs>
+                    <clipPath id="fsLogoClip">
+                      <rect id="fs-clip-rect" x="95" y="130" width="239" height="380" rx="16" />
+                    </clipPath>
+                    <path id="fsRingTopArc" d="M 162,200 A 138,138 0 1,1 438,200" />
+                    <path id="fsRingBotArc" d="M 162,200 A 138,138 0 0,0 438,200" />
+                  </defs>
+
+                  <g clip-path="url(#fsLogoClip)">
+                    <!-- Clean Geometric Engraved Marks -->
+                    <g id="fs-preset-mark-group" transform="translate(215,275)" stroke="#1e293b" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
+                      <g id="mark-hexCrest">
+                        <polygon points="0,-48 42,-24 42,24 0,48 -42,24 -42,-24" stroke-width="3.2" />
+                        <polygon points="0,-28 24,-14 24,14 0,28 -24,14 -24,-14" stroke-width="2.2" />
+                        <circle cx="0" cy="0" r="6" stroke-width="2.6" />
+                      </g>
+                      <g id="mark-compass" display="none" style="display:none">
+                        <circle cx="0" cy="0" r="42" stroke-width="2.6" />
+                        <polygon points="0,-46 10,-10 46,0 10,10 0,46 -10,10 -46,0 -10,-10" stroke-width="2.6" />
+                        <circle cx="0" cy="0" r="7" stroke-width="2.4" />
+                      </g>
+                      <g id="mark-bolt" display="none" style="display:none">
+                        <rect x="-38" y="-38" width="76" height="76" rx="14" stroke-width="2.6" />
+                        <polyline points="6,-28 -14,2 4,2 -6,28" stroke-width="3.5" />
+                      </g>
+                    </g>
+
+                    <!-- Uploaded Custom Brand Logo -->
+                    <image id="fs-uploaded-logo-img" href="" x="145" y="195" width="140" height="140" preserveAspectRatio="xMidYMid meet" display="none" style="display:none" />
+                  </g>
+
+                  <!-- Horizontal Brand & Subtext (Slider / Coin / Spinner / Tuning Fork) -->
+                  <g id="fs-flat-text-group" opacity="0.78">
+                    <text id="fs-svg-brand" x="215" y="388" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="900" letter-spacing="2.2" fill="#1e293b">APEX EDC</text>
+                    <text id="fs-svg-sub" x="215" y="420" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="#334155">SERIES 01 · N52</text>
+                  </g>
+
+                  <!-- Curved Ring Text (shown only on Magnetic Ring) -->
+                  <g id="fs-ring-text-group" display="none" style="display:none" opacity="0.78">
+                    <text font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900" letter-spacing="2.5" fill="#1e293b" dominant-baseline="central">
+                      <textPath id="fs-ring-svg-brand" href="#fsRingTopArc" startOffset="50%" text-anchor="middle">APEX EDC</textPath>
+                    </text>
+                    <text font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="1.8" fill="#334155" dominant-baseline="central">
+                      <textPath id="fs-ring-svg-sub" href="#fsRingBotArc" startOffset="50%" text-anchor="middle">SERIES 01 · N52</textPath>
+                    </text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="edc-stage-caption" id="fs-stage-caption">
+                Poker Magnetic Slider · 45 × 33.6 × 8.5 mm · Zamak-3 Zinc · ~72 g
+              </div>
+            </div>
+
+            <!-- 8-CELL SPEC & WEIGHT BREAKDOWN -->
+            <div class="spec-sheet-card" aria-live="polite">
+              <div class="spec-sheet-grid">
+                <div class="spec-cell">
+                  <span class="spec-k">Ready Mold &amp; Size</span>
+                  <strong class="spec-v" id="fs-spec-model">Poker Slider · 45×33.6×8.5 mm</strong>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Base Material</span>
+                  <strong class="spec-v" id="fs-spec-alloy">Zamak-3 Zinc Alloy (6.6 g/cm³)</strong>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Finish &amp; Marking</span>
+                  <strong class="spec-v" id="fs-spec-finish">Brushed Silver · 50W Laser</strong>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Est. Unit Weight</span>
+                  <strong class="spec-v spec-hi" id="fs-spec-unit-weight">~72 g / pc</strong>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Est. Order Weight</span>
+                  <strong class="spec-v spec-hi" id="fs-spec-order-weight">100 pcs ≈ 9 kg (1 carton)</strong>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Est. Unit EXW</span>
+                  <strong class="spec-v spec-hi" id="fs-spec-exw">$3.55 / pc (incl. logo)</strong>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Packaging &amp; Magnet</span>
+                  <strong class="spec-v" id="fs-spec-pack">Bulk Sleeve · N40–N45 Snap</strong>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Logo &amp; Mold Fee</span>
+                  <strong class="spec-v" id="fs-spec-logo">$0 Mold · APEX EDC</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="canvas-actions">
+              <button type="button" id="fs-download-png-btn" class="btn btn-outline">Download PNG Mockup</button>
+              <button type="button" id="fs-copy-spec-btn" class="btn calc-copy-btn">Copy Spec Summary</button>
+            </div>
+
+            <!-- REAL FACTORY MOLD SKUS MATCHING SELECTION -->
+            <div class="factory-ref-box">
+              <div class="factory-ref-head">
+                <span>Ready-to-Ship Fuzhou Factory Molds ($0 Tooling)</span>
+                <a href={getLocalizedPath('/products', currentLang)}>All 140 Molds →</a>
+              </div>
+              <div class="factory-ref-grid" id="fs-factory-ref-grid">
+                {FACTORY_SKUS.slice(0, 3).map((s) => (
+                  <a href={s.href} class="factory-ref-card">
+                    <img src={s.img} alt={s.title} width="160" height="120" loading="lazy" />
+                    <div class="factory-ref-meta">
+                      <strong>{s.title}</strong>
+                      <span>{s.tag}</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div class="gen-cross-links">
+              <a href={getLocalizedPath('/fidget-size-weight-chart', currentLang)}>Compare Size &amp; Alloy Weights →</a>
+              <span aria-hidden="true">·</span>
+              <a href={getLocalizedPath('/landed-cost-calculator', currentLang)}>Landed Margin Calculator →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header-center">
+        <span class="badge">OEM Logo FAQ</span>
+        <h2 class="section-title">{ls.faqTitle}</h2>
+      </div>
+      <div class="faq-list">
+        {ls.faqs.map((faq, idx) => (
+          <div class:list={['accordion-item', { active: idx === 0 }]}>
+            <button type="button" class="accordion-header">
+              <span>{faq.question}</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>{faq.answer}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script id="fs-factory-skus-data" type="application/json" set:html={JSON.stringify(FACTORY_SKUS)} />
+
+<script is:inline>
+  (function () {
+    var MODELS = {
+      poker: {
+        label: 'Poker Magnetic Slider',
+        sizeStr: '45 × 33.6 × 8.5 mm',
+        img: '/images/studio/blank-edc-poker-magnetic-slider-silver.webp',
+        vw: 429, vh: 640,
+        cx: 215, cy: 268, brandY: 392, subY: 426,
+        clip: { x: 75, y: 80, w: 279, h: 480 },
+        logoMax: 165, markScale: 1.0,
+        zincGrams: 72, baseExw: 3.40, isRing: false
+      },
+      coin: {
+        label: 'Haptic Fidget Coin',
+        sizeStr: 'Ø 38.3 × 10.4 mm',
+        img: '/images/studio/blank-edc-haptic-fidget-coin-silver.webp',
+        vw: 600, vh: 600,
+        cx: 300, cy: 255, brandY: 382, subY: 418,
+        clip: { x: 130, y: 130, w: 340, h: 340 },
+        logoMax: 185, markScale: 1.22,
+        zincGrams: 62, baseExw: 3.66, isRing: false
+      },
+      spinner: {
+        label: 'Tri-Arm Metal Spinner',
+        sizeStr: 'Ø 54.0 × 15.8 mm',
+        img: '/images/studio/blank-edc-metal-fidget-spinner-silver.webp',
+        vw: 640, vh: 620,
+        cx: 320, cy: 296, brandY: 368, subY: 392,
+        clip: { x: 205, y: 205, w: 230, h: 230 },
+        logoMax: 120, markScale: 0.78,
+        zincGrams: 84, baseExw: 4.97, isRing: false
+      },
+      tuningFork: {
+        label: 'Tuning Fork Slider',
+        sizeStr: '45 × 30 × 17.0 mm',
+        img: '/images/studio/blank-edc-tuning-fork-slider-silver.webp',
+        vw: 433, vh: 640,
+        cx: 216, cy: 252, brandY: 388, subY: 420,
+        clip: { x: 112, y: 78, w: 208, h: 484 },
+        logoMax: 135, markScale: 0.88,
+        zincGrams: 74, baseExw: 12.55, isRing: false
+      },
+      ring: {
+        label: 'Knurled Spinner Ring',
+        sizeStr: 'Ø 33.8 × 14.0 mm',
+        img: '/images/studio/blank-edc-magnetic-spinner-ring-silver.webp',
+        vw: 600, vh: 600,
+        cx: 300, cy: 300, brandY: 165, subY: 435,
+        clip: { x: 0, y: 0, w: 600, h: 600 },
+        logoMax: 90, markScale: 0.6,
+        zincGrams: 46, baseExw: 7.85, isRing: true
+      }
+    };
+
+    var ALLOYS = {
+      zinc:     { label: 'Zamak-3 Zinc Alloy (6.6 g/cm³)', short: 'Zinc Alloy', factor: 1.00, costMul: 1.00 },
+      aluminum: { label: '6063 Aluminum (2.7 g/cm³)', short: '6063 Aluminum', factor: 0.43, costMul: 1.45 },
+      ss304:    { label: '304 Stainless Steel (7.93 g/cm³)', short: '304SS CNC', factor: 1.19, costMul: 1.95 },
+      brass:    { label: 'C36000 Solid Brass (8.5 g/cm³)', short: 'Solid Brass', factor: 1.28, costMul: 2.15 },
+      pei:      { label: 'Amber PEI Ultem (1.27 g/cm³)', short: 'PEI Ultem', factor: 0.24, costMul: 1.65 },
+      carbonZr: { label: '3K Carbon / Zr702 Hybrid', short: 'Carbon / Zr702', factor: 0.42, costMul: 2.60 }
+    };
+
+    var FINISHES = {
+      brushedSilver: { label: 'Brushed Silver', filter: 'saturate(0.06) brightness(1.03) contrast(1.08)', markColor: '#1e293b' },
+      stonewash:     { label: 'Stonewash Gray', filter: 'saturate(0.04) brightness(0.86) contrast(1.25)', markColor: '#0f172a' },
+      gunmetal:      { label: 'PVD Gunmetal',   filter: 'grayscale(1) brightness(0.55) contrast(1.38)',   markColor: '#e2e8f0' },
+      brassGold:     { label: 'Satin Brass',    filter: 'sepia(1) saturate(2.45) hue-rotate(4deg) brightness(0.95) contrast(1.12)', markColor: '#2e1604' },
+      amberPei:      { label: 'Amber Ultem',    filter: 'sepia(1) saturate(3.6) hue-rotate(348deg) brightness(0.98) contrast(1.08)', markColor: '#451a03' },
+      stealthBlack:  { label: 'Anodized Black', filter: 'grayscale(1) brightness(0.36) contrast(1.48)',   markColor: '#f8fafc' }
+    };
+
+    var MARKS = {
+      fiberLaser: { label: '50W Fiber Laser', addon: 0.15 },
+      deepFill:   { label: 'Deep Laser + Color', addon: 0.35 },
+      uvPrint:    { label: 'CMYK UV Print', addon: 0.25 }
+    };
+
+    var skusRaw = document.getElementById('fs-factory-skus-data');
+    var FACTORY_SKUS = [];
+    try { FACTORY_SKUS = JSON.parse(skusRaw ? skusRaw.textContent : '[]'); } catch (e) {}
+
+    var currentModel = 'poker';
+    var currentAlloy = 'zinc';
+    var currentFinish = 'brushedSilver';
+    var currentMark = 'fiberLaser';
+    var currentInkHex = '#0284c7';
+    var currentInkName = 'Cobalt Blue';
+    var uploadedLogoDataUrl = '';
+    var TURNSTILE_KEY = '0x4AAAAAAF1GTaPVmYSNUcHS';
+    var pageEnterTs = Date.now();
+
+    var tabs = document.querySelectorAll('.studio-tab');
+    var panes = document.querySelectorAll('.step-pane');
+    function goStep(stepNum) {
+      tabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-step') === String(stepNum)); });
+      panes.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-pane') === String(stepNum)); });
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { goStep(t.getAttribute('data-step')); });
+    });
+    document.querySelectorAll('.step-next-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { goStep(btn.getAttribute('data-goto')); });
+    });
+
+    function trackTool(eventName, detail, extra) {
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, Object.assign({ tool_name: 'custom_fidget_logo_studio', selection: detail }, extra || {}));
+        }
+      } catch (e) {}
+    }
+
+    var elCustomInk = document.getElementById('fs-ink-custom');
+    var elPms = document.getElementById('fs-pantone');
+    var elBrandTxt = document.getElementById('fs-brand-text');
+    var elSubTxt = document.getElementById('fs-sub-text');
+    var elPack = document.getElementById('fs-packaging');
+    var elMagnet = document.getElementById('fs-magnet');
+    var elUpload = document.getElementById('fs-logo-upload');
+    var elClearLogo = document.getElementById('fs-clear-logo-btn');
+    var elScale = document.getElementById('fs-logo-scale');
+    var elScaleVal = document.getElementById('fs-scale-val');
+    var elScaleBadge = document.getElementById('fs-scale-badge');
+    var elPresetMark = document.getElementById('fs-preset-mark');
+    var elQty = document.getElementById('fs-qty');
+    var elUploadedImg = document.getElementById('fs-uploaded-logo-img');
+
+    function setSvgVisible(el, visible) {
+      if (!el) return;
+      el.removeAttribute('hidden');
+      el.setAttribute('display', visible ? 'inline' : 'none');
+      el.style.display = visible ? '' : 'none';
+    }
+
+    function computeEconomics() {
+      var m = MODELS[currentModel] || MODELS.poker;
+      var a = ALLOYS[currentAlloy] || ALLOYS.zinc;
+      var mk = MARKS[currentMark] || MARKS.fiberLaser;
+      var packParts = (elPack.value || 'polybag|0|Sleeve').split('|');
+      var magParts = (elMagnet.value || 'n45|0|N45').split('|');
+      var packCost = parseFloat(packParts[1] || '0');
+      var magCost = parseFloat(magParts[1] || '0');
+
+      var unitGrams = Math.max(14, Math.round(m.zincGrams * a.factor));
+      var qtyNum = parseInt(((elQty ? elQty.value : '100') || '100').replace(/[^\d]/g, ''), 10) || 100;
+      var volDisc = qtyNum >= 1000 ? 0.84 : qtyNum >= 500 ? 0.90 : qtyNum >= 300 ? 0.95 : qtyNum <= 50 ? 1.15 : 1.00;
+      var unitExw = ((m.baseExw * a.costMul) * volDisc) + mk.addon + packCost + magCost;
+
+      var packWeightPerPc = packParts[0] === 'giftBox' ? 45 : packParts[0].indexOf('eva') === 0 ? 22 : 3;
+      var grossKg = Math.max(1, Math.ceil(((unitGrams + packWeightPerPc) * qtyNum / 1000) * 1.08));
+      var cartons = Math.max(1, Math.ceil(grossKg / 15));
+
+      return {
+        unitGrams: unitGrams,
+        unitExw: unitExw.toFixed(2),
+        qtyNum: qtyNum,
+        grossKg: grossKg,
+        cartons: cartons,
+        packName: packParts[2] || 'Sleeve',
+        magName: magParts[2] || 'N40-N45'
+      };
+    }
+
+    function updateMatchedSkus() {
+      var grid = document.getElementById('fs-factory-ref-grid');
+      if (!grid || !FACTORY_SKUS.length) return;
+      var keys = [currentModel, currentAlloy, 'poker', 'coin', 'tuningFork', 'zinc'];
+      var seen = {};
+      var chosen = [];
+      keys.forEach(function (k) {
+        if (chosen.length >= 3 || seen[k]) return;
+        var hit = FACTORY_SKUS.find(function (s) { return s.key === k; });
+        if (hit) { seen[k] = true; chosen.push(hit); }
+      });
+      grid.innerHTML = chosen.map(function (s) {
+        return '<a href="' + s.href + '" class="factory-ref-card">' +
+          '<img src="' + s.img + '" alt="' + s.title + '" width="160" height="120" loading="lazy" />' +
+          '<div class="factory-ref-meta"><strong>' + s.title + '</strong><span>' + s.tag + '</span></div>' +
+          '</a>';
+      }).join('');
+    }
+
+    function getSpecSummary() {
+      var m = MODELS[currentModel] || MODELS.poker;
+      var a = ALLOYS[currentAlloy] || ALLOYS.zinc;
+      var fin = FINISHES[currentFinish] || FINISHES.brushedSilver;
+      var mk = MARKS[currentMark] || MARKS.fiberLaser;
+      var eco = computeEconomics();
+      var pms = (elPms && elPms.value || '').trim();
+      var inkStr = currentMark === 'fiberLaser' ? 'Etched Contrast' : (currentInkName + (pms ? ' (PMS ' + pms + ')' : ''));
+      var artLbl = uploadedLogoDataUrl ? 'Custom Brand Logo' : (elPresetMark.options[elPresetMark.selectedIndex] ? elPresetMark.options[elPresetMark.selectedIndex].text : 'Hex Crest');
+
+      return (
+        'Model: ' + m.label + ' (' + m.sizeStr + ', $0 Mold)' +
+        ' | Alloy: ' + a.label +
+        ' | Finish: ' + fin.label +
+        ' | Logo Tech: ' + mk.label + ' (' + inkStr + ')' +
+        ' | Est. Weight: ~' + eco.unitGrams + ' g/pc' +
+        ' | Order Gross: ' + eco.qtyNum.toLocaleString() + ' pcs ≈ ' + eco.grossKg + ' kg (' + eco.cartons + ' cartons)' +
+        ' | Est. EXW: $' + eco.unitExw + '/pc' +
+        ' | Packaging: ' + eco.packName +
+        ' | Magnet: ' + eco.magName +
+        ' | Text: "' + (elBrandTxt.value || '').trim() + '" / "' + (elSubTxt.value || '').trim() + '"' +
+        ' | Artwork: ' + artLbl
+      );
+    }
+
+    function renderStudio(emitTrack) {
+      var m = MODELS[currentModel] || MODELS.poker;
+      var a = ALLOYS[currentAlloy] || ALLOYS.zinc;
+      var fin = FINISHES[currentFinish] || FINISHES.brushedSilver;
+      var mk = MARKS[currentMark] || MARKS.fiberLaser;
+      var eco = computeEconomics();
+
+      var blankImg = document.getElementById('fs-blank-photo');
+      if (blankImg) {
+        if (blankImg.getAttribute('src') !== m.img) {
+          blankImg.setAttribute('src', m.img);
+        }
+        blankImg.setAttribute('width', String(m.vw));
+        blankImg.setAttribute('height', String(m.vh));
+        blankImg.style.filter = fin.filter + ' drop-shadow(0 8px 14px rgba(15,23,42,0.22))';
+      }
+
+      var ovSvg = document.getElementById('fs-overlay-svg');
+      if (ovSvg) ovSvg.setAttribute('viewBox', '0 0 ' + m.vw + ' ' + m.vh);
+
+      var clipRect = document.getElementById('fs-clip-rect');
+      if (clipRect) {
+        clipRect.setAttribute('x', String(m.clip.x));
+        clipRect.setAttribute('y', String(m.clip.y));
+        clipRect.setAttribute('width', String(m.clip.w));
+        clipRect.setAttribute('height', String(m.clip.h));
+      }
+
+      var paletteField = document.getElementById('fs-fill-palette-field');
+      if (paletteField) paletteField.classList.toggle('is-disabled', currentMark === 'fiberLaser');
+      var activeInk = currentMark === 'fiberLaser' ? fin.markColor : currentInkHex;
+
+      var flatGroup = document.getElementById('fs-flat-text-group');
+      var ringGroup = document.getElementById('fs-ring-text-group');
+      var presetGroup = document.getElementById('fs-preset-mark-group');
+      var bText = (elBrandTxt.value || 'APEX EDC').toUpperCase();
+      var sText = (elSubTxt.value || '').toUpperCase();
+
+      if (m.isRing) {
+        setSvgVisible(flatGroup, false);
+        setSvgVisible(ringGroup, true);
+        setSvgVisible(presetGroup, false);
+        setSvgVisible(elUploadedImg, false);
+        var rTop = document.getElementById('fs-ring-svg-brand');
+        var rBot = document.getElementById('fs-ring-svg-sub');
+        if (rTop) { rTop.textContent = bText; rTop.parentElement.setAttribute('fill', activeInk); }
+        if (rBot) { rBot.textContent = sText; rBot.parentElement.setAttribute('fill', activeInk); }
+      } else {
+        setSvgVisible(flatGroup, true);
+        setSvgVisible(ringGroup, false);
+        var svgBrand = document.getElementById('fs-svg-brand');
+        var svgSub = document.getElementById('fs-svg-sub');
+        if (svgBrand) {
+          svgBrand.setAttribute('x', String(m.cx));
+          svgBrand.setAttribute('y', String(m.brandY));
+          svgBrand.setAttribute('fill', activeInk);
+          svgBrand.setAttribute('font-size', currentModel === 'spinner' ? '18' : '24');
+          svgBrand.textContent = bText;
+        }
+        if (svgSub) {
+          svgSub.setAttribute('x', String(m.cx));
+          svgSub.setAttribute('y', String(m.subY));
+          svgSub.setAttribute('fill', activeInk);
+          svgSub.setAttribute('font-size', currentModel === 'spinner' ? '11' : '13.5');
+          svgSub.textContent = sText;
+        }
+
+        if (uploadedLogoDataUrl) {
+          setSvgVisible(presetGroup, false);
+          if (elUploadedImg) {
+            elUploadedImg.setAttribute('href', uploadedLogoDataUrl);
+            setSvgVisible(elUploadedImg, true);
+            var pct = parseInt(elScale.value || '82', 10) / 100;
+            var size = Math.round(m.logoMax * pct);
+            elUploadedImg.setAttribute('width', String(size));
+            elUploadedImg.setAttribute('height', String(size));
+            elUploadedImg.setAttribute('x', String(m.cx - Math.round(size / 2)));
+            elUploadedImg.setAttribute('y', String(m.cy - Math.round(size / 2)));
+          }
+        } else {
+          setSvgVisible(elUploadedImg, false);
+          setSvgVisible(presetGroup, elPresetMark.value !== 'none');
+          if (presetGroup) {
+            presetGroup.setAttribute('transform', 'translate(' + m.cx + ',' + m.cy + ') scale(' + m.markScale + ')');
+            presetGroup.setAttribute('stroke', activeInk);
+          }
+          ['hexCrest', 'compass', 'bolt'].forEach(function (k) {
+            setSvgVisible(document.getElementById('mark-' + k), k === elPresetMark.value);
+          });
+        }
+      }
+
+      // Live KPI & Spec Sheet updates
+      document.getElementById('fs-step1-weight').textContent = '~' + eco.unitGrams + ' g / pc';
+      document.getElementById('fs-step1-price').textContent = '$' + eco.unitExw + ' / pc';
+      document.getElementById('fs-stage-weight-pill').textContent = '~' + eco.unitGrams + ' g/pc · $' + eco.unitExw + ' EXW';
+      document.getElementById('fs-stage-caption').textContent = m.label + ' · ' + m.sizeStr + ' · ' + a.short + ' · ~' + eco.unitGrams + ' g';
+
+      document.getElementById('fs-spec-model').textContent = m.label + ' · ' + m.sizeStr;
+      document.getElementById('fs-spec-alloy').textContent = a.label;
+      document.getElementById('fs-spec-finish').textContent = fin.label + ' · ' + mk.label;
+      document.getElementById('fs-spec-unit-weight').textContent = '~' + eco.unitGrams + ' g / pc';
+      document.getElementById('fs-spec-order-weight').textContent = eco.qtyNum.toLocaleString() + ' pcs ≈ ' + eco.grossKg + ' kg (' + eco.cartons + ' cartons)';
+      document.getElementById('fs-spec-exw').textContent = '$' + eco.unitExw + ' / pc (incl. logo & box)';
+      document.getElementById('fs-spec-pack').textContent = eco.packName + ' · ' + eco.magName;
+      document.getElementById('fs-spec-logo').textContent = '$0 Mold · ' + (uploadedLogoDataUrl ? 'Uploaded Logo' : bText);
+
+      updateMatchedSkus();
+      if (emitTrack) trackTool('tool_interaction', currentModel + '_' + currentAlloy + '_' + currentFinish);
+    }
+
+    document.querySelectorAll('.model-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.model-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        currentModel = btn.getAttribute('data-model') || 'poker';
+        renderStudio(true);
+      });
+    });
+
+    document.querySelectorAll('.alloy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.alloy-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        currentAlloy = btn.getAttribute('data-alloy') || 'zinc';
+        renderStudio(true);
+      });
+    });
+
+    document.querySelectorAll('.plating-swatch-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.plating-swatch-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        currentFinish = btn.getAttribute('data-finish') || 'brushedSilver';
+        renderStudio(true);
+      });
+    });
+
+    document.querySelectorAll('.proc-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.proc-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        currentMark = btn.getAttribute('data-mark') || 'fiberLaser';
+        renderStudio(true);
+      });
+    });
+
+    var inkLbl = document.getElementById('fs-ink-label');
+    document.querySelectorAll('.enamel-dot-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.enamel-dot-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        currentInkHex = btn.getAttribute('data-hex') || '#0284c7';
+        currentInkName = btn.getAttribute('data-name') || 'Custom';
+        if (elCustomInk) elCustomInk.value = currentInkHex;
+        if (inkLbl) inkLbl.textContent = currentInkName + ' (' + currentInkHex.toUpperCase() + ')';
+        renderStudio(true);
+      });
+    });
+
+    if (elCustomInk) {
+      elCustomInk.addEventListener('input', function () {
+        document.querySelectorAll('.enamel-dot-btn').forEach(function (b) { b.classList.remove('active'); });
+        currentInkHex = elCustomInk.value || '#0284c7';
+        currentInkName = 'Custom HEX';
+        if (inkLbl) inkLbl.textContent = currentInkHex.toUpperCase();
+        renderStudio(false);
+      });
+    }
+
+    [elPack, elMagnet, elPresetMark, elQty].forEach(function (el) {
+      if (el) el.addEventListener('change', function () { renderStudio(true); });
+    });
+    [elBrandTxt, elSubTxt, elPms].forEach(function (el) {
+      if (el) el.addEventListener('input', function () { renderStudio(false); });
+    });
+    if (elScale) {
+      elScale.addEventListener('input', function () {
+        if (elScaleVal) elScaleVal.textContent = elScale.value;
+        if (elScaleBadge) elScaleBadge.textContent = elScale.value + '%';
+        renderStudio(false);
+      });
+    }
+
+    var elFileName = document.getElementById('fs-file-name');
+    var defaultFileHint = 'Transparent PNG or SVG works best · Previewed locally';
+    if (elUpload) {
+      elUpload.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (elFileName) elFileName.textContent = 'Attached: ' + file.name;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          uploadedLogoDataUrl = String(ev.target && ev.target.result || '');
+          if (elClearLogo) elClearLogo.hidden = false;
+          renderStudio(true);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    if (elClearLogo) {
+      elClearLogo.addEventListener('click', function () {
+        uploadedLogoDataUrl = '';
+        if (elUpload) elUpload.value = '';
+        if (elFileName) elFileName.textContent = defaultFileHint;
+        elClearLogo.hidden = true;
+        renderStudio(false);
+      });
+    }
+    var gotoRfq = document.getElementById('fs-goto-rfq-btn');
+    if (gotoRfq) {
+      gotoRfq.addEventListener('click', function () {
+        var rfqEl = document.getElementById('fs-rfq-form');
+        var emailIn = document.getElementById('fs-email');
+        if (rfqEl) rfqEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (emailIn) setTimeout(function () { emailIn.focus(); }, 300);
+      });
+    }
+    renderStudio(false);
+
+    function svgToImage(svgEl) {
+      return new Promise(function (resolve, reject) {
+        try {
+          var clone = svgEl.cloneNode(true);
+          clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+          var xml = new XMLSerializer().serializeToString(clone);
+          var blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var img = new Image();
+          img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+          img.onerror = function (err) { URL.revokeObjectURL(url); reject(err); };
+          img.src = url;
+        } catch (err) { reject(err); }
+      });
+    }
+
+    function renderCompositePngBlob() {
+      var m = MODELS[currentModel] || MODELS.poker;
+      var a = ALLOYS[currentAlloy] || ALLOYS.zinc;
+      var fin = FINISHES[currentFinish] || FINISHES.brushedSilver;
+      var eco = computeEconomics();
+      var ovSvg = document.getElementById('fs-overlay-svg');
+      var blankImg = document.getElementById('fs-blank-photo');
+
+      return svgToImage(ovSvg).then(function (ovImg) {
+        var canvas = document.createElement('canvas');
+        canvas.width = 840;
+        canvas.height = 980;
+        var ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(0, 0, 840, 980);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, 840, 56);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 18px system-ui, sans-serif';
+        ctx.fillText('FIDGETSUPPLY.COM · READY-MOLD EDC LOGO MOCKUP', 28, 35);
+
+        var maxW = 700, maxH = 740;
+        var ratio = Math.min(maxW / m.vw, maxH / m.vh);
+        var dw = Math.round(m.vw * ratio);
+        var dh = Math.round(m.vh * ratio);
+        var dx = Math.round((840 - dw) / 2);
+        var dy = Math.round(76 + (maxH - dh) / 2);
+
+        if (blankImg && blankImg.complete) {
+          ctx.save();
+          if ('filter' in ctx) ctx.filter = fin.filter;
+          ctx.drawImage(blankImg, dx, dy, dw, dh);
+          ctx.restore();
+        }
+        ctx.drawImage(ovImg, dx, dy, dw, dh);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 884, 840, 96);
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 15px system-ui, sans-serif';
+        ctx.fillText(
+          (m.label + ' · ' + m.sizeStr + ' · ' + a.short + ' · ~' + eco.unitGrams + ' g/pc · $' + eco.unitExw + ' EXW').toUpperCase(),
+          28, 920
+        );
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 14px system-ui, sans-serif';
+        ctx.fillText(
+          'Finish: ' + fin.label + ' | Pack: ' + eco.packName + ' | Order: ' + eco.qtyNum.toLocaleString() + ' pcs ≈ ' + eco.grossKg + ' kg',
+          28, 952
+        );
+
+        return new Promise(function (resolve) {
+          canvas.toBlob(function (blob) { resolve(blob); }, 'image/png');
+        });
+      });
+    }
+
+    var dlBtn = document.getElementById('fs-download-png-btn');
+    if (dlBtn) {
+      dlBtn.addEventListener('click', function () {
+        var origText = dlBtn.textContent;
+        dlBtn.disabled = true;
+        dlBtn.textContent = 'Rendering PNG Mockup...';
+        renderCompositePngBlob().then(function (blob) {
+          if (!blob) throw new Error('empty');
+          var url = URL.createObjectURL(blob);
+          var aTag = document.createElement('a');
+          aTag.href = url;
+          aTag.download = 'fidgetsupply-custom-logo-mockup.png';
+          document.body.appendChild(aTag);
+          aTag.click();
+          document.body.removeChild(aTag);
+          URL.revokeObjectURL(url);
+          trackTool('tool_complete', 'download_fidget_png');
+        }).catch(function () {
+          navigator.clipboard && navigator.clipboard.writeText(getSpecSummary());
+          alert('PNG export unavailable — full spec copied to clipboard.');
+        }).finally(function () {
+          dlBtn.disabled = false;
+          dlBtn.textContent = origText;
+        });
+      });
+    }
+
+    var copyBtn = document.getElementById('fs-copy-spec-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        navigator.clipboard && navigator.clipboard.writeText(getSpecSummary() + ' — https://fidgetsupply.com/custom-fidget-logo-studio');
+        var orig = copyBtn.textContent;
+        copyBtn.textContent = 'Spec Copied ✓';
+        setTimeout(function () { copyBtn.textContent = orig; }, 2000);
+        trackTool('tool_complete', 'copy_fidget_spec');
+      });
+    }
+
+    function getOptionalTurnstileToken() {
+      return new Promise(function (resolve) {
+        if (!window.turnstile || typeof window.turnstile.render !== 'function') {
+          resolve('');
+          return;
+        }
+        var holder = document.getElementById('fs-turnstile-holder');
+        if (!holder) { resolve(''); return; }
+        holder.innerHTML = '';
+        var done = false;
+        var timer = setTimeout(function () { if (!done) { done = true; resolve(''); } }, 6000);
+        try {
+          window.turnstile.render(holder, {
+            sitekey: TURNSTILE_KEY,
+            action: 'fidget_logo_studio_rfq',
+            appearance: 'interaction-only',
+            callback: function (t) { if (!done) { done = true; clearTimeout(timer); resolve(t || ''); } },
+            'error-callback': function () { if (!done) { done = true; clearTimeout(timer); resolve(''); } }
+          });
+        } catch (err) {
+          clearTimeout(timer);
+          resolve('');
+        }
+      });
+    }
+
+    var rfqForm = document.getElementById('fs-rfq-form');
+    if (rfqForm) {
+      rfqForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var emailEl = document.getElementById('fs-email');
+        var qtyEl = document.getElementById('fs-qty');
+        var nameEl = document.getElementById('fs-name');
+        var notesEl = document.getElementById('fs-notes');
+        var statusEl = document.getElementById('fs-rfq-status');
+        var submitBtn = document.getElementById('fs-submit-btn');
+
+        var email = (emailEl.value || '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email)) {
+          statusEl.hidden = false;
+          statusEl.className = 'rfq-status is-error';
+          statusEl.textContent = 'Please enter a valid work email address (e.g. sourcing@yourbrand.com).';
+          emailEl.focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Attaching PNG Mockup & Sending...';
+        statusEl.hidden = true;
+
+        var pngPromise = renderCompositePngBlob().catch(function () { return null; });
+        Promise.all([getOptionalTurnstileToken(), pngPromise]).then(function (results) {
+          var tsToken = results[0];
+          var pngBlob = results[1];
+          var fd = new FormData();
+          if (pngBlob) {
+            fd.append('artworkFile', new File([pngBlob], 'fidgetsupply-custom-logo-mockup.png', { type: 'image/png' }));
+          }
+          fd.append('workEmail', email);
+          fd.append('fullName', (nameEl.value || '').trim() || 'Online Logo Studio Buyer');
+          fd.append('productName', (MODELS[currentModel] ? MODELS[currentModel].label : 'Custom EDC Fidget') + ' (' + (ALLOYS[currentAlloy] ? ALLOYS[currentAlloy].short : currentAlloy) + ')');
+          fd.append('estimatedQuantity', qtyEl.value);
+          fd.append('brandingMode', currentMark + ' + ' + currentFinish);
+          fd.append('inquiryDetails',
+            '=== CUSTOM FIDGET LOGO STUDIO SUBMISSION ===\n' +
+            getSpecSummary() + '\n' +
+            'Quantity: ' + qtyEl.value + '\n' +
+            'Notes / Event Date / Phone: ' + ((notesEl.value || '').trim() || 'None provided')
+          );
+          if (tsToken) {
+            fd.append('turnstileToken', tsToken);
+            fd.append('cf-turnstile-response', tsToken);
+          }
+          fd.append('pageUrl', window.location.href);
+          fd.append('pageReferrer', document.referrer || 'Direct Visit');
+          fd.append('browserLanguage', navigator.language || 'en');
+          fd.append('screenResolution', window.screen.width + 'x' + window.screen.height);
+          fd.append('clientLocalTime', new Date().toLocaleString());
+          fd.append('timeOnPageSeconds', Math.max(1, Math.round((Date.now() - pageEnterTs) / 1000)) + 's');
+
+          fetch('/api/contact', { method: 'POST', body: fd })
+            .then(function (res) { return res.json(); })
+            .then(function (json) {
+              if (json && json.success) {
+                statusEl.hidden = false;
+                statusEl.className = 'rfq-status is-success';
+                statusEl.textContent = '✅ Mockup & OEM specs sent! Check ' + email + ' — our Fuzhou engineering team will send your 24h laser proof & EXW quote shortly.';
+                trackTool('generate_lead', qtyEl.value, { currency: 'USD', value: 1 });
+                trackTool('tool_complete', 'submit_fidget_logo_rfq');
+              } else {
+                statusEl.hidden = false;
+                statusEl.className = 'rfq-status is-error';
+                statusEl.textContent = (json && (json.error || json.message)) || 'Submission issue. Please email sales@fidgetsupply.com.';
+              }
+            })
+            .catch(function () {
+              statusEl.hidden = false;
+              statusEl.className = 'rfq-status is-error';
+              statusEl.textContent = 'Network error. Please download your PNG mockup above and email sales@fidgetsupply.com.';
+            })
+            .finally(function () {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Submit Mockup & Request 24h Quote →';
+            });
+        });
+      });
+    }
+
+    document.querySelectorAll('.accordion-header').forEach(function (hdr) {
+      hdr.addEventListener('click', function () {
+        var item = hdr.parentElement;
+        if (item) item.classList.toggle('active');
+      });
+    });
+  })();
+</script>
+
+<style>
+  .studio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+  .studio-left-col, .studio-right-col { min-width: 0; max-width: 100%; }
+  .studio-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-bottom: 0.9rem;
+  }
+  .studio-tab {
+    padding: 0.65rem 0.45rem;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 0.81rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .studio-tab.active, .studio-tab:hover { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+
+  .studio-card, .studio-rfq-card, .canvas-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.45rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  }
+  .studio-card { margin-bottom: 1.25rem; }
+  .step-pane { display: none; }
+  .step-pane.active { display: block; }
+
+  .model-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.42rem;
+  }
+  .model-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.12rem;
+    padding: 0.58rem 0.3rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #0f172a;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .model-btn strong { font-size: 0.77rem; font-weight: 700; line-height: 1.2; text-align: center; }
+  .model-btn span { font-size: 0.66rem; color: #64748b; }
+  .model-btn.active, .model-btn:hover { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+  .model-btn.active span, .model-btn:hover span { color: #e0f2fe; }
+
+  .alloy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .alloy-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12rem;
+    padding: 0.6rem 0.78rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #0f172a;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .alloy-btn strong { font-size: 0.82rem; font-weight: 700; line-height: 1.25; }
+  .alloy-btn span { font-size: 0.72rem; color: #475569; line-height: 1.25; }
+  .alloy-btn.active, .alloy-btn:hover { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+  .alloy-btn.active span, .alloy-btn:hover span { color: #94a3b8; }
+
+  .live-weight-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 9px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    color: #0c4a6e;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    margin-bottom: 0.95rem;
+  }
+  .weight-banner-dot { width: 8px; height: 8px; border-radius: 50%; background: #0284c7; flex-shrink: 0; }
+
+  .plating-swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .plating-swatch-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.58rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+  .plating-swatch-btn.active, .plating-swatch-btn:hover { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .swatch-metal-dot { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(15, 23, 42, 0.25); }
+  .sw-silver { background: radial-gradient(circle at 30% 30%, #ffffff, #94a3b8 70%, #475569); }
+  .sw-stone { background: radial-gradient(circle at 30% 30%, #cbd5e1, #64748b 70%, #334155); }
+  .sw-gunmetal { background: radial-gradient(circle at 30% 30%, #94a3b8, #334155 70%, #0f172a); }
+  .sw-brass { background: radial-gradient(circle at 30% 30%, #fef08a, #ca8a04 70%, #713f12); }
+  .sw-pei { background: radial-gradient(circle at 30% 30%, #fde047, #d97706 70%, #78350f); }
+  .sw-black { background: radial-gradient(circle at 30% 30%, #475569, #1e293b 65%, #020617); }
+
+  .proc-toggle-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+  .proc-btn {
+    padding: 0.55rem 0.45rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .proc-btn.active, .proc-btn:hover { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+
+  .calc-field.is-disabled { opacity: 0.45; pointer-events: none; }
+  .swatch-header-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  .selected-color-label { font-size: 0.76rem; font-weight: 700; color: #0369a1; }
+  .enamel-swatch-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.48rem; }
+  .enamel-dot-btn {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid #ffffff; box-shadow: 0 0 0 1px #cbd5e1;
+    cursor: pointer; flex-shrink: 0; transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .enamel-dot-btn.active, .enamel-dot-btn:hover { transform: scale(1.1); box-shadow: 0 0 0 2px #0284c7; }
+  .custom-color-chip {
+    display: inline-flex; align-items: center; gap: 0.35rem; height: 30px; padding: 0 0.55rem;
+    border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc;
+    font-size: 0.75rem; font-weight: 700; color: #334155; cursor: pointer;
+  }
+  .custom-color-chip input[type="color"] { width: 18px; height: 18px; border: none; padding: 0; background: transparent; cursor: pointer; }
+  .pms-input { flex: 1 1 130px; min-width: 110px; height: 34px !important; font-size: 0.8rem !important; padding: 0 0.65rem !important; }
+
+  .two-col-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  .calc-field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; min-width: 0; }
+  .calc-field label { font-size: 0.84rem; font-weight: 700; color: #334155; }
+  .calc-field select, .calc-field input[type="text"], .calc-field input[type="email"] {
+    height: 44px; padding: 0 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px;
+    font-size: 0.92rem; color: #0f172a; background: #ffffff; box-sizing: border-box; width: 100%;
+  }
+
+  .upload-dropzone-wrap { display: flex; flex-direction: column; gap: 0.55rem; }
+  .upload-dropzone {
+    display: flex; align-items: center; gap: 0.85rem; padding: 0.85rem 1rem;
+    border: 1.5px dashed #94a3b8; border-radius: 10px; background: #f8fafc; cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease; position: relative;
+  }
+  .upload-dropzone:hover { border-color: #0284c7; background: #f0f9ff; }
+  .sr-only-file { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+  .upload-icon-pill {
+    flex-shrink: 0; width: 36px; height: 36px; border-radius: 9px; background: #0284c7; color: #ffffff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 800;
+  }
+  .upload-copy { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+  .upload-copy strong { font-size: 0.88rem; color: #0f172a; font-weight: 700; }
+  .upload-copy span { font-size: 0.78rem; color: #475569; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .range-control-box {
+    height: 44px; padding: 0 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;
+    display: flex; align-items: center; gap: 0.65rem; box-sizing: border-box;
+  }
+  .range-control-box input[type="range"] { flex: 1 1 auto; min-width: 0; margin: 0; accent-color: #0284c7; cursor: pointer; }
+  .range-val-badge { flex-shrink: 0; font-size: 0.78rem; font-weight: 800; color: #0369a1; background: #e0f2fe; padding: 0.2rem 0.48rem; border-radius: 6px; }
+  .btn-clear-logo { align-self: flex-start; padding: 0.35rem 0.75rem; border-radius: 6px; border: 1px solid #ef4444; background: #fef2f2; color: #b91c1c; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+  .step-nav-row { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 0.5rem; }
+
+  .rfq-head h3 { margin: 0 0 0.25rem; font-size: 1.12rem; color: #0f172a; }
+  .rfq-head p { margin: 0 0 1rem; font-size: 0.85rem; color: #475569; }
+  .btn-rfq-submit { width: 100%; justify-content: center; text-align: center; padding: 0.85rem 1.25rem; font-size: 0.98rem; }
+  .rfq-status { margin-top: 0.85rem; padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.88rem; font-weight: 600; }
+  .rfq-status.is-success { background: #ecfdf5; border: 1px solid #10b981; color: #065f46; }
+  .rfq-status.is-error { background: #fef2f2; border: 1px solid #ef4444; color: #991b1b; }
+
+  .studio-right-col { position: sticky; top: 5.25rem; }
+  .stage-topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .stage-mode-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #334155; background: #f1f5f9; padding: 0.28rem 0.65rem; border-radius: 999px; }
+  .stage-weight-pill { font-size: 0.78rem; font-weight: 800; color: #0369a1; background: #e0f2fe; border: 1px solid #bae6fd; padding: 0.28rem 0.72rem; border-radius: 999px; }
+
+  .edc-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #e2e8f0 100%);
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 1.25rem 0.9rem 0.9rem;
+    margin-bottom: 1rem;
+  }
+  .studio-canvas-box {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 0.85rem;
+  }
+  #fs-blank-photo {
+    display: block;
+    max-height: 330px;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    transition: filter 0.2s ease;
+  }
+  #fs-overlay-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .edc-stage-caption {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #0f172a;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0.28rem 0.75rem;
+    text-align: center;
+  }
+
+  .spec-sheet-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.85rem; margin-bottom: 1rem; }
+  .spec-sheet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem 0.9rem; }
+  .spec-cell { display: flex; flex-direction: column; gap: 0.12rem; min-width: 0; }
+  .spec-k { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; }
+  .spec-v { font-size: 0.81rem; font-weight: 700; color: #0f172a; line-height: 1.35; overflow-wrap: break-word; }
+  .spec-hi { color: #0369a1; }
+
+  .canvas-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 0.95rem; }
+  .canvas-actions .btn { flex: 1 1 0; justify-content: center; text-align: center; }
+
+  .factory-ref-box { border-top: 1px solid #e2e8f0; padding-top: 0.9rem; margin-bottom: 0.85rem; }
+  .factory-ref-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 0.55rem; }
+  .factory-ref-head a { color: #0284c7; text-decoration: none; white-space: nowrap; }
+  .factory-ref-head a:hover { text-decoration: underline; }
+  .factory-ref-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
+  .factory-ref-card {
+    display: flex; flex-direction: column; border: 1px solid #e2e8f0; border-radius: 9px;
+    background: #ffffff; overflow: hidden; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .factory-ref-card:hover { border-color: #0284c7; transform: translateY(-2px); }
+  .factory-ref-card img { width: 100%; height: 74px; object-fit: contain; background: #ffffff; padding: 0.25rem; box-sizing: border-box; }
+  .factory-ref-meta { padding: 0.35rem 0.45rem 0.45rem; display: flex; flex-direction: column; gap: 0.1rem; }
+  .factory-ref-meta strong { font-size: 0.72rem; color: #0f172a; line-height: 1.25; }
+  .factory-ref-meta span { font-size: 0.66rem; color: #64748b; line-height: 1.2; }
+
+  .gen-cross-links { display: flex; gap: 0.65rem; flex-wrap: wrap; font-size: 0.84rem; align-items: center; }
+  .gen-cross-links a { color: #0284c7; font-weight: 600; text-decoration: underline; }
+
+  @media (max-width: 960px) {
+    .studio-grid { grid-template-columns: minmax(0, 1fr); }
+    .studio-right-col { position: static; }
+  }
+  @media (max-width: 640px) {
+    .studio-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .model-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .alloy-grid, .two-col-fields, .proc-toggle-group, .spec-sheet-grid { grid-template-columns: minmax(0, 1fr); }
+    .plating-swatch-grid, .factory-ref-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .canvas-actions .btn { width: 100%; justify-content: center; text-align: center; }
+  }
+</style>

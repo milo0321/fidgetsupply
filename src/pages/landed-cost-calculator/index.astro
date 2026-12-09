@@ -4,12 +4,14 @@ import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
 import { getLanguageFromURL, getLocalizedPath, useTranslations, getMicroHookLabels } from '../../i18n/utils';
 import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
 import { getCalculatorCopy } from '../../i18n/landing/landedCostCalculator';
+import { getFidgetToolFooterLabels } from '../../i18n/fidgetToolsLocalization';
 
 const currentLang = getLanguageFromURL(Astro.url);
 const t = useTranslations(currentLang);
 const microHooks = getMicroHookLabels(currentLang);
 const ui = getUiElementsCopy(currentLang);
 const copy = getCalculatorCopy(currentLang);
+const toolLabels = getFidgetToolFooterLabels(currentLang);
 
 const PAGE_TITLES: Record<string, string> = {
   en: 'Metal Fidget Wholesale & Logo Cost Calculator (MOQ 50+)',
@@ -336,6 +338,12 @@ const breadcrumbSchema = {
         >
           {ui.copyEmbedBtn}
         </button>
+        <a href={getLocalizedPath('/custom-fidget-logo-studio', currentLang)} class="cite-json-link">
+          {toolLabels.logoStudio} →
+        </a>
+        <a href={getLocalizedPath('/fidget-size-weight-chart', currentLang)} class="cite-json-link">
+          {toolLabels.sizeChart} →
+        </a>
         <a href={getLocalizedPath('/research', currentLang)} class="cite-json-link">
           {ui.footerResearch} →
         </a>

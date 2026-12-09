@@ -1,0 +1,1062 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GeoDirectAnswer from '../../components/GeoDirectAnswer.astro';
+import { getLanguageFromURL, getLocalizedPath, useTranslations } from '../../i18n/utils';
+import { getSizeWeightChartCopy } from '../../i18n/fidgetToolsLocalization';
+
+const currentLang = getLanguageFromURL(Astro.url);
+const t = useTranslations(currentLang);
+const sw = getSizeWeightChartCopy(currentLang);
+
+const pageUrl = `https://fidgetsupply.com${getLocalizedPath('/fidget-size-weight-chart', currentLang)}`;
+const homeUrl = `https://fidgetsupply.com${getLocalizedPath('/', currentLang)}`;
+const catalogUrl = `https://fidgetsupply.com${getLocalizedPath('/wholesale-catalog', currentLang)}`;
+
+const FIDGET_PRESETS = [
+  {
+    id: 'ring-34',
+    sku: 'FS-014',
+    slug: 'machinist-tri-metal-magnetic-spinner-ring',
+    collectionSlug: 'magnetic-fidget-rings',
+    label: 'Spinner Ring',
+    type: 'Magnetic Ring',
+    sizeText: 'Ø 33.8 × 14.0 mm',
+    wMm: 33.8,
+    hMm: 33.8,
+    thickMm: 14.0,
+    baseGrams: 30,
+    baseDensity: 3.1,
+    img: '/images/studio/blank-edc-magnetic-spinner-ring-silver.webp',
+    carryFeel: 'Wearable Micro · Thumb Flick'
+  },
+  {
+    id: 'coin-38',
+    sku: 'FS-013',
+    slug: '304ss-12-magnet-haptic-fidget-coin',
+    collectionSlug: 'haptic-fidget-coins',
+    label: 'Haptic Coin',
+    type: 'Haptic Coin',
+    sizeText: 'Ø 38.3 × 10.4 mm',
+    wMm: 38.3,
+    hMm: 38.3,
+    thickMm: 10.4,
+    baseGrams: 72,
+    baseDensity: 7.93,
+    img: '/images/studio/blank-edc-haptic-fidget-coin-silver.webp',
+    carryFeel: 'Coin-Pocket Compact · 360° Snap'
+  },
+  {
+    id: 'micro-43',
+    sku: 'FS-002',
+    slug: 'triple-layer-32-magnet-slider',
+    collectionSlug: 'magnetic-fidget-sliders',
+    label: 'Narrow 3-Layer',
+    type: 'Magnetic Slider',
+    sizeText: '23 × 43.5 × 12.0 mm',
+    wMm: 23.0,
+    hMm: 43.5,
+    thickMm: 12.0,
+    baseGrams: 64,
+    baseDensity: 6.6,
+    img: '/images/studio/blank-edc-poker-magnetic-slider-silver.webp',
+    carryFeel: 'Slim Thumb Stick · Crisp 32-Magnet'
+  },
+  {
+    id: 'poker-45',
+    sku: 'FS-024',
+    slug: 'royal-king-queen-poker-magnetic-slider',
+    collectionSlug: 'magnetic-fidget-sliders',
+    label: 'Poker Slider',
+    type: 'Poker Slider (#1 Bestseller)',
+    sizeText: '33.6 × 45.0 × 8.5 mm',
+    wMm: 33.6,
+    hMm: 45.0,
+    thickMm: 8.5,
+    baseGrams: 72,
+    baseDensity: 6.6,
+    img: '/images/studio/blank-edc-poker-magnetic-slider-silver.webp',
+    carryFeel: '#1 Global EDC Palm Fit'
+  },
+  {
+    id: 'tuning-45',
+    sku: 'FS-150',
+    slug: 'compact-20-magnet-acoustic-tuning-fork-slider',
+    collectionSlug: 'tuning-fork-fidget-sliders',
+    label: 'Tuning Fork',
+    type: 'Tuning Fork Slider',
+    sizeText: '30.0 × 45.0 × 17.0 mm',
+    wMm: 30.0,
+    hMm: 45.0,
+    thickMm: 17.0,
+    baseGrams: 74,
+    baseDensity: 6.6,
+    img: '/images/studio/blank-edc-tuning-fork-slider-silver.webp',
+    carryFeel: 'Chunky Grip · Acoustic Ding'
+  },
+  {
+    id: 'spinner-54',
+    sku: 'FS-074',
+    slug: '6-ball-orbit-rainbow-aluminum-spinner',
+    collectionSlug: 'metal-fidget-spinners-gyros',
+    label: 'Tri-Arm Spinner',
+    type: 'Metal Fidget Spinner',
+    sizeText: '54.0 × 52.3 × 15.9 mm',
+    wMm: 54.0,
+    hMm: 52.3,
+    thickMm: 15.9,
+    baseGrams: 55,
+    baseDensity: 2.7,
+    img: '/images/studio/blank-edc-metal-fidget-spinner-silver.webp',
+    carryFeel: 'Two-Finger Spin · High Inertia'
+  },
+  {
+    id: 'ratchet-61',
+    sku: 'FS-085',
+    slug: 'cnc-aluminum-dual-spring-ratchet-edc',
+    collectionSlug: 'mechanical-edc-fidgets',
+    label: 'Ratchet Slider',
+    type: 'Mechanical Ratchet EDC',
+    sizeText: '41.0 × 60.7 × 19.7 mm',
+    wMm: 41.0,
+    hMm: 60.7,
+    thickMm: 19.7,
+    baseGrams: 91,
+    baseDensity: 2.7,
+    img: '/images/studio/blank-edc-tuning-fork-slider-silver.webp',
+    carryFeel: 'AirPods-Sized Mechanical Desk Brick'
+  },
+  {
+    id: 'bolt-72',
+    sku: 'FS-129',
+    slug: 'divine-realm-dual-bearing-tuning-fork-edc',
+    collectionSlug: 'tuning-fork-fidget-sliders',
+    label: 'VIP Tuning Fork',
+    type: 'Flagship Multi-Stage EDC',
+    sizeText: '53.0 × 72.0 × 18.7 mm',
+    wMm: 53.0,
+    hMm: 72.0,
+    thickMm: 18.7,
+    baseGrams: 130,
+    baseDensity: 6.6,
+    img: '/images/studio/blank-edc-tuning-fork-slider-silver.webp',
+    carryFeel: 'Collector Heavyweight Showcase'
+  }
+];
+
+const LINEUP_MODELS = [
+  { id: 'ring-34', title: 'Spinner Ring', size: '33.8 mm', sub: 'Ring · 30g', w: 33.8, h: 33.8, img: '/images/studio/blank-edc-magnetic-spinner-ring-silver.webp', best: false },
+  { id: 'coin-38', title: 'Haptic Coin', size: '38.3 mm', sub: 'Coin · 72g', w: 38.3, h: 38.3, img: '/images/studio/blank-edc-haptic-fidget-coin-silver.webp', best: false },
+  { id: 'poker-45', title: 'Poker Slider', size: '33.6×45 mm', sub: '#1 Popular', w: 33.6, h: 45.0, img: '/images/studio/blank-edc-poker-magnetic-slider-silver.webp', best: true },
+  { id: 'tuning-45', title: 'Tuning Fork', size: '30×45 mm', sub: 'Ding · 74g', w: 30.0, h: 45.0, img: '/images/studio/blank-edc-tuning-fork-slider-silver.webp', best: false },
+  { id: 'spinner-54', title: 'Tri-Spinner', size: '54×52 mm', sub: 'Orbit · 55g', w: 54.0, h: 52.3, img: '/images/studio/blank-edc-metal-fidget-spinner-silver.webp', best: false }
+];
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: sw.appName,
+  applicationCategory: 'UtilityApplication',
+  operatingSystem: 'All',
+  url: pageUrl,
+  description: sw.appDesc,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: sw.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer }
+  }))
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t('breadcrumb.home'), item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: t('nav.allCatalog'), item: catalogUrl },
+    { '@type': 'ListItem', position: 3, name: sw.breadcrumb, item: pageUrl }
+  ]
+};
+---
+
+<Layout
+  title={sw.metaTitle}
+  description={sw.metaDesc}
+  ogImage="/images/studio/edc-poker-slider-in-hand-reference.webp"
+  activePage="wholesale-catalog"
+  jsonLd={[appSchema, faqSchema, breadcrumbSchema]}
+>
+  <section class="grand-hero">
+    <div class="container grand-hero-grid">
+      <div class="grand-hero-info">
+        <nav class="hero-breadcrumb" aria-label={t('breadcrumb.home')}>
+          <a href={getLocalizedPath('/', currentLang)}>{t('breadcrumb.home')}</a>
+          <span class="bc-sep">/</span>
+          <a href={getLocalizedPath('/wholesale-catalog', currentLang)}>{t('nav.allCatalog')}</a>
+          <span class="bc-sep">/</span>
+          <span class="bc-current">{sw.breadcrumb}</span>
+        </nav>
+
+        <div class="hero-badges-row">
+          <span class="badge badge-gold">{sw.badge1}</span>
+          <span class="badge badge-emerald">{sw.badge2}</span>
+        </div>
+
+        <h1 class="grand-hero-title">{sw.heroTitle}</h1>
+        <p class="grand-hero-lead">{sw.metaDesc}</p>
+
+        <div class="hero-glass-grid">
+          <div class="glass-kpi-card">
+            <span class="glass-kpi-label">Everyday Benchmarks</span>
+            <strong class="glass-kpi-val">Zippo · AirPods · Card</strong>
+          </div>
+          <div class="glass-kpi-card">
+            <span class="glass-kpi-label">EDC Thickness Span</span>
+            <strong class="glass-kpi-val">8.5 – 19.7 mm</strong>
+          </div>
+          <div class="glass-kpi-card">
+            <span class="glass-kpi-label">Materials Calculated</span>
+            <strong class="glass-kpi-val">PEI · Alu · Zinc · SS · Brass</strong>
+          </div>
+          <div class="glass-kpi-card">
+            <span class="glass-kpi-label">Display Calibration</span>
+            <strong class="glass-kpi-val">1:1 Bank Card Match</strong>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#fs-size-comparator" class="btn btn-accent btn-hero">{sw.ctaStart} ↓</a>
+          <a href={getLocalizedPath('/custom-fidget-logo-studio', currentLang)} class="btn btn-secondary-dark btn-hero">
+            {sw.ctaLogoStudio}
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-showcase-card">
+        <div class="hero-showcase-top">
+          <span class="sku-pill">45 × 33 mm In-Hand Pocket Scale</span>
+          <span class="hero-showcase-price">±0.08 mm CNC</span>
+        </div>
+        <div class="hero-showcase-img-wrap">
+          <img
+            src="/images/studio/edc-poker-slider-in-hand-reference.webp"
+            alt="Real 45x33mm stainless CNC magnetic poker fidget slider held in palm next to metric steel ruler"
+            width="800"
+            height="600"
+            loading="eager"
+          />
+        </div>
+        <div class="hero-showcase-meta">
+          <span>6-Alloy Instant Weight</span>
+          <span>57mm Zippo Benchmark</span>
+          <span>140 Ready Molds ($0 Fee)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <GeoDirectAnswer title={sw.geoTitle} answer={sw.geoAnswer} />
+
+    <!-- SECTION 1: SIDE-BY-SIDE EVERYDAY OBJECT COMPARATOR + SAME-MOLD ALLOY WEIGHT -->
+    <section id="fs-size-comparator" class="section">
+      <div class="section-header-center">
+        <span class="badge">{sw.toolBadge}</span>
+        <h2 class="section-title">{sw.toolTitle}</h2>
+        <p class="section-subtitle">{sw.toolSub}</p>
+      </div>
+
+      <div class="size-preset-bar" role="tablist" aria-label="EDC Fidget Size Presets">
+        {FIDGET_PRESETS.map((p) => (
+          <button
+            type="button"
+            class:list={['size-pill-btn', { active: p.id === 'poker-45' }]}
+            data-preset-id={p.id}
+            data-sku={p.sku}
+            data-href={getLocalizedPath(`/products/${p.slug}`, currentLang)}
+            data-label={p.label}
+            data-type={p.type}
+            data-size={p.sizeText}
+            data-w={p.wMm}
+            data-h={p.hMm}
+            data-t={p.thickMm}
+            data-grams={p.baseGrams}
+            data-density={p.baseDensity}
+            data-img={p.img}
+            data-feel={p.carryFeel}
+          >
+            <strong>{p.label}</strong>
+            <span>{p.sizeText.split(' × ')[0]}×{p.hMm} mm</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="comparator-stage">
+        <!-- LEFT VISUAL MAT -->
+        <div class="comparator-visual-box">
+          <div class="ref-switcher-header">
+            <div class="ref-switcher-bar" role="group" aria-label="Reference Object">
+              <button type="button" class="ref-btn active" data-ref="zippo">Zippo (38×57 mm)</button>
+              <button type="button" class="ref-btn" data-ref="airpods">AirPods (45×61 mm)</button>
+              <button type="button" class="ref-btn" data-ref="card">Bank Card (85.6×54)</button>
+              <button type="button" class="ref-btn" data-ref="quarter">Quarter (24.3)</button>
+            </div>
+            <button type="button" class="calibrate-toggle-btn" id="fs-cal-btn">
+              Calibrate 1:1 Size
+            </button>
+          </div>
+
+          <div class="calibration-bar" id="fs-cal-bar" hidden>
+            <div class="cal-copy">
+              <strong>Hold a standard bank card (85.6 mm) against your screen</strong>
+              <span>Drag slider until dark card matches real width — all sliders, coins &amp; spinners become 1:1 life size.</span>
+            </div>
+            <div class="cal-controls">
+              <input type="range" id="fs-dpi-slider" min="2.2" max="5.5" step="0.05" value="3.78" aria-label="Pixels per millimeter" />
+              <span class="cal-val" id="fs-dpi-val">3.78 px/mm</span>
+              <button type="button" id="fs-cal-reset" class="cal-reset-btn">Reset Fit View</button>
+            </div>
+          </div>
+
+          <div class="physical-compare-mat" id="fs-compare-mat">
+            <div class="compare-baseline-grid">
+              <!-- Vertical Millimeter Axis -->
+              <div class="mat-vertical-ruler" aria-hidden="true">
+                <span class="vr-tick" style="bottom: calc(70 * var(--mm-scale));">70 mm</span>
+                <span class="vr-tick" style="bottom: calc(57 * var(--mm-scale));">57 Zippo</span>
+                <span class="vr-tick" style="bottom: calc(45 * var(--mm-scale));">45 Slider</span>
+                <span class="vr-tick" style="bottom: 0;">0 mm</span>
+              </div>
+
+              <!-- Everyday Reference Item -->
+              <div class="physical-obj-col">
+                <div class="caliper-tag" id="fs-ref-tag">38.0 × 57.0 mm</div>
+                <div class="physical-item-frame" id="fs-ref-img-frame" style="--obj-w: 38.0; --obj-h: 57.0;">
+                  <img
+                    id="fs-ref-img"
+                    src="/images/studio/reference-zippo-lighter-silver.webp"
+                    alt="Everyday physical size reference"
+                    width="407"
+                    height="640"
+                    loading="eager"
+                  />
+                </div>
+                <div class="physical-card-frame" id="fs-ref-card-frame" hidden style="--card-w: 85.6; --card-h: 53.98;">
+                  <div class="card-chip"></div>
+                  <span class="card-brand">BANK CARD REF</span>
+                  <span class="card-dims">85.6 × 53.98 mm</span>
+                </div>
+                <span class="circle-caption" id="fs-ref-caption">Zippo Lighter (13 mm thick)</span>
+              </div>
+
+              <div class="visual-vs">vs</div>
+
+              <!-- Selected EDC Fidget -->
+              <div class="physical-obj-col">
+                <div class="caliper-tag is-primary" id="fs-sel-tag">33.6 × 45.0 mm</div>
+                <div class="physical-item-frame" id="fs-sel-frame" style="--obj-w: 33.6; --obj-h: 45.0;">
+                  <img
+                    id="fs-sel-img"
+                    src="/images/studio/blank-edc-poker-magnetic-slider-silver.webp"
+                    alt="Selected EDC fidget true-to-scale silhouette"
+                    width="429"
+                    height="640"
+                    loading="eager"
+                  />
+                </div>
+                <span class="circle-caption" id="fs-sel-caption">Poker Slider · FS-024</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side-Profile Thickness Strip -->
+          <div class="thickness-compare-strip">
+            <div class="thick-strip-head">
+              <strong>Pocket Thickness Profile</strong>
+              <span id="fs-thick-ratio">0.65× of Zippo Lighter thickness</span>
+            </div>
+            <div class="thick-bars-row">
+              <div class="thick-row-item">
+                <span class="thick-name">Zippo Lighter Side (13.0 mm)</span>
+                <div class="thick-bar-track">
+                  <span class="thick-edge-bar is-ref" style="height: 15.6px;"></span>
+                </div>
+              </div>
+              <div class="thick-row-item">
+                <span class="thick-name" id="fs-thick-name">Selected Side Profile (8.5 mm)</span>
+                <div class="thick-bar-track">
+                  <span class="thick-edge-bar is-cyan" id="fs-thick-bar" style="height: 10.2px;"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: SAME-MOLD 6-ALLOY WEIGHT CALCULATOR & ERGONOMIC SPEC -->
+        <div class="comparator-spec-card">
+          <div class="spec-card-head">
+            <span class="spec-type-tag" id="fs-spec-sku">FS-024 · Poker Slider (#1 Bestseller)</span>
+            <h3 id="fs-spec-heading">33.6 × 45.0 × 8.5 mm — 6-Alloy Weight</h3>
+          </div>
+
+          <div class="alloy-weight-box" aria-live="polite">
+            <div class="aw-header">
+              <strong>Same Mold Cavity — Weight by EDC Material:</strong>
+              <span id="fs-feel-pill" class="feel-pill">#1 Global EDC Palm Fit</span>
+            </div>
+            <div class="aw-bars">
+              <div class="aw-row">
+                <span class="aw-name">Amber PEI (1.27)</span>
+                <div class="aw-track"><span class="aw-fill fill-pei" id="bar-pei" style="width: 18%;"></span></div>
+                <strong class="aw-val" id="val-pei">~14 g</strong>
+              </div>
+              <div class="aw-row">
+                <span class="aw-name">3K Carbon (1.60)</span>
+                <div class="aw-track"><span class="aw-fill fill-carbon" id="bar-carbon" style="width: 22%;"></span></div>
+                <strong class="aw-val" id="val-carbon">~18 g</strong>
+              </div>
+              <div class="aw-row">
+                <span class="aw-name">6063 Alu (2.70)</span>
+                <div class="aw-track"><span class="aw-fill fill-alu" id="bar-alu" style="width: 34%;"></span></div>
+                <strong class="aw-val" id="val-alu">~30 g</strong>
+              </div>
+              <div class="aw-row">
+                <span class="aw-name">Zinc / Zr702 (6.6)</span>
+                <div class="aw-track"><span class="aw-fill fill-zinc" id="bar-zinc" style="width: 74%;"></span></div>
+                <strong class="aw-val" id="val-zinc">~72 g</strong>
+              </div>
+              <div class="aw-row">
+                <span class="aw-name">304SS CNC (7.93)</span>
+                <div class="aw-track"><span class="aw-fill fill-ss" id="bar-ss" style="width: 88%;"></span></div>
+                <strong class="aw-val" id="val-ss">~87 g</strong>
+              </div>
+              <div class="aw-row">
+                <span class="aw-name">C360 Brass (8.50)</span>
+                <div class="aw-track"><span class="aw-fill fill-brass" id="bar-brass" style="width: 94%;"></span></div>
+                <strong class="aw-val" id="val-brass">~93 g</strong>
+              </div>
+            </div>
+          </div>
+
+          <dl class="spec-dl">
+            <div><dt>Footprint (W × L)</dt><dd id="fs-spec-dims">33.6 × 45.0 mm</dd></div>
+            <div><dt>Thickness</dt><dd id="fs-spec-thick">8.5 mm (2.0-layer compact)</dd></div>
+            <div><dt>100-pc Air Freight (Zinc)</dt><dd id="fs-spec-freight">~9 kg gross (1 export carton)</dd></div>
+          </dl>
+
+          <div class="spec-card-actions">
+            <a id="fs-sku-link" href={getLocalizedPath('/products/royal-king-queen-poker-magnetic-slider', currentLang)} class="btn btn-primary">
+              Inspect Mold SKU →
+            </a>
+            <a href={getLocalizedPath('/custom-fidget-logo-studio', currentLang)} class="btn btn-outline">
+              Preview Your Logo on This Mold
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TRUE-TO-SCALE LINEUP (BANK CARD + ZIPPO + AIRPODS + QUARTER + 5 FIDGETS) -->
+    <section id="fs-physical-lineup" class="section">
+      <div class="section-header-center">
+        <span class="badge">Everyday Pocket Scale Lineup</span>
+        <h2 class="section-title">Bank Card, Zippo &amp; AirPods vs. Core Fidget Silhouettes</h2>
+        <p class="section-subtitle">All objects sit on the exact same 0 mm steel baseline with rim-exact cutouts. Click any fidget model to update the 6-alloy weight comparator above.</p>
+      </div>
+
+      <div class="physical-lineup-card">
+        <div class="lineup-scroll-wrap">
+          <div class="lineup-grid">
+            <!-- Zippo 57.0 mm Datum Line -->
+            <div class="zippo-height-datum" aria-hidden="true">
+              <span class="datum-pill">Zippo Lighter Height Datum: 57.0 mm (2.24")</span>
+            </div>
+
+            <!-- Col 1: Vertical Ruler -->
+            <div class="lineup-ruler-cell" aria-hidden="true">
+              <span class="lr-tick" style="bottom: calc(65 * var(--lu));">65 mm</span>
+              <span class="lr-tick is-ref" style="bottom: calc(57 * var(--lu));">57 Zippo</span>
+              <span class="lr-tick" style="bottom: calc(45 * var(--lu));">45 Slider</span>
+              <span class="lr-tick" style="bottom: calc(24.26 * var(--lu));">24 Quarter</span>
+              <span class="lr-tick" style="bottom: 0;">0 mm</span>
+            </div>
+            <div style="grid-column: 1; grid-row: 2;"></div>
+
+            <!-- Col 2: ISO Bank Card (85.6 × 53.98 mm) -->
+            <div class="lineup-obj-cell" style="grid-column: 2; grid-row: 1;">
+              <div class="lineup-card-ref" style="--cw: 85.6; --ch: 53.98;">
+                <div class="card-chip"></div>
+                <div class="card-meta"><strong>BANK CARD</strong><span>85.6 × 54 mm</span></div>
+              </div>
+            </div>
+            <div class="lineup-lbl-cell" style="grid-column: 2; grid-row: 2;">
+              <strong>85.6×54 mm</strong><span>Credit Card</span><em class="lu-tag is-ref">Pocket Ref</em>
+            </div>
+
+            <!-- Col 3: Zippo Lighter (38 × 57 mm) -->
+            <div class="lineup-obj-cell" style="grid-column: 3; grid-row: 1;">
+              <div class="lineup-img-box" style="--lw: 38.0; --lh: 57.0;">
+                <img src="/images/studio/reference-zippo-lighter-silver.webp" alt="Unbranded Zippo lighter 38x57mm reference" width="407" height="640" loading="lazy" />
+              </div>
+            </div>
+            <div class="lineup-lbl-cell" style="grid-column: 3; grid-row: 2;">
+              <strong>38×57 mm</strong><span>13 mm thick</span><em class="lu-tag is-ref">Zippo Ref</em>
+            </div>
+
+            <!-- Col 4: AirPods Case (45.2 × 60.6 mm) -->
+            <div class="lineup-obj-cell" style="grid-column: 4; grid-row: 1;">
+              <div class="lineup-img-box" style="--lw: 45.2; --lh: 60.6;">
+                <img src="/images/studio/reference-airpods-case-white.webp" alt="Wireless earbud case 45.2x60.6mm reference" width="487" height="640" loading="lazy" />
+              </div>
+            </div>
+            <div class="lineup-lbl-cell" style="grid-column: 4; grid-row: 2;">
+              <strong>45×61 mm</strong><span>21.7 mm thick</span><em class="lu-tag is-ref">Earbud Case</em>
+            </div>
+
+            <!-- Col 5: US Quarter (24.26 mm) -->
+            <div class="lineup-obj-cell" style="grid-column: 5; grid-row: 1;">
+              <div class="lineup-img-box" style="--lw: 24.26; --lh: 24.26;">
+                <img src="/images/studio/reference-us-quarter-silver.webp" alt="US Quarter 24.26mm reference" width="600" height="600" loading="lazy" />
+              </div>
+            </div>
+            <div class="lineup-lbl-cell" style="grid-column: 5; grid-row: 2;">
+              <strong>24.3 mm</strong><span>0.955 in</span><em class="lu-tag is-ref">US Quarter</em>
+            </div>
+
+            <!-- Cols 6–10: 5 Interactive Core Fidget Silhouettes -->
+            {LINEUP_MODELS.map((m, idx) => (
+              <>
+                <button
+                  type="button"
+                  class:list={['lineup-obj-cell', 'is-clickable', { active: m.id === 'poker-45' }]}
+                  style={`grid-column: ${idx + 6}; grid-row: 1;`}
+                  data-lineup-id={m.id}
+                >
+                  <div class="lineup-img-box" style={`--lw: ${m.w}; --lh: ${m.h};`}>
+                    <img src={m.img} alt={`${m.title} ${m.size} true scale`} width="600" height="600" loading="lazy" />
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  class:list={['lineup-lbl-cell', 'is-clickable', { active: m.id === 'poker-45' }]}
+                  style={`grid-column: ${idx + 6}; grid-row: 2;`}
+                  data-lineup-id={m.id}
+                >
+                  <strong>{m.size}</strong>
+                  <span>{m.title}</span>
+                  <em class:list={['lu-tag', { 'is-best': m.best }]}>{m.sub}</em>
+                </button>
+              </>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Hand 45x33mm Slider Palm Reference -->
+      <div class="in-hand-ref-card">
+        <div class="in-hand-photo-col">
+          <img
+            src="/images/studio/edc-poker-slider-in-hand-reference.webp"
+            alt="Real 45x33mm stainless CNC magnetic poker fidget slider held in palm next to metric steel ruler"
+            width="800"
+            height="600"
+            loading="lazy"
+          />
+        </div>
+        <div class="in-hand-guide-col">
+          <span class="spec-type-tag">Pocket Ergonomics &amp; Weight Tiers</span>
+          <h3>Choosing the Right Footprint &amp; Alloy for Your Buyers</h3>
+          <div class="feel-tiers">
+            <div class="feel-tier">
+              <strong>Featherweight Daily Swag (20–45 g · Aluminum / PEI / Carbon)</strong>
+              <p>Zero pocket sag in dress shirts or jeans. Ideal for tech conferences, remote teams, and mass promotional drops under 50 g air-parcel brackets.</p>
+            </div>
+            <div class="feel-tier is-featured">
+              <strong>Balanced Tactile EDC (60–80 g · 45×33 mm Zinc Poker / Haptic Coin)</strong>
+              <p>Footprint smaller than a Zippo lighter (left photo). Delivers satisfying magnetic snap and metallic wrist heft without feeling bulky.</p>
+            </div>
+            <div class="feel-tier">
+              <strong>Collector &amp; Executive Heavyweight (85–148 g · 304SS / Brass / Ratchet)</strong>
+              <p>Dense CNC steel or brass desktop pieces—including acoustic Tuning Forks &amp; Dual-Spring Ratchets built for desk display and premium retail boxes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 8-MODEL MATRIX TABLE -->
+    <section class="section">
+      <div class="section-header-center">
+        <span class="badge">Engineering Reference Table</span>
+        <h2 class="section-title">{sw.tableTitle}</h2>
+      </div>
+      <div class="table-scroll-wrap">
+        <table class="comparison-table size-matrix-table">
+          <thead>
+            <tr>
+              <th>Model &amp; SKU</th>
+              <th>Dimensions (mm)</th>
+              <th>Thickness</th>
+              <th>Est. PEI / Alu</th>
+              <th>Est. Zinc Alloy</th>
+              <th>Est. 304SS CNC</th>
+              <th>Ergonomic Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            {FIDGET_PRESETS.map((p) => {
+              const peiW = Math.max(8, Math.round(p.baseGrams * (1.27 / p.baseDensity)));
+              const aluW = Math.max(14, Math.round(p.baseGrams * (2.70 / p.baseDensity)));
+              const zincW = Math.round(p.baseGrams * (6.60 / p.baseDensity));
+              const ssW = Math.round(p.baseGrams * (7.93 / p.baseDensity));
+              return (
+                <tr>
+                  <td><a href={getLocalizedPath(`/products/${p.slug}`, currentLang)}>{p.label} ({p.sku})</a></td>
+                  <td>{p.wMm} × {p.hMm} mm</td>
+                  <td>{p.thickMm} mm</td>
+                  <td>{peiW} g / {aluW} g</td>
+                  <td><strong>{zincW} g</strong></td>
+                  <td>{ssW} g</td>
+                  <td>{p.carryFeel}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header-center">
+        <span class="badge">Sizing &amp; Weight FAQ</span>
+        <h2 class="section-title">{sw.faqTitle}</h2>
+      </div>
+      <div class="faq-list">
+        {sw.faqs.map((faq, idx) => (
+          <div class:list={['accordion-item', { active: idx === 0 }]}>
+            <button type="button" class="accordion-header">
+              <span>{faq.question}</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <p>{faq.answer}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script is:inline>
+  (function () {
+    var btns = document.querySelectorAll('.size-pill-btn');
+    var lineupBtns = document.querySelectorAll('[data-lineup-id]');
+    var refBtns = document.querySelectorAll('.ref-btn');
+
+    var compareMat = document.getElementById('fs-compare-mat');
+    var calBtn = document.getElementById('fs-cal-btn');
+    var calBar = document.getElementById('fs-cal-bar');
+    var dpiSlider = document.getElementById('fs-dpi-slider');
+    var dpiVal = document.getElementById('fs-dpi-val');
+    var calReset = document.getElementById('fs-cal-reset');
+
+    var refImgFrame = document.getElementById('fs-ref-img-frame');
+    var refCardFrame = document.getElementById('fs-ref-card-frame');
+    var refImg = document.getElementById('fs-ref-img');
+    var refTag = document.getElementById('fs-ref-tag');
+    var refCap = document.getElementById('fs-ref-caption');
+
+    var selFrame = document.getElementById('fs-sel-frame');
+    var selImg = document.getElementById('fs-sel-img');
+    var selTag = document.getElementById('fs-sel-tag');
+    var selCap = document.getElementById('fs-sel-caption');
+
+    var thickBar = document.getElementById('fs-thick-bar');
+    var thickName = document.getElementById('fs-thick-name');
+    var thickRatio = document.getElementById('fs-thick-ratio');
+
+    var REFS = {
+      zippo:   { w: 38.0, h: 57.0, t: 13.0, tag: '38.0 × 57.0 mm', cap: 'Zippo Lighter (13 mm thick)', img: '/images/studio/reference-zippo-lighter-silver.webp' },
+      airpods: { w: 45.2, h: 60.6, t: 21.7, tag: '45.2 × 60.6 mm', cap: 'Earbud Case (21.7 mm thick)', img: '/images/studio/reference-airpods-case-white.webp' },
+      card:    { w: 85.6, h: 53.98, t: 0.8, tag: '85.6 × 53.98 mm', cap: 'ISO Bank Card', img: '' },
+      quarter: { w: 24.26, h: 24.26, t: 1.75, tag: '24.26 mm (0.955")', cap: 'US Quarter (1.75 mm)', img: '/images/studio/reference-us-quarter-silver.webp' }
+    };
+
+    var currentRef = 'zippo';
+    var isCalibrating = false;
+
+    function trackTool(eventName, label) {
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, { tool_name: 'fidget_size_weight_chart', selection: label });
+        }
+      } catch (e) {}
+    }
+
+    function updateRefVisual() {
+      var r = REFS[currentRef] || REFS.zippo;
+      refBtns.forEach(function (rb) { rb.classList.toggle('active', rb.getAttribute('data-ref') === currentRef); });
+      if (currentRef === 'card') {
+        if (refImgFrame) refImgFrame.hidden = true;
+        if (refCardFrame) refCardFrame.hidden = false;
+      } else {
+        if (refCardFrame) refCardFrame.hidden = true;
+        if (refImgFrame) {
+          refImgFrame.hidden = false;
+          refImgFrame.style.setProperty('--obj-w', String(r.w));
+          refImgFrame.style.setProperty('--obj-h', String(r.h));
+        }
+        if (refImg && refImg.getAttribute('src') !== r.img) refImg.setAttribute('src', r.img);
+      }
+      if (refTag) refTag.textContent = r.tag;
+      if (refCap) refCap.textContent = r.cap;
+    }
+
+    function updateAlloyBars(baseGrams, baseDensity) {
+      var mats = [
+        { id: 'pei', d: 1.27 },
+        { id: 'carbon', d: 1.60 },
+        { id: 'alu', d: 2.70 },
+        { id: 'zinc', d: 6.60 },
+        { id: 'ss', d: 7.93 },
+        { id: 'brass', d: 8.50 }
+      ];
+      var maxGrams = Math.max(40, Math.round(baseGrams * (8.50 / baseDensity)));
+      var zincG = Math.round(baseGrams * (6.60 / baseDensity));
+      mats.forEach(function (m) {
+        var g = Math.max(8, Math.round(baseGrams * (m.d / baseDensity)));
+        var pct = Math.min(100, Math.max(10, Math.round((g / maxGrams) * 95)));
+        var bar = document.getElementById('bar-' + m.id);
+        var val = document.getElementById('val-' + m.id);
+        if (bar) bar.style.width = pct + '%';
+        if (val) val.textContent = '~' + g + ' g';
+      });
+      var freight = document.getElementById('fs-spec-freight');
+      if (freight) {
+        var kg100 = Math.max(2, Math.ceil((zincG + 14) * 100 / 1000 * 1.08));
+        freight.textContent = '~' + kg100 + ' kg gross (' + Math.ceil(kg100 / 15) + ' carton)';
+      }
+    }
+
+    function selectPreset(id, emitTrack) {
+      var target = null;
+      btns.forEach(function (b) {
+        var hit = b.getAttribute('data-preset-id') === id;
+        b.classList.toggle('active', hit);
+        if (hit) target = b;
+      });
+      lineupBtns.forEach(function (lb) {
+        lb.classList.toggle('active', lb.getAttribute('data-lineup-id') === id);
+      });
+      if (!target) return;
+
+      var sku = target.getAttribute('data-sku') || '';
+      var href = target.getAttribute('data-href') || '#';
+      var label = target.getAttribute('data-label') || '';
+      var typ = target.getAttribute('data-type') || '';
+      var sizeTxt = target.getAttribute('data-size') || '';
+      var wMm = parseFloat(target.getAttribute('data-w') || '33.6');
+      var hMm = parseFloat(target.getAttribute('data-h') || '45.0');
+      var tMm = parseFloat(target.getAttribute('data-t') || '8.5');
+      var baseG = parseFloat(target.getAttribute('data-grams') || '72');
+      var baseD = parseFloat(target.getAttribute('data-density') || '6.6');
+      var img = target.getAttribute('data-img') || '';
+      var feel = target.getAttribute('data-feel') || '';
+
+      if (selFrame) {
+        selFrame.style.setProperty('--obj-w', String(wMm));
+        selFrame.style.setProperty('--obj-h', String(hMm));
+      }
+      if (selImg && img && selImg.getAttribute('src') !== img) selImg.setAttribute('src', img);
+      if (selTag) selTag.textContent = wMm + ' × ' + hMm + ' mm';
+      if (selCap) selCap.textContent = label + ' · ' + sku;
+
+      if (thickBar) thickBar.style.height = Math.min(20, Math.max(4, tMm * 1.15)).toFixed(1) + 'px';
+      if (thickName) thickName.textContent = 'Selected Side Profile (' + tMm + ' mm)';
+      if (thickRatio) {
+        thickRatio.textContent = (tMm / 13.0).toFixed(2) + '× of Zippo Lighter thickness';
+      }
+
+      document.getElementById('fs-spec-sku').textContent = sku + ' · ' + typ;
+      document.getElementById('fs-spec-heading').textContent = sizeTxt + ' — 6-Alloy Weight';
+      document.getElementById('fs-feel-pill').textContent = feel;
+      document.getElementById('fs-spec-dims').textContent = wMm + ' × ' + hMm + ' mm';
+      document.getElementById('fs-spec-thick').textContent = tMm + ' mm';
+      var skuLink = document.getElementById('fs-sku-link');
+      if (skuLink) skuLink.setAttribute('href', href);
+
+      updateAlloyBars(baseG, baseD);
+      if (emitTrack) trackTool('tool_interaction', sku + '_' + label);
+    }
+
+    function applyCalibration(active, pxPerMm) {
+      isCalibrating = active;
+      if (calBtn) calBtn.classList.toggle('active', active);
+      if (calBar) calBar.hidden = !active;
+      if (compareMat) {
+        compareMat.classList.toggle('is-calibrated', active);
+        if (active) compareMat.style.setProperty('--mm-scale', pxPerMm + 'px');
+        else compareMat.style.removeProperty('--mm-scale');
+      }
+    }
+
+    if (calBtn) {
+      calBtn.addEventListener('click', function () {
+        var next = !isCalibrating;
+        if (next) { currentRef = 'card'; updateRefVisual(); }
+        applyCalibration(next, dpiSlider ? dpiSlider.value : '3.78');
+        trackTool('tool_interaction', next ? 'open_1to1_cal' : 'close_1to1_cal');
+      });
+    }
+    if (dpiSlider) {
+      dpiSlider.addEventListener('input', function () {
+        if (dpiVal) dpiVal.textContent = dpiSlider.value + ' px/mm';
+        applyCalibration(true, dpiSlider.value);
+      });
+    }
+    if (calReset) {
+      calReset.addEventListener('click', function () { applyCalibration(false, '2.3'); });
+    }
+
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { selectPreset(b.getAttribute('data-preset-id'), true); });
+    });
+    lineupBtns.forEach(function (lb) {
+      lb.addEventListener('click', function () {
+        selectPreset(lb.getAttribute('data-lineup-id'), true);
+        var topEl = document.getElementById('fs-size-comparator');
+        if (topEl) topEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    refBtns.forEach(function (rb) {
+      rb.addEventListener('click', function () {
+        currentRef = rb.getAttribute('data-ref') || 'zippo';
+        updateRefVisual();
+        trackTool('tool_interaction', 'ref_' + currentRef);
+      });
+    });
+
+    selectPreset('poker-45', false);
+    updateRefVisual();
+
+    document.querySelectorAll('.accordion-header').forEach(function (hdr) {
+      hdr.addEventListener('click', function () {
+        var item = hdr.parentElement;
+        if (item) item.classList.toggle('active');
+      });
+    });
+  })();
+</script>
+
+<style>
+  .size-preset-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 1.75rem; }
+  .size-pill-btn {
+    display: flex; flex-direction: column; align-items: center; padding: 0.6rem 0.9rem;
+    border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a;
+    cursor: pointer; transition: all 0.16s ease; min-width: 104px;
+  }
+  .size-pill-btn strong { font-size: 0.9rem; font-weight: 800; }
+  .size-pill-btn span { font-size: 0.72rem; color: #64748b; }
+  .size-pill-btn.active, .size-pill-btn:hover { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .size-pill-btn.active span, .size-pill-btn:hover span { color: #38bdf8; }
+
+  .comparator-stage { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 1.75rem; align-items: stretch; }
+  .comparator-visual-box, .comparator-spec-card {
+    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.45rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05); min-width: 0; max-width: 100%;
+  }
+
+  .ref-switcher-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.85rem; }
+  .ref-switcher-bar { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .ref-btn {
+    padding: 0.36rem 0.6rem; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc;
+    color: #334155; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.14s ease;
+  }
+  .ref-btn.active, .ref-btn:hover { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .calibrate-toggle-btn {
+    padding: 0.34rem 0.65rem; border-radius: 999px; border: 1px solid #0284c7; background: #ffffff;
+    color: #0284c7; font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .calibrate-toggle-btn.active, .calibrate-toggle-btn:hover { background: #0284c7; color: #ffffff; }
+
+  .calibration-bar[hidden] { display: none !important; }
+  .calibration-bar { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 0.75rem 0.9rem; margin-bottom: 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .cal-copy strong { display: block; font-size: 0.82rem; color: #0c4a6e; margin-bottom: 0.12rem; }
+  .cal-copy span { font-size: 0.75rem; color: #0369a1; line-height: 1.35; }
+  .cal-controls { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .cal-controls input[type="range"] { flex: 1 1 160px; margin: 0; accent-color: #0284c7; cursor: pointer; }
+  .cal-val { font-size: 0.75rem; font-weight: 800; color: #0369a1; white-space: nowrap; }
+  .cal-reset-btn { padding: 0.28rem 0.6rem; border-radius: 6px; border: 1px solid #94a3b8; background: #ffffff; color: #334155; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+
+  .physical-compare-mat {
+    --mm-scale: 2.35px;
+    background-color: #f8fafc;
+    background-image: linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+    background-size: 23.5px 23.5px;
+    border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.15rem 0.8rem 0.9rem; margin-bottom: 1rem;
+  }
+  .physical-compare-mat.is-calibrated { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .compare-baseline-grid { display: flex; align-items: flex-end; justify-content: space-around; gap: 0.65rem; min-height: 195px; }
+  .mat-vertical-ruler { position: relative; width: 46px; height: calc(75 * var(--mm-scale)); border-right: 1.5px solid #94a3b8; flex-shrink: 0; margin-bottom: 24px; }
+  .vr-tick { position: absolute; right: 5px; transform: translateY(50%); font-size: 0.62rem; font-weight: 700; color: #64748b; white-space: nowrap; }
+
+  .physical-obj-col { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; min-width: 0; }
+  .caliper-tag { font-size: 0.72rem; font-weight: 700; color: #475569; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.16rem 0.5rem; white-space: nowrap; }
+  .caliper-tag.is-primary { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .physical-item-frame[hidden], .physical-card-frame[hidden] { display: none !important; }
+  .physical-item-frame {
+    width: calc(var(--obj-w) * var(--mm-scale));
+    height: calc(var(--obj-h) * var(--mm-scale));
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: width 0.22s ease, height 0.22s ease;
+  }
+  .physical-item-frame img { width: 100%; height: 100%; display: block; object-fit: contain; filter: drop-shadow(0 5px 8px rgba(15, 23, 42, 0.22)); }
+
+  .physical-card-frame {
+    width: calc(var(--card-w) * var(--mm-scale)); height: calc(var(--card-h) * var(--mm-scale));
+    border-radius: 9px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid #334155; padding: 0.55rem; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
+  }
+  .card-chip { width: 22px; height: 16px; border-radius: 4px; background: linear-gradient(135deg, #fde68a, #d97706); border: 1px solid rgba(255, 255, 255, 0.35); }
+  .card-brand { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.08em; color: #f8fafc; }
+  .card-dims { font-size: 0.58rem; color: #94a3b8; font-weight: 600; }
+  .circle-caption { font-size: 0.78rem; font-weight: 700; color: #334155; text-align: center; }
+  .visual-vs { font-weight: 800; font-size: 0.9rem; color: #64748b; text-transform: uppercase; align-self: center; }
+
+  .thickness-compare-strip { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.8rem 0.95rem; }
+  .thick-strip-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.78rem; margin-bottom: 0.55rem; }
+  .thick-strip-head strong { color: #0f172a; }
+  .thick-strip-head span { color: #0369a1; font-weight: 700; }
+  .thick-bars-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .thick-row-item { display: flex; flex-direction: column; gap: 0.25rem; }
+  .thick-name { font-size: 0.72rem; font-weight: 600; color: #475569; }
+  .thick-bar-track { height: 26px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0 0.5rem; display: flex; align-items: center; }
+  .thick-edge-bar { width: 100%; border-radius: 2px; display: block; transition: height 0.2s ease; }
+  .thick-edge-bar.is-ref { background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 55%, #475569 100%); border: 1px solid #64748b; }
+  .thick-edge-bar.is-cyan { background: linear-gradient(180deg, #bae6fd 0%, #0284c7 55%, #0c4a6e 100%); border: 1px solid #075985; }
+
+  .spec-type-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #0369a1; background: #e0f2fe; padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.5rem; }
+  .spec-card-head h3 { margin: 0 0 0.9rem; font-size: 1.24rem; color: #0f172a; }
+
+  .alloy-weight-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem; margin-bottom: 1.15rem; }
+  .aw-header { display: flex; justify-content: space-between; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.65rem; font-size: 0.8rem; color: #0f172a; }
+  .feel-pill { font-size: 0.7rem; font-weight: 700; color: #065f46; background: #d1fae5; padding: 0.16rem 0.55rem; border-radius: 999px; }
+  .aw-bars { display: flex; flex-direction: column; gap: 0.48rem; }
+  .aw-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 52px; align-items: center; gap: 0.55rem; }
+  .aw-name { font-size: 0.75rem; font-weight: 600; color: #334155; }
+  .aw-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .aw-fill { height: 100%; display: block; border-radius: 999px; transition: width 0.25s ease; }
+  .fill-pei { background: #f59e0b; }
+  .fill-carbon { background: #334155; }
+  .fill-alu { background: #38bdf8; }
+  .fill-zinc { background: #0284c7; }
+  .fill-ss { background: #475569; }
+  .fill-brass { background: #b45309; }
+  .aw-val { font-size: 0.78rem; color: #0f172a; text-align: right; font-weight: 800; }
+
+  .spec-dl { display: grid; gap: 0.55rem; margin: 0 0 1.25rem; }
+  .spec-dl > div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.4rem; }
+  .spec-dl dt { font-size: 0.84rem; font-weight: 600; color: #475569; }
+  .spec-dl dd { margin: 0; font-size: 0.88rem; font-weight: 700; color: #0f172a; text-align: right; }
+  .spec-card-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+  /* SHARED BASELINE LINEUP */
+  .physical-lineup-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.25rem; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05); margin-bottom: 1.75rem; }
+  .lineup-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .lineup-grid {
+    --lu: 2.0px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 46px auto repeat(8, auto);
+    column-gap: 0.9rem;
+    row-gap: 0.6rem;
+    align-items: end;
+    min-width: 960px;
+    padding: 2.3rem 1rem 0.95rem;
+    background-color: #f8fafc;
+    background-image: linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+    background-size: 100% calc(10 * var(--lu));
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+  }
+  .zippo-height-datum {
+    grid-column: 1 / -1; grid-row: 1; align-self: end;
+    height: calc(57.0 * var(--lu));
+    border-top: 1.5px dashed #0284c7; border-bottom: 1.5px solid #94a3b8;
+    position: relative; pointer-events: none; z-index: 1;
+  }
+  .datum-pill {
+    position: absolute; left: 54px; top: -1.55rem; font-size: 0.7rem; font-weight: 800;
+    color: #0369a1; background: #e0f2fe; border: 1px solid #bae6fd; padding: 0.14rem 0.55rem; border-radius: 999px; white-space: nowrap;
+  }
+  .lineup-ruler-cell { grid-column: 1; grid-row: 1; align-self: end; position: relative; width: 46px; height: calc(68 * var(--lu)); border-right: 1.5px solid #94a3b8; z-index: 2; }
+  .lr-tick { position: absolute; right: 5px; transform: translateY(50%); font-size: 0.62rem; font-weight: 700; color: #64748b; white-space: nowrap; }
+  .lr-tick.is-ref { color: #0284c7; font-weight: 800; }
+
+  .lineup-obj-cell { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: center; background: transparent; border: none; padding: 0; margin: 0; }
+  .lineup-obj-cell.is-clickable, .lineup-lbl-cell.is-clickable { cursor: pointer; }
+  .lineup-card-ref {
+    width: calc(var(--cw) * var(--lu)); height: calc(var(--ch) * var(--lu));
+    border-radius: 8px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid #334155; padding: 0.45rem 0.55rem; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 5px 12px rgba(15, 23, 42, 0.22);
+  }
+  .lineup-card-ref .card-meta { display: flex; flex-direction: column; gap: 0.08rem; text-align: left; }
+  .lineup-card-ref .card-meta strong { font-size: 0.64rem; color: #f8fafc; letter-spacing: 0.06em; }
+  .lineup-card-ref .card-meta span { font-size: 0.6rem; color: #94a3b8; font-weight: 600; }
+
+  .lineup-img-box { width: calc(var(--lw) * var(--lu)); height: calc(var(--lh) * var(--lu)); display: flex; align-items: flex-end; justify-content: center; border-radius: 8px; transition: transform 0.16s ease, box-shadow 0.16s ease; }
+  .lineup-img-box img { width: 100%; height: 100%; display: block; object-fit: contain; filter: drop-shadow(0 4px 7px rgba(15, 23, 42, 0.22)); }
+  .lineup-obj-cell.is-clickable:hover .lineup-img-box { transform: translateY(-2px); }
+  .lineup-obj-cell.active .lineup-img-box { box-shadow: 0 0 0 3px #0284c7; }
+
+  .lineup-lbl-cell { display: flex; flex-direction: column; align-items: center; gap: 0.08rem; background: transparent; border: 1.5px solid transparent; border-radius: 8px; padding: 0.35rem 0.3rem; transition: all 0.14s ease; }
+  .lineup-lbl-cell.is-clickable:hover { background: #ffffff; border-color: #93c5fd; }
+  .lineup-lbl-cell.active { background: #ffffff; border-color: #0284c7; box-shadow: 0 3px 10px rgba(2, 132, 199, 0.14); }
+  .lineup-lbl-cell strong { font-size: 0.82rem; color: #0f172a; font-weight: 800; line-height: 1.2; }
+  .lineup-lbl-cell span { font-size: 0.7rem; color: #475569; line-height: 1.2; }
+  .lu-tag { font-style: normal; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; padding: 0.12rem 0.42rem; border-radius: 999px; background: #e2e8f0; color: #334155; margin-top: 0.12rem; white-space: nowrap; }
+  .lu-tag.is-ref { background: #cbd5e1; color: #0f172a; }
+  .lu-tag.is-best { background: #fef3c7; color: #92400e; }
+
+  .in-hand-ref-card {
+    display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 1.5rem; align-items: center;
+    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.4rem; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  }
+  .in-hand-photo-col { min-width: 0; max-width: 100%; overflow: hidden; border-radius: 10px; border: 1px solid #e2e8f0; }
+  .in-hand-photo-col img { width: 100%; height: auto; display: block; object-fit: cover; }
+  .in-hand-guide-col { min-width: 0; max-width: 100%; }
+  .in-hand-guide-col h3 { margin: 0 0 0.85rem; font-size: 1.22rem; color: #0f172a; }
+  .feel-tiers { display: flex; flex-direction: column; gap: 0.75rem; }
+  .feel-tier { padding: 0.75rem 0.95rem; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; }
+  .feel-tier.is-featured { background: #f0f9ff; border-color: #bae6fd; }
+  .feel-tier strong { display: block; font-size: 0.88rem; color: #0f172a; margin-bottom: 0.2rem; }
+  .feel-tier p { margin: 0; font-size: 0.83rem; color: #475569; line-height: 1.48; }
+
+  .table-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #e2e8f0; border-radius: 12px; }
+  .size-matrix-table { width: 100%; border-collapse: collapse; min-width: 680px; background: #ffffff; }
+  .size-matrix-table thead th { background: #0f172a; color: #ffffff; text-align: left; padding: 0.85rem 1rem; font-size: 0.85rem; font-weight: 700; }
+  .size-matrix-table tbody td { padding: 0.8rem 1rem; border-top: 1px solid #e2e8f0; font-size: 0.88rem; color: #1e293b; }
+  .size-matrix-table tbody tr:hover td { background-color: #f1f5f9; }
+  .size-matrix-table tbody td a { color: #0284c7; font-weight: 600; text-decoration: underline; }
+
+  @media (max-width: 960px) {
+    .comparator-stage, .in-hand-ref-card { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .physical-compare-mat:not(.is-calibrated) { --mm-scale: 1.48px; padding: 0.9rem 0.45rem; }
+    .compare-baseline-grid { min-height: 145px; }
+    .mat-vertical-ruler { width: 40px; }
+    .thick-bars-row { grid-template-columns: minmax(0, 1fr); }
+    .aw-row { grid-template-columns: 105px minmax(0, 1fr) 48px; }
+    .spec-dl > div { flex-direction: column; gap: 0.15rem; }
+    .spec-dl dd { text-align: left; }
+    .spec-card-actions .btn { width: 100%; justify-content: center; text-align: center; }
+  }
+</style>
