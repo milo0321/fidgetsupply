@@ -1075,8 +1075,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Metallurgischer Vergleich von Vakuum-PVD-Titannitrid, Typ-II/III-Aluminiumeloxal, Stonewash-Trowalisierung und handpolierter Antik-Bronze/Silber-Galvanik.'
     },
     fr: {
-      title: 'Revêtement PVD, Anodisation Dure Type-III, Stonewash & Patine Antique : Guide des Finitions Métal EDC',
-      summary: 'Comparaison métallurgique du PVD sous vide, de l’anodisation aluminium Type-II/III, du stonewash au tonneau et du placage bronze/argent antique brossé à la main.'
+      title: 'Revêtement PVD, Anodisation + Stonewash Métal ($0.74+)',
+      summary: 'PVD titane, anodisation dure Type-III aluminium 6063, stonewash et patine bronze antique sur 140 moules ($0 moule, MOQ 50 pcs).'
     },
     nl: {
       title: 'PVD-Coating, Type-III Hard Anodiseren, Stonewash & Antieke Patina: Oppervlakte-afwerking voor Metalen Fidgets',
@@ -1157,8 +1157,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Hoe promotiebureaus, SaaS-marketeers en HR-directeuren gepersonaliseerde metalen bureaufidgets kiezen in 3 budgetklassen vanaf 100 stuks MOQ.'
     },
     es: {
-      title: 'Regalos Corporativos Ejecutivos, Swag VIP para Ferias Tech y Cajas de Onboarding: Guía de Fidgets de Metal',
-      summary: 'Cómo las agencias promocionales, equipos SaaS y directores de RR. HH. eligen fidgets metálicos personalizados en 3 niveles de presupuesto desde 100 unidades.'
+      title: 'Regalos Corporativos + Swag VIP con Logo ($2.50+)',
+      summary: 'Cómo elegir fidgets metálicos ejecutivos y swag VIP en 3 presupuestos ($2.50–$45): láser 50W desde 100 uds., $0 molde, muestra 1 ud.'
     },
     it: {
       title: 'Regali Aziendali Direzionali, VIP Swag per Fiere Tech e Welcome Box: Guida ai Fidget in Metallo',
@@ -1297,8 +1297,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Technik- und Handelsleitfaden für 2-in-1-Flaschenöffner-Slider, Karabiner-Clicker, nicht-radioaktive Strontiumaluminat-Leuchteinlagen und 1,5×6-mm-Slots.'
     },
     fr: {
-      title: 'Fidgets EDC Métal Multifonctions 2-en-1 : Décapsuleur, Mousqueton Porte-Clés & Inserts Luminescents Nocturnes',
-      summary: 'Guide technique et retail des sliders décapsuleurs 2-en-1, porte-clés mousquetons, inserts photoluminescents au strontium non radioactifs et rainures 1,5×6 mm.'
+      title: 'Fidget Décapsuleur 2-en-1 + Insert Lumineux ($1.55+)',
+      summary: 'Sliders décapsuleurs 2-en-1, mousquetons EDC et inserts photoluminescents sans tritium radioactif ($0 moule, MOQ 50 pcs, 1 pce échantillon).'
     },
     nl: {
       title: 'Multifunctionele 2-in-1 Flessenopener, Sleutelhanger-karabijnhaak & Lichtgevende Metalen EDC-fidgets',
@@ -1477,8 +1477,8 @@ const INSIGHT_META_ALL: Record<string, Record<SupportedLanguage, { title: string
       summary: 'Komplett tribologi- og tuningguide for 0,13/0,18 mm PTFE-tape, silisiumnitrid (Si3N4) keramiske kuler, fosforbronsefjærer og tørr IPA-rensing av R188-lagre.'
     },
     fi: {
-      title: 'Liukuteippi (PTFE 0,13/0,18 mm) & R188 Laakerit — Huolto-opas',
-      summary: 'Liukuteippi metallislidereihin (0,13/0,18 mm PTFE-teflon), Si3N4-keraamikuulat & R188-laakerien puhdistus ($0 muotti, MOQ 50, maksullinen 1 kpl näyte).'
+      title: 'Liukuteippi (PTFE) + R188 Laakerit — Huolto-opas',
+      summary: 'Liukuteippi metallislidereihin (0,13/0,18 mm PTFE), Si3N4-kuulat & R188-laakerien huolto ($0 muotti, MOQ 50, 1 kpl näyte).'
     },
     pl: {
       title: 'Taśma PTFE Teflon, Kulki Ceramiczne Si3N4 i Konserwacja Łożysk R188: Przewodnik Tuningu i Części Zamiennych EDC',

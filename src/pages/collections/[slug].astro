@@ -254,25 +254,25 @@ const breadcrumbSchema = {
 };
 
 const COLLECTION_SEO_TITLES: Record<string, string> = {
-  'magnetic-fidget-sliders': `Magnetic Textured Fidget Sliders ($${minColPrice}+ · 54 Molds)`,
-  'metal-fidget-spinners-gyros': `Metal Fidget Spinner & R188 CNC Gyros ($${minColPrice}+ · MOQ 50)`,
-  'mechanical-edc-fidgets': `Mechanical Fidget Toys + Ratchet EDC ($${minColPrice}+ · Sample)`,
+  'magnetic-fidget-sliders': `Magnetic Textured Fidget Sliders ($${minColPrice}+ · MOQ 50)`,
+  'metal-fidget-spinners-gyros': `Metal Fidget Spinner + R188 CNC Gyros ($${minColPrice}+)`,
+  'mechanical-edc-fidgets': `Mechanical EDC Fidgets + Ratchet Toys ($${minColPrice}+)`,
   'edc-gourds-hand-pieces': `Wholesale Metal EDC Gourds & Hand Pieces ($${minColPrice}+ · MOQ 50)`,
   'haptic-fidget-coins': `Haptic Coins & Clicker Fidget Coins ($${minColPrice}+ · MOQ 50)`,
-  'magnetic-fidget-rings': `Magnetic Fidget Ring & Bearing Spinner Rings ($${minColPrice}+)`,
-  'custom-logo-metal-fidgets': `Custom Logo Metal Fidgets: 28 Laser Molds ($${minColPrice}+)`,
+  'magnetic-fidget-rings': `Magnetic Fidget Rings + Bearing Spinners ($${minColPrice}+)`,
+  'custom-logo-metal-fidgets': `Branded Fidget Spinners + Logo Sliders ($${minColPrice}+)`,
   'tuning-fork-fidget-sliders': `Tuning Fork Sliders & Acoustic EDC Wholesale ($${minColPrice}+)`,
   'cnc-stainless-steel-pei-edc': `CNC Stainless, PEI & Zr702 Fidgets ($${minColPrice}+ · 1-Pc Sample)`
 };
 const COLLECTION_SEO_DESCS: Record<string, string> = {
-  'magnetic-fidget-sliders': `Magnetic textured fidget sliders, magnetic slider fidgets & magnet slides: ${products.length} molds ($${minColPrice}+), $0 mold, MOQ 50, 50W laser, 1-pc sample.`,
+  'magnetic-fidget-sliders': `Magnetic textured fidget sliders & haptic metal slides: ${products.length} molds ($${minColPrice}+), $0 mold, MOQ 50, 50W laser logo, 1-pc paid sample.`,
   'haptic-fidget-coins': `Wholesale haptic coins, clicker coins & magnetic fidget coins: ${products.length} metal molds ($${minColPrice}–$${maxColPrice}), $0 mold, MOQ 50, 1-pc paid sample.`,
-  'magnetic-fidget-rings': `Magnetic fidget ring, magnetic fidget rings & ball bearing spinner ring: ${products.length} CNC molds ($${minColPrice}–$${maxColPrice}), $0 mold, MOQ 50.`,
-  'metal-fidget-spinners-gyros': `Metal fidget spinner, metal fidget spinner toy & R188 CNC gyros: ${products.length} molds ($${minColPrice}–$${maxColPrice}), $0 mold, MOQ 50, 1-pc sample.`,
+  'magnetic-fidget-rings': `Magnetic fidget rings & ball bearing spinner rings: ${products.length} CNC molds ($${minColPrice}–$${maxColPrice}), $0 mold, MOQ 50, 1-pc paid sample.`,
+  'metal-fidget-spinners-gyros': `Metal fidget spinner & R188 CNC gyroscopes: ${products.length} molds ($${minColPrice}–$${maxColPrice}), $0 mold fee, MOQ 50 blank, 1-pc paid sample.`,
   'tuning-fork-fidget-sliders': `Tuning fork sliders & acoustic resonance 2,800Hz fidgets (${products.length} ready molds: $${minColPrice}–$${maxColPrice} EXW, $0 mold, MOQ 50, 1-pc sample OK).`,
-  'custom-logo-metal-fidgets': `28 flat-panel 50W fiber-laser custom logo metal fidgets ($${minColPrice}–$${maxColPrice}, +$0.15/pc, $0 mold, MOQ 100 pcs, free 12h vector logo proof).`,
+  'custom-logo-metal-fidgets': `Branded fidget spinners & flat-bezel logo sliders: 28 molds ($${minColPrice}–$${maxColPrice}, +$0.15 laser, $0 mold, MOQ 100, 12h free digital proof).`,
   'edc-gourds-hand-pieces': `Wholesale metal EDC gourds, Baoding hand pieces & stash capsules: ${products.length} ready molds ($${minColPrice}–$${maxColPrice}). $0 mold fee, MOQ 50 pcs, 50W laser logo.`,
-  'mechanical-edc-fidgets': `Wholesale mechanical EDC fidgets, ratchet sliders & bolt-action desk toys: ${products.length} molds ($${minColPrice}–$${maxColPrice}). $0 mold fee, MOQ 50 pcs, 1-pc sample.`,
+  'mechanical-edc-fidgets': `Wholesale mechanical EDC fidgets, ratchet sliders & bolt-action toys: ${products.length} molds ($${minColPrice}–$${maxColPrice}), $0 mold, MOQ 50, 1-pc paid sample.`,
   'cnc-stainless-steel-pei-edc': `Wholesale PEI EDC (Amber Ultem), 5-axis CNC 304/316 stainless steel & Zr702 fidgets: ${products.length} molds ($${minColPrice}–$${maxColPrice}). $0 mold, MOQ 50, 1-pc sample.`
 };
 const cleanShortName = collection.shortName.replace(/^[^\w]+/, '').trim();
@@ -381,8 +381,12 @@ const COL_LOCALE_TITLES: Record<string, Partial<Record<string, string>>> = {
     cs: `EDC Fidget Slider & Magnetický Posuvník ($${minColPrice}+)`
   },
   'metal-fidget-spinners-gyros': {
-    sv: `Fidget Spinner Metall + R188 ($${minColPrice}+ · Prov)`,
+    sv: `Fidget Spinner Metal + R188 ($${minColPrice}+ · 50 st)`,
+    es: `Fidget Spinners Metal + Giroscopios ($${minColPrice}+)`,
     fi: `Metallinen Fidget Spinner + Gyro ($${minColPrice}+ · Näyte)`
+  },
+  'mechanical-edc-fidgets': {
+    it: `Fidget EDC Meccanici + Cricchetto ($${minColPrice}+)`
   },
   'haptic-fidget-coins': {
     de: `Haptic Coins + Metall Fidget Coin ($${minColPrice}+ · Muster)`,

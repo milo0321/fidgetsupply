@@ -2350,9 +2350,11 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
       ? `${p.skuDisplay} ${locTitle} (Drehring Aluminium & Magnetring: $${p.tier500}–$${p.tier50}, $0 Formkosten, MOQ 50 Stk.). ${shortMat}, ${p.weight}.`
       : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 Formkosten, MOQ 50 Stk.). ${shortMat}, ${p.weight}, 50W-Laserlogo ab 100 Stk.`,
     fr: `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 frais de moule, MOQ 50 pcs). ${shortMat}, ${p.weight}, logo laser fibre 50W dès 100 pcs.`,
-    nl: isSpinner
-      ? `${p.skuDisplay} ${locTitle} (Gyrospinner & Metalen Fidget Spinner: $${p.tier500}–$${p.tier50}, $0 matrijs, MOQ 50 st.). ${shortMat}, 50W-laser.`
-      : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 matrijskosten, MOQ 50 st.). ${shortMat}, ${p.weight}, 50W-laserlogo vanaf 100 st.`,
+    nl: p.sku === 'FS-022'
+      ? `${p.skuDisplay} Erwtenpeul 9-Magneet Metalen Slider ($${p.tier500}–$${p.tier50}, $0 matrijs, MOQ 50 st., 1 st. sample). ${shortMat}, 50W-laserlogo.`
+      : isSpinner
+        ? `${p.skuDisplay} ${locTitle} (Gyrospinner & Metalen Fidget Spinner: $${p.tier500}–$${p.tier50}, $0 matrijs, MOQ 50 st.). ${shortMat}, 50W-laser.`
+        : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 matrijskosten, MOQ 50 st.). ${shortMat}, ${p.weight}, 50W-laserlogo vanaf 100 st.`,
     es: `${p.skuDisplay} ${locTitle} (Precio $${p.tier500}–$${p.tier50}, $0 molde, MOQ 50 uds.). ${shortMat}, ${p.weight}, láser 50W desde 100 uds.`,
     it: `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 stampo, MOQ 50 pz.). ${shortMat}, ${p.weight}, logo laser 50W da 100 pz.`,
     pt: `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 molde, MOQ 50 un.). ${shortMat} Cinza Cromo, ${p.weight}, laser 50W (100 un.).`,
@@ -2372,9 +2374,11 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
     cs: isRing
       ? `${p.skuDisplay} Magnetický Fidget Prsten · ${locTitle} ($${p.tier500}–$${p.tier50}, $0 forma, MOQ 50 ks). ${shortMat}, ${p.weight}, 1 ks vzorek.`
       : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 forma, MOQ 50 ks). ${shortMat}, ${p.weight}, 50W laserové logo od 100 ks.`,
-    ru: isRing
-      ? `${p.skuDisplay} Кольцо спиннер · ${locTitle} ($${p.tier500}–$${p.tier50}, $0 пресс-форма, MOQ 50 шт. · образец 1 шт.). ${shortMat}, лазер 50W.`
-      : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 пресс-форма, MOQ 50 шт.). ${shortMat}, ${p.weight}, лазерный логотип 50W от 100 шт.`,
+    ru: p.sku === 'FS-077'
+      ? `${p.skuDisplay} Спиннер 2 Подшипника · Схема Сборки (12 магнитов N50, $${p.tier500}–$${p.tier50}, $0 форма, MOQ 50 шт., образец 1 шт.).`
+      : isRing
+        ? `${p.skuDisplay} Кольцо спиннер · ${locTitle} ($${p.tier500}–$${p.tier50}, $0 пресс-форма, MOQ 50 шт. · образец 1 шт.). ${shortMat}, лазер 50W.`
+        : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 пресс-форма, MOQ 50 шт.). ${shortMat}, ${p.weight}, лазерный логотип 50W от 100 шт.`,
     ja: `${p.skuDisplay} ${locTitle}（卸売 $${p.tier500}〜$${p.tier50}、金型代$0、MOQ 50個）。${shortMat}・${p.weight}、100個〜50Wレーザー名入れ対応。`,
     ko: p.tuningFork
       ? `극성중공 ${p.skuDisplay} 소리굽쇠·튜닝포크 ($${p.tier500}–$${p.tier50}, 금형비 $0, 1개 유료샘플·MOQ 50개). ${shortMat} ${p.weight} 공장 직판.`
@@ -2432,9 +2436,13 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
                                       ? 'FS-074 6063 Aluminium Fidget Spinner ($9.13+)'
                                       : lang === 'de' && p.sku === 'FS-047'
                                         ? 'FS-047 6063 Aluminium Magnet-Slider N52 ($3.18+)'
-                                        : lang === 'it' && p.sku === 'FS-050'
-                                          ? 'FS-050 Infinity Cube Slider 26 Magneti N50 ($6.16+)'
-                                          : `${p.skuDisplay} ${locTitle} ($${p.tier500}+)`;
+                                        : lang === 'ru' && p.sku === 'FS-077'
+                                          ? 'FS-077 Спиннер 2 Подшипника (Схема Сборки) ($11.68+)'
+                                          : lang === 'nl' && p.sku === 'FS-022'
+                                            ? 'FS-022 Erwtenpeul 9-Magneet Metalen Slider ($4.03+)'
+                                            : lang === 'it' && p.sku === 'FS-050'
+                                              ? 'FS-050 Infinity Cube Slider 26 Magneti N50 ($6.16+)'
+                                              : `${p.skuDisplay} ${locTitle} ($${p.tier500}+)`;
   const metaDescription = META_DESC_MAP[lang] || overview.slice(0, 153);
 
   return {
