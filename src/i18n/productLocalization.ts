@@ -2348,13 +2348,19 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
     en: p.metaDescription && p.metaDescription.length <= 155 ? p.metaDescription : overview.slice(0, 153),
     de: isRing
       ? `${p.skuDisplay} ${locTitle} (Drehring Aluminium & Magnetring: $${p.tier500}–$${p.tier50}, $0 Formkosten, MOQ 50 Stk.). ${shortMat}, ${p.weight}.`
-      : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 Formkosten, MOQ 50 Stk.). ${shortMat}, ${p.weight}, 50W-Laserlogo ab 100 Stk.`,
+      : p.sku === 'FS-059'
+        ? `${p.skuDisplay} Leuchtender Werbe-Slider ABS ($${p.tier500}–$${p.tier50}, 14g): $0 Formkosten, 1-Stk. Muster OK, MOQ 50 Stk. blanko oder 100 Stk. UV-/50W-Laserlogo.`
+        : p.sku === 'FS-025'
+          ? `${p.skuDisplay} Royal Jack Zwei-Farben Poker Magnet-Slider (72g Zamak #3, $${p.tier500}–$${p.tier50}): $0 Werkzeugkosten, 1-Stk. Muster OK, MOQ 50 / 100 Laserlogo.`
+          : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 Formkosten, MOQ 50 Stk.). ${shortMat}, ${p.weight}, 50W-Laserlogo ab 100 Stk.`,
     fr: `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 frais de moule, MOQ 50 pcs). ${shortMat}, ${p.weight}, logo laser fibre 50W dès 100 pcs.`,
     nl: p.sku === 'FS-022'
       ? `${p.skuDisplay} Erwtenpeul 9-Magneet Metalen Slider ($${p.tier500}–$${p.tier50}, $0 matrijs, MOQ 50 st., 1 st. sample). ${shortMat}, 50W-laserlogo.`
-      : isSpinner
-        ? `${p.skuDisplay} ${locTitle} (Gyrospinner & Metalen Fidget Spinner: $${p.tier500}–$${p.tier50}, $0 matrijs, MOQ 50 st.). ${shortMat}, 50W-laser.`
-        : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 matrijskosten, MOQ 50 st.). ${shortMat}, ${p.weight}, 50W-laserlogo vanaf 100 st.`,
+      : p.sku === 'FS-136'
+        ? `${p.skuDisplay} EDC 39-magneet N52 4-lagers slider (116g, $${p.tier500}–$${p.tier50}): $0 matrijskosten, 1 st. betaalde sample OK, MOQ 50 st. + 50W laserlogo.`
+        : isSpinner
+          ? `${p.skuDisplay} ${locTitle} (Gyrospinner & Metalen Fidget Spinner: $${p.tier500}–$${p.tier50}, $0 matrijs, MOQ 50 st.). ${shortMat}, 50W-laser.`
+          : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 matrijskosten, MOQ 50 st.). ${shortMat}, ${p.weight}, 50W-laserlogo vanaf 100 st.`,
     es: `${p.skuDisplay} ${locTitle} (Precio $${p.tier500}–$${p.tier50}, $0 molde, MOQ 50 uds.). ${shortMat}, ${p.weight}, láser 50W desde 100 uds.`,
     it: `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 stampo, MOQ 50 pz.). ${shortMat}, ${p.weight}, logo laser 50W da 100 pz.`,
     pt: `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 molde, MOQ 50 un.). ${shortMat} Cinza Cromo, ${p.weight}, laser 50W (100 un.).`,
@@ -2366,7 +2372,9 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
       : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 værktøjsgebyr, MOQ 50 stk.). ${shortMat}, ${p.weight}, SKF/R188 & 50W laserlogo.`,
     no: p.sku === 'FS-048'
       ? `${p.skuDisplay} Pianotangenter-slider (32 magneter N45, $${p.tier500}–$${p.tier50}, $0 formgebyr, MOQ 50 stk., 1 stk prøve). ${shortMat}, 50W laserlogo.`
-      : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 verktøygebyr, MOQ 50 stk.). ${shortMat}, ${p.weight}, 50W fiberlaser gravering.`,
+      : p.sku === 'FS-006'
+        ? `${p.skuDisplay} Delta Trekant 5-magnet N35 slider (65g Zamak #3, $${p.tier500}–$${p.tier50}): $0 formgebyr, 1 stk prøve OK, MOQ 50 blank / 100 med 50W laserlogo.`
+        : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 verktøygebyr, MOQ 50 stk.). ${shortMat}, ${p.weight}, 50W fiberlaser gravering.`,
     fi: isSpinner
       ? `${p.skuDisplay} ${locTitle} (fidget spinner omalla painatuksella: $${p.tier500}–$${p.tier50}, $0 muottikulu, MOQ 50 kpl). ${shortMat}, 50W laser.`
       : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 muottikulu, MOQ 50 kpl). ${shortMat}, ${p.weight}, omalla painatuksella / 50W laser.`,
@@ -2376,10 +2384,14 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
       : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 forma, MOQ 50 ks). ${shortMat}, ${p.weight}, 50W laserové logo od 100 ks.`,
     ru: p.sku === 'FS-077'
       ? `${p.skuDisplay} Спиннер 2 Подшипника · Схема Сборки (12 магнитов N50, $${p.tier500}–$${p.tier50}, $0 форма, MOQ 50 шт., образец 1 шт.).`
-      : isRing
-        ? `${p.skuDisplay} Кольцо спиннер · ${locTitle} ($${p.tier500}–$${p.tier50}, $0 пресс-форма, MOQ 50 шт. · образец 1 шт.). ${shortMat}, лазер 50W.`
-        : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 пресс-форма, MOQ 50 шт.). ${shortMat}, ${p.weight}, лазерный логотип 50W от 100 шт.`,
-    ja: `${p.skuDisplay} ${locTitle}（卸売 $${p.tier500}〜$${p.tier50}、金型代$0、MOQ 50個）。${shortMat}・${p.weight}、100個〜50Wレーザー名入れ対応。`,
+      : p.sku === 'FS-001'
+        ? `${p.skuDisplay} Poker King двухцветный магнитный слайдер (Zamak #3, 99г, $${p.tier500}–$${p.tier50}): $0 оснастка, платный образец 1 шт., MOQ 50 шт. + лазер 50W.`
+        : isRing
+          ? `${p.skuDisplay} Кольцо спиннер · ${locTitle} ($${p.tier500}–$${p.tier50}, $0 пресс-форма, MOQ 50 шт. · образец 1 шт.). ${shortMat}, лазер 50W.`
+          : `${p.skuDisplay} ${locTitle} ($${p.tier500}–$${p.tier50}, $0 пресс-форма, MOQ 50 шт.). ${shortMat}, ${p.weight}, лазерный логотип 50W от 100 шт.`,
+    ja: p.sku === 'FS-023'
+      ? `${p.skuDisplay} 3Dタイガーレリーフ 11磁石マグネットスライダー（86g・$${p.tier500}〜$${p.tier50}、金型代$0、1個有料サンプル可・MOQ 50個）。亜鉛合金ダイカスト製、100個〜50Wレーザー刻印対応。`
+      : `${p.skuDisplay} ${locTitle}（卸売 $${p.tier500}〜$${p.tier50}、金型代$0、MOQ 50個）。${shortMat}・${p.weight}、100個〜50Wレーザー名入れ対応。`,
     ko: p.tuningFork
       ? `극성중공 ${p.skuDisplay} 소리굽쇠·튜닝포크 ($${p.tier500}–$${p.tier50}, 금형비 $0, 1개 유료샘플·MOQ 50개). ${shortMat} ${p.weight} 공장 직판.`
       : isRing
@@ -2442,7 +2454,19 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
                                             ? 'FS-022 Erwtenpeul 9-Magneet Metalen Slider ($4.03+)'
                                             : lang === 'it' && p.sku === 'FS-050'
                                               ? 'FS-050 Infinity Cube Slider 26 Magneti N50 ($6.16+)'
-                                              : `${p.skuDisplay} ${locTitle} ($${p.tier500}+)`;
+                                              : lang === 'ja' && p.sku === 'FS-023'
+                                                ? 'FS-023 3Dタイガーレリーフ 11磁石スライダー ($3.40+)'
+                                                : lang === 'no' && p.sku === 'FS-006'
+                                                  ? 'FS-006 Delta Trekant 5-Magnet Slider ($2.34+)'
+                                                  : lang === 'nl' && p.sku === 'FS-136'
+                                                    ? 'FS-136 EDC 39-Magneet 4-Lagers Slider ($19.53+)'
+                                                    : lang === 'de' && p.sku === 'FS-059'
+                                                      ? 'FS-059 Leuchtender Promo Magnet-Slider ($1.70+)'
+                                                      : lang === 'de' && p.sku === 'FS-025'
+                                                        ? 'FS-025 Royal Jack Poker Magnet-Slider ($2.76+)'
+                                                        : lang === 'ru' && p.sku === 'FS-001'
+                                                          ? 'FS-001 Poker King Магнитный Слайдер ($3.18+)'
+                                                          : `${p.skuDisplay} ${locTitle} ($${p.tier500}+)`;
   const metaDescription = META_DESC_MAP[lang] || overview.slice(0, 153);
 
   return {
