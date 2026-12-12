@@ -1,37 +1,53 @@
 ---
-name: Knowledge Distillation & Skill Evolution
+name: distill-knowledge
 description: >-
-  Standard operating procedure for extracting insights, user preferences, architectural decisions, and bug-fix patterns from recent conversations into project rules and skills.
-  Use when the user says "沉淀经验", "保存为技能", "/learn", or asks to update documentation based on recent work.
+  Continuous auto-learning and evolution engine that captures durable user preferences, defect root causes, architectural fixes, and SEO/GEO standards from conversations into versioned plugin rules, executable QA checks, and cross-site skills. Use automatically whenever the user corrects behavior, highlights recurring omissions ("丢三落四", "一直存在", "记住", "以后都"), or requests "/learn" or rule/skill distillation.
 ---
 
-# Knowledge Distillation & Skill Evolution Protocol
+# Continuous Auto-Learning & Skill/Rule Evolution Engine
 
-When requested to distill knowledge, extract learning patterns, or synthesize new skills/rules from the current session:
+Turn every conversation correction, debugging discovery, and strategic decision into permanent, non-duplicative guardrails across all sites—converting fragile prose reminders into deterministic scripts and hooks whenever possible.
 
 ---
 
-## 1. Step-by-Step Distillation Workflow
+## 1. Auto-Trigger Conditions
 
-1. **Analyze Conversation History & Decisions**:
-   - Review recent user prompts, corrections, debugging iterations, and verified solutions.
-   - Extract actionable, permanent engineering rules or procedural steps.
+Proactively run this workflow whenever any of the following occurs in a session (even if the user didn't explicitly type `/learn`):
+1. **User Correction or Preference**: User points out a repeated omission, UI bug, tone/format preference, or cadence constraint.
+2. **Root-Cause Defect Discovery**: Investigation uncovers a silent gap in existing templates, scripts, or verification rules (e.g., an unaudited route type or CSS contrast edge case).
+3. **Validated Workflow Upgrade**: A new multi-step playbook or platform constraint (e.g., new AI crawler behavior, Cloudflare rule, or Antigravity hook capability) proves valuable across sites.
 
-2. **Categorize Destination**:
-   - **Rules (`.agents/rules/*.md`)**: For non-negotiable constraints, design invariants, coding conventions, and negative prohibitions ("NEVER do X").
-   - **Skills (`.agents/skills/<name>/SKILL.md`)**: For actionable step-by-step procedures, component architectures, migration runbooks, and debugging checklists.
+---
 
-3. **Check Existing Artifacts for Updates**:
-   - Search `.agents/rules/` and `.agents/skills/` to check if a relevant file already exists.
-   - If an existing file exists, update it atomically.
-   - If no relevant file exists, create a new file following naming conventions (kebab-case).
+## 2. Routing Destination Matrix (Shared vs. Site-Specific)
 
-4. **Ensure Standard Formatting**:
-   - For Skills: Ensure `SKILL.md` has valid YAML frontmatter (`name` and a third-person `description` explaining when to activate).
-   - For Rules: Ensure clear markdown headings, rationale, and bad vs. good code examples if applicable.
+| Insight Type | Target Destination |
+| :--- | :--- |
+| **Cross-Site Engineering / SEO / GEO / UI Rules** | `~/code/skills/plugins/geteie-growth-kit/rules/AGENTS.md` |
+| **Repeatable Automated Check (DOM / FAQ / SEO)** | `~/code/skills/plugins/geteie-growth-kit/scripts/` or site `scripts/verify_all_rules.cjs` |
+| **Lifecycle Enforcement (Prevent Forgetting)** | `~/code/skills/plugins/geteie-growth-kit/hooks/qa_and_learning_hook.mjs` |
+| **Cross-Site Multi-Step SOP** | `~/code/skills/plugins/geteie-growth-kit/skills/<skill-name>/SKILL.md` |
+| **Single-Site Facts (SKUs, Pricing, Properties)** | `<workspace>/.agents/rules/` or `<workspace>/.agents/skills/` |
 
-5. **Run Verification**:
-   - Run `node scripts/verify_all_rules.cjs` to confirm syntax and structural integrity.
+**Zero-Hardcoding Law**: Never place brand-specific domains, SKU IDs, GA4/GSC Property IDs, or niche factory jargon inside `~/code/skills/plugins/geteie-growth-kit/`. Parameterize examples or keep site constants in `<workspace>/.agents/`.
 
-6. **Report Summary**:
-   - Report the newly persisted knowledge and linked file paths to the user.
+---
+
+## 3. Anti-Bloat Distillation Protocol
+
+1. **Deduplicate & Merge Atomically**: Search `rules/AGENTS.md` and `skills/` first. Update existing sections surgically rather than appending duplicate bullets.
+2. **Prefer Executable Checks Over Prose**: Whenever an omission can be counted or measured (FAQ count, `scrollWidth`, WCAG contrast, JSON-LD keys, title length), encode it into a script + hook instead of adding another text warning.
+3. **Respect Budget Limits**: Keep `~/code/skills/plugins/geteie-growth-kit/rules/AGENTS.md` crisp and strictly **`< 16,000` bytes** (well under Antigravity's 24 KB limit). Prune obsolete or superseded lines whenever adding new ones.
+4. **Record Evolution History**: Append a dated entry to `~/code/skills/EVOLUTION_LOG.md` documenting Trigger, Root Cause, What Changed (Files), and Verification.
+
+---
+
+## 4. Verification & Cross-Site Rollout
+
+1. Validate shared plugin integrity after any change to `~/code/skills/`:
+   ```bash
+   node ~/code/skills/plugins/geteie-growth-kit/scripts/validate_plugin.mjs
+   ```
+   Confirm `status: PASS`, `bodyLeaks: 0`, and `agentsBytes < 16000`.
+2. If site files or `verify_all_rules.cjs` in an Astro repo were updated, run `node scripts/verify_all_rules.cjs` there as well.
+3. Commit and push `~/code/skills` when updates to the shared plugin are ready for all sister repos, and report exact modified file paths to the user.

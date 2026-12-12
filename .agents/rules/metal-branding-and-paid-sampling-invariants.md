@@ -34,6 +34,13 @@ To maintain 100% engineering authenticity and protect wholesale buyers from defe
 ---
 
 ## 4. Ready-Mold Evaluation Samples & International Courier Transit Realism
+- **Tiered 1-Pc Blank Sample Pricing (Plus Buyer Courier)**: Because single-unit picking, magnetic shielding prep, and payment gateway fees make sub-MOQ `tier50` unit prices unviable on single pieces, ALL 1-pc blank evaluation samples follow a deterministic 5-tier table anchored to the SKU's 50-pc wholesale price (`tier50`):
+  - `tier50 < $10 USD`: **`$25.00 USD`** (`src/utils/samplePricing.ts`)
+  - `$10 <= tier50 < $15 USD`: **`$30.00 USD`**
+  - `$15 <= tier50 < $20 USD`: **`$40.00 USD`**
+  - `$20 <= tier50 <= $25 USD`: **`$50.00 USD`**
+  - `tier50 > $25 USD`: **`Math.ceil((tier50 * 2) / 10) * 10`** (2x `tier50` rounded up to nearest `$10`, e.g. `$52.31` -> `$110`)
+  - Custom logo sample add-on (when selected alongside `1-Pc Sample`): **50W Fiber Laser `+$50 USD`**, **Deep Laser + Color Fill `+$80–$150 USD`** (`+$80` base in interactive PDP calculator), plus buyer-paid courier shipping.
 - **Buyer-Paid & Non-Refundable**: Because all 140 catalog items are ready-mold stock products, 1-piece physical evaluation samples and international courier shipping (DHL / FedEx / UPS) are **always paid by the buyer and non-refundable**. NEVER promise "sample fee refunded/credited toward bulk orders."
 - **No Fixed Courier Transit Promises**: NEVER promise fixed international delivery windows such as `"3–5 day DHL/FedEx delivery"` or `"8–12 days door-to-door"`. Only quote controllable Fuzhou warehouse dispatch / production lead time (`3–5 days blank dispatch`, `10–15 days custom logo production`), and state clearly that final transit speed depends on the selected carrier and destination customs.
 - **No Legacy `Laser / UV` Badges**: All UI metric cards and 18-language i18n dictionaries (`geo.metricLogoMoqVal`, etc.) MUST display `50W Laser` (never `Laser / UV` or silk-screen on metal).

@@ -7,6 +7,7 @@ import { getLanguageFromURL, useTranslations, getLocalizedPath, getMicroHookLabe
 import { getUiElementsCopy } from '../../i18n/uiElementsLocalization';
 import { localizeProduct, getRelatedInsightSlugsForProduct } from '../../i18n/productLocalization';
 import { localizeInsightMeta } from '../../i18n/insightAndCollectionLocalization';
+import { calcBlankSamplePrice } from '../../utils/samplePricing';
 
 export async function getStaticPaths() {
   const products = await getCollection('products');
@@ -60,9 +61,15 @@ const defaultTier50 = defaultVariant ? defaultVariant.tier50 : p.tier50;
 const defaultTier200 = defaultVariant ? defaultVariant.tier200 : p.tier200;
 const defaultTier500 = defaultVariant ? defaultVariant.tier500 : p.tier500;
 const isHighTicket = parseFloat(defaultTier50) >= 10;
+const defaultBlankSamplePrice = calcBlankSamplePrice(defaultTier50);
 const defaultCalcQty = isHighTicket ? 1 : 50;
-const defaultCalcTotalStr = `$${(parseFloat(defaultTier50) * defaultCalcQty).toFixed(2)} USD`;
-const defaultModeLabel = isHighTicket ? 'Sample / Prototype Evaluation' : 'Blank Stock (MOQ 50 pcs)';
+const defaultCalcUnitStr = isHighTicket ? defaultBlankSamplePrice.toFixed(2) : parseFloat(defaultTier50).toFixed(2);
+const defaultCalcTotalStr = isHighTicket
+  ? `$${defaultBlankSamplePrice.toFixed(2)} USD`
+  : `$${(parseFloat(defaultTier50) * defaultCalcQty).toFixed(2)} USD`;
+const defaultModeLabel = isHighTicket
+  ? `1-Pc Blank Evaluation Sample ($${defaultBlankSamplePrice.toFixed(2)} + shipping)`
+  : 'Blank Stock (MOQ 50 pcs)';
 
 const allImages = p.galleryImages && p.galleryImages.length > 0 ? p.galleryImages : [p.featuredImage];
 
@@ -346,7 +353,7 @@ const breadcrumbSchema = {
 
           <div class="radio-grid" id="custom-radio-group">
             <label class="radio-card active">
-              <input type="radio" name="custom_mode" value="Blank Stock (MOQ 50 pcs)" data-addon="0" data-min-qty="50" checked />
+              <input type="radio" name="custom_mode" value="Blank Stock (MOQ 50 pcs)" data-addon="0" data-sample-addon="0" data-min-qty="50" checked />
               <div class="radio-info">
                 <strong>{t('pdp.opt1Title')}</strong>
                 <span>{t('pdp.opt1Desc')}</span>
@@ -354,7 +361,7 @@ const breadcrumbSchema = {
             </label>
 
             <label class="radio-card">
-              <input type="radio" name="custom_mode" value="Fiber Laser Engraved Logo (MOQ 100 pcs)" data-addon="0.20" data-min-qty="100" />
+              <input type="radio" name="custom_mode" value="Fiber Laser Engraved Logo (MOQ 100 pcs)" data-addon="0.20" data-sample-addon="50" data-min-qty="100" />
               <div class="radio-info">
                 <strong>{t('pdp.opt2Title')}</strong>
                 <span>{t('pdp.opt2Desc')}</span>
@@ -362,7 +369,7 @@ const breadcrumbSchema = {
             </label>
 
             <label class="radio-card">
-              <input type="radio" name="custom_mode" value="Deep Laser + Color Fill Logo (+$0.35-$0.60/pc)" data-addon="0.45" data-min-qty="100" />
+              <input type="radio" name="custom_mode" value="Deep Laser + Color Fill Logo (+$0.35-$0.60/pc)" data-addon="0.45" data-sample-addon="80" data-min-qty="100" />
               <div class="radio-info">
                 <strong>{t('pdp.opt3Title')}</strong>
                 <span>{t('pdp.opt3Desc')}</span>
@@ -370,7 +377,7 @@ const breadcrumbSchema = {
             </label>
 
             <label class="radio-card">
-              <input type="radio" name="custom_mode" value="Custom Logo + Black EVA Zipper Case (MOQ 100 pcs)" data-addon="0.95" data-min-qty="100" />
+              <input type="radio" name="custom_mode" value="Custom Logo + Black EVA Zipper Case (MOQ 100 pcs)" data-addon="0.95" data-sample-addon="50" data-min-qty="100" />
               <div class="radio-info">
                 <strong>{t('pdp.opt4Title')}</strong>
                 <span>{t('pdp.opt4Desc')}</span>
@@ -394,12 +401,15 @@ const breadcrumbSchema = {
             <div class="calc-summary-row">
               <div class="calc-unit-col">
                 <span class="calc-meta-label">{microHooks.unitPriceLabel}</span>
-                <strong class="calc-unit-val" id="calc-unit-display" data-free-proof={microHooks.freeLogoProof}>${defaultTier50}<span>/{t('unit.pc')}</span></strong>
+                <strong class="calc-unit-val" id="calc-unit-display" data-free-proof={microHooks.freeLogoProof}>${defaultCalcUnitStr}<span>/{t('unit.pc')}</span></strong>
               </div>
               <div class="calc-total-col">
                 <span class="calc-meta-label">{microHooks.estTotalLabel} · <span id="calc-qty-display">{defaultCalcQty}</span> {t('unit.pcs')}</span>
                 <strong class="calc-total-val" id="calc-total-display">{defaultCalcTotalStr}</strong>
               </div>
+            </div>
+            <div class="calc-sample-note" id="calc-sample-note" hidden={!isHighTicket}>
+              + Buyer-paid international courier shipping (non-refundable 1-pc sample; custom logo setup +$50 / +$80 added when selected above).
             </div>
           </div>
         </div>
@@ -408,7 +418,7 @@ const breadcrumbSchema = {
         <form
           class="inline-quick-sheet-form pdp-direct-lead-box"
           id="pdp-inline-lead-form"
-          data-inline-sku={`${defaultSku} (${lp.title}) — ${isHighTicket ? '1-Pc Paid Evaluation Sample' : '50 pcs Blank Stock'}`}
+          data-inline-sku={`${defaultSku} (${lp.title}) — ${isHighTicket ? `1-Pc Blank Evaluation Sample ($${defaultBlankSamplePrice.toFixed(2)} USD + shipping)` : '50 pcs Blank Stock'}`}
           novalidate
         >
           <div id="pdp-locked-config-pill" class="pdp-locked-config-pill">
@@ -444,7 +454,7 @@ const breadcrumbSchema = {
               </button>
               <a
                 id="pdp-main-wa-btn"
-                href={`https://wa.me/8618750126315?text=${encodeURIComponent(isHighTicket ? `Hello FidgetSupply, I would like to order a 1-pc evaluation sample of ${defaultSku} (${lp.title}) at $${defaultTier50} USD + shipping.` : `Hello FidgetSupply, I would like the quote for 50 pcs of ${defaultSku} (${lp.title}) or a 1-pc paid evaluation sample.`)}`}
+                href={`https://wa.me/8618750126315?text=${encodeURIComponent(isHighTicket ? `Hello FidgetSupply, I would like to order a 1-pc blank evaluation sample of ${defaultSku} (${lp.title}) at $${defaultBlankSamplePrice.toFixed(2)} USD + shipping.` : `Hello FidgetSupply, I would like the quote for 50 pcs of ${defaultSku} (${lp.title}) or a 1-pc paid evaluation sample ($${defaultBlankSamplePrice.toFixed(2)} + shipping).`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-qrfq-wa-link"
@@ -658,12 +668,12 @@ const breadcrumbSchema = {
   <div class="pdp-mobile-sticky-bar" role="region" aria-label={t('pdp.requestQuote')}>
     <div class="sticky-sku-col">
       <strong class="sticky-sku-code" id="sticky-sku-code">{defaultSku}</strong>
-      <span class="sticky-sku-price" id="sticky-sku-price">${defaultTier500} – ${defaultTier50} · {isHighTicket ? ui.stickySampleLabel : 'MOQ 50'}</span>
+      <span class="sticky-sku-price" id="sticky-sku-price">${defaultTier500} – ${defaultTier50} · {isHighTicket ? `${ui.stickySampleLabel}: $${defaultBlankSamplePrice}` : 'MOQ 50'}</span>
     </div>
     <div class="sticky-action-col">
       <a
         id="pdp-sticky-wa-btn"
-        href={`https://wa.me/8618750126315?text=${encodeURIComponent(isHighTicket ? `Hello FidgetSupply, I would like to order a 1-pc evaluation sample of ${defaultSku} (${p.title}) at $${defaultTier50} USD + shipping.` : `Hello FidgetSupply, I would like wholesale pricing & sample info for ${defaultSku} (${p.title}).`)}`}
+        href={`https://wa.me/8618750126315?text=${encodeURIComponent(isHighTicket ? `Hello FidgetSupply, I would like to order a 1-pc blank evaluation sample of ${defaultSku} (${p.title}) at $${defaultBlankSamplePrice.toFixed(2)} USD + shipping.` : `Hello FidgetSupply, I would like wholesale pricing & sample info for ${defaultSku} (${p.title}).`)}`}
         target="_blank"
         rel="noopener noreferrer"
         class="btn-sticky-wa"
@@ -718,17 +728,32 @@ const breadcrumbSchema = {
     const calcUnitEl = document.getElementById('calc-unit-display');
     const calcQtyEl = document.getElementById('calc-qty-display');
     const calcTotalEl = document.getElementById('calc-total-display');
+    const calcSampleNote = document.getElementById('calc-sample-note');
     const qtyChips = document.querySelectorAll('.calc-qty-chip');
     let currentQty = parseInt(document.querySelector('.calc-qty-chip.active')?.getAttribute('data-qty') || '50', 10) || 50;
+
+    function calcBlankSamplePrice(raw) {
+      const p = parseFloat(raw || '0');
+      if (!Number.isFinite(p) || p <= 0) return 25;
+      if (p < 10) return 25;
+      if (p < 15) return 30;
+      if (p < 20) return 40;
+      if (p <= 25) return 50;
+      return Math.ceil((p * 2) / 10) * 10;
+    }
 
     function updateRfqHref() {
       if (!rfqBtn) return;
       const checkedRadio = document.querySelector('input[name="custom_mode"]:checked');
-      const mode = currentQty === 1 ? 'Sample / Prototype Evaluation' : (checkedRadio ? checkedRadio.value : 'Blank Stock');
       const addon = checkedRadio ? parseFloat(checkedRadio.getAttribute('data-addon') || '0') : 0;
+      const sampleAddon = checkedRadio ? parseFloat(checkedRadio.getAttribute('data-sample-addon') || '0') : 0;
       const minQty = checkedRadio ? parseInt(checkedRadio.getAttribute('data-min-qty') || '50', 10) : 50;
+      const isSampleOrder = currentQty === 1;
+      const mode = isSampleOrder
+        ? (sampleAddon > 0 && checkedRadio ? `1-Pc Custom Sample (${checkedRadio.value})` : '1-Pc Blank Evaluation Sample')
+        : (checkedRadio ? checkedRadio.value : 'Blank Stock');
 
-      if (currentQty !== 1 && currentQty < minQty) {
+      if (!isSampleOrder && currentQty < minQty) {
         currentQty = minQty;
         qtyChips.forEach((chip) => {
           chip.classList.toggle('active', parseInt(chip.getAttribute('data-qty') || '0', 10) === currentQty);
@@ -740,25 +765,35 @@ const breadcrumbSchema = {
         const b200 = parseFloat(calcBox.getAttribute('data-base200') || '0');
         const b500 = parseFloat(calcBox.getAttribute('data-base500') || '0');
         const basePrice = currentQty >= 500 ? b500 : currentQty >= 200 ? b200 : b50;
-        const unitTotal = basePrice + addon;
-        const subtotal = currentQty === 1 ? basePrice : unitTotal * currentQty;
+        const blankSample = calcBlankSamplePrice(b50);
+        const sampleTotal = blankSample + sampleAddon;
+        const unitTotal = isSampleOrder ? sampleTotal : basePrice + addon;
+        const subtotal = isSampleOrder ? sampleTotal : unitTotal * currentQty;
+
         if (calcUnitEl) {
           const unitSuffix = calcUnitEl.getAttribute('data-unit-suffix') || calcUnitEl.querySelector('span')?.outerHTML || '<span>/pc</span>';
           if (!calcUnitEl.getAttribute('data-unit-suffix')) {
             calcUnitEl.setAttribute('data-unit-suffix', unitSuffix);
           }
-          calcUnitEl.innerHTML = currentQty === 1 ? `$${basePrice.toFixed(2)}${unitSuffix}` : `$${unitTotal.toFixed(2)}${unitSuffix}`;
+          calcUnitEl.innerHTML = `$${unitTotal.toFixed(2)}${unitSuffix}`;
         }
         if (calcQtyEl) calcQtyEl.textContent = currentQty.toLocaleString();
         if (calcTotalEl) {
           calcTotalEl.textContent = `$${subtotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
         }
+        if (calcSampleNote) {
+          calcSampleNote.hidden = !isSampleOrder;
+        }
         if (stickyPriceEl) {
-          stickyPriceEl.textContent = currentQty === 1 ? `1-Pc Sample (${currentSku}) · Free Logo Proof` : `$${unitTotal.toFixed(2)}/pc × ${currentQty} ($${subtotal.toFixed(0)} USD)`;
+          stickyPriceEl.textContent = isSampleOrder
+            ? `1-Pc Sample (${currentSku}): $${sampleTotal.toFixed(0)} + shipping`
+            : `$${unitTotal.toFixed(2)}/pc × ${currentQty} ($${subtotal.toFixed(0)} USD)`;
         }
 
-        const waMsg = currentQty === 1
-          ? `Hello FidgetSupply, I would like to order a 1-pc evaluation sample of ${currentSku} + Free 1:1 Logo Mockup.`
+        const waMsg = isSampleOrder
+          ? (sampleAddon > 0
+              ? `Hello FidgetSupply, I would like to order a 1-pc custom sample of ${currentSku} at $${sampleTotal.toFixed(2)} USD ($${blankSample} blank + $${sampleAddon} logo setup) + shipping.`
+              : `Hello FidgetSupply, I would like to order a 1-pc blank evaluation sample of ${currentSku} at $${blankSample.toFixed(2)} USD + shipping.`)
           : `Hello FidgetSupply, I would like to lock the quote for ${currentQty} pcs of ${currentSku} (${mode}) at $${unitTotal.toFixed(2)}/pc (Est. Total: $${subtotal.toFixed(2)} USD, $0 Mold Fee).`;
         const waUrl = `https://wa.me/8618750126315?text=${encodeURIComponent(waMsg)}`;
         ['pdp-main-wa-btn', 'pdp-sticky-wa-btn'].forEach((id) => {
@@ -769,11 +804,15 @@ const breadcrumbSchema = {
         if (inlineLeadForm) {
           inlineLeadForm.setAttribute(
             'data-inline-sku',
-            `${currentSku} — ${currentQty} pcs (${mode}, $${unitTotal.toFixed(2)}/pc)`
+            isSampleOrder
+              ? `${currentSku} — 1-Pc Sample (${mode}, $${sampleTotal.toFixed(2)} USD + shipping)`
+              : `${currentSku} — ${currentQty} pcs (${mode}, $${unitTotal.toFixed(2)}/pc)`
           );
           const lockedPill = document.getElementById('pdp-locked-config-pill');
           if (lockedPill) {
-            lockedPill.textContent = `${currentSku} · ${currentQty.toLocaleString()} pcs · ${mode} · $${unitTotal.toFixed(2)}/pc`;
+            lockedPill.textContent = isSampleOrder
+              ? `${currentSku} · 1 pc · ${mode} · $${sampleTotal.toFixed(2)} + shipping`
+              : `${currentSku} · ${currentQty.toLocaleString()} pcs · ${mode} · $${unitTotal.toFixed(2)}/pc`;
           }
         }
       }
@@ -790,7 +829,7 @@ const breadcrumbSchema = {
       chip.addEventListener('click', () => {
         const selectedQty = parseInt(chip.getAttribute('data-qty') || '50', 10);
         currentQty = selectedQty;
-        if (selectedQty < 100) {
+        if (selectedQty === 50) {
           const blankRadio = document.querySelector('input[name="custom_mode"][data-min-qty="50"]');
           if (blankRadio && !blankRadio.checked) {
             blankRadio.checked = true;
@@ -823,7 +862,6 @@ const breadcrumbSchema = {
           fastPriceEl.innerHTML = `$${t500} – $${t50}${suffix}`;
         }
         if (stickySkuEl) stickySkuEl.textContent = currentSku;
-        if (stickyPriceEl && t500 && t50) stickyPriceEl.textContent = `$${t500} – $${t50} · MOQ 50`;
         if (calcBox) {
           if (t50) calcBox.setAttribute('data-base50', t50);
           if (t200) calcBox.setAttribute('data-base200', t200);
@@ -1592,6 +1630,12 @@ const breadcrumbSchema = {
     background: #d97706;
     border-color: #d97706;
     color: #ffffff;
+  }
+  .calc-sample-note {
+    margin-top: 0.55rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: #475569;
   }
   .pdp-trust-strip {
     display: flex;

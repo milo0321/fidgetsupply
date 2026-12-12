@@ -127,9 +127,9 @@ const COPY: Record<SupportedLanguage, CalculatorCopy> = {
       tierLabels: { promo: 'Entry Promo Zinc', slider: 'Core Magnetic Slider', cnc: 'CNC 304SS Coin/Slider', acoustic: 'Acoustic / Multi-Layer' },
       brandLabels: { blank: 'Blank Stock', laser: '50W Laser', enamel: 'Deep Laser + Color' },
       brandSamples: {
-        blank: '1-Pc Unit Cost + Buyer Courier (Non-Refundable)',
-        laser: '$50 Laser Setup + Buyer Courier',
-        enamel: '$80–$150 Color-Fill Setup + Courier'
+        blank: 'Tiered 1-Pc Sample ($25–$50+, or 2x >$25) + Courier (Non-Refundable)',
+        laser: 'Blank Sample + $50 Laser Setup + Buyer Courier',
+        enamel: 'Blank Sample + $80–$150 Color-Fill Setup + Courier'
       },
       brandDays: {
         blank: '5–7 Business Days (Excl. Courier)',
@@ -149,7 +149,7 @@ const COPY: Record<SupportedLanguage, CalculatorCopy> = {
       { question: 'Why are UV and silk-screen logo options excluded from the calculator?', answer: 'Smooth anodized, plated, and brushed metal surfaces are chemically inert, so surface-printed inks peel under daily thumb friction. We strictly specify permanent 50W fiber laser or recessed enamel color fill.' },
       { question: 'What is the real MOQ difference across the 3 packaging tiers?', answer: 'Anti-oxidation vacuum pouches are included ($0.00) from MOQ 50 pcs. Stock-mold Black EVA Zipper Cases (+$0.75+/pc) require MOQ 100 pcs. Custom Rigid Gift Boxes (+$1.45+/pc) start at MOQ 500 pcs, and bespoke Window Metal Tin Boxes require MOQ 1,000+ pcs MTO.' },
       { question: 'Does this EXW estimate include international air or sea courier shipping?', answer: 'No. This tool computes factory EXW unit and batch production cost in Fuzhou. Submit your configuration below with your destination postal code to receive an exact courier (DHL/FedEx/UPS) or DDP air/sea freight quote.' },
-      { question: 'How should I factor paid sample costs into my launch budget?', answer: 'Paid 1-piece blank evaluation samples charge the 1-pc unit fee plus buyer-paid international courier shipping (non-refundable). Custom laser samples add $50 USD ($80–$150 USD for deep color fill) plus courier shipping.' },
+      { question: 'How should I factor paid sample costs into my launch budget?', answer: 'Paid 1-piece blank evaluation samples use tiered pricing based on the 50-pc tier ($25 for SKUs under $10, $30 for $10–$15, $40 for $15–$20, $50 for $20–$25, and 2x rounded up to the nearest $10 above $25) plus buyer-paid international courier shipping (non-refundable). Custom logo samples add $50 USD for 50W fiber laser or $80–$150 USD for deep laser color fill.' },
       { question: 'Do magnetic orders require extra IATA PI-953 export carton handling?', answer: 'Our Fuzhou Export Logistics Hub packs multi-unit neodymium fidget master cartons with ferromagnetic shielding liners compliant with IATA PI-953.' },
       { question: 'What retail gross margin is realistic for metal EDC sliders and coins?', answer: 'Wholesale buyers retailing CNC 304 stainless steel or acoustic tuning-fork sliders at $29.99–$59.99 typically achieve 65%–78% gross product margin before ad spend and shipping; sub-$2.00 promo spinners serve corporate event budgets rather than DTC resale.' },
       { question: 'How do I lock in my calculator scenario for an official proforma quote?', answer: 'Adjust the 5 controls below to match your target product grade, quantity, laser option, and packaging tier, enter your work email into the form inside the Live Summary card, and our export desk replies within 12 hours.' }

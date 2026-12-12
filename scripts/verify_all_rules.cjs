@@ -340,7 +340,53 @@ const guideFaqMatches = (guideTemplate.match(/question:\s*'/g) || []).length;
 if (guideFaqMatches < guideFiles.length * 9) {
   fail(`Guide template src/pages/insights/[slug].astro has ${guideFaqMatches} total FAQs across ${guideFiles.length} guides (expected ${guideFiles.length * 10})`);
 }
-pass(`All 140 products and all ${guideFiles.length} guides (${guideFaqMatches / guideFiles.length} FAQs per guide) contain 10 FAQs each (within 9-12 invariant).`);
+
+// Verify ALL built Collection Hubs (EN + localized) have 9-12 FAQPage schema items & 9-12 visible accordion items
+const faqDistRoot = fs.existsSync(path.join(ROOT, 'dist/client/collections'))
+  ? path.join(ROOT, 'dist/client')
+  : path.join(ROOT, 'dist');
+let checkedCollectionFaqPages = 0;
+if (fs.existsSync(path.join(faqDistRoot, 'collections'))) {
+  const localeRoots = ['']
+    .concat(
+      fs.readdirSync(faqDistRoot, { withFileTypes: true })
+        .filter((e) => e.isDirectory() && /^[a-z]{2}$/.test(e.name) && fs.existsSync(path.join(faqDistRoot, e.name, 'collections')))
+        .map((e) => e.name)
+    );
+  for (const loc of localeRoots) {
+    const colBase = loc ? path.join(faqDistRoot, loc, 'collections') : path.join(faqDistRoot, 'collections');
+    const colSlugs = fs.readdirSync(colBase).filter((d) => fs.statSync(path.join(colBase, d)).isDirectory());
+    for (const slug of colSlugs) {
+      const htmlPath = path.join(colBase, slug, 'index.html');
+      if (!fs.existsSync(htmlPath)) continue;
+      checkedCollectionFaqPages++;
+      const html = fs.readFileSync(htmlPath, 'utf8');
+      const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+      let schemaFaqCount = 0;
+      for (const m of ldMatches) {
+        try {
+          const parsed = JSON.parse(m[1]);
+          const nodes = Array.isArray(parsed) ? parsed : (parsed['@graph'] || [parsed]);
+          for (const node of nodes) {
+            if (node['@type'] === 'FAQPage' && Array.isArray(node.mainEntity)) {
+              schemaFaqCount += node.mainEntity.length;
+            }
+          }
+        } catch {}
+      }
+      const visibleFaqCount = (html.match(/class="[^"]*\baccordion-item\b/g) || []).length;
+      const routeLabel = loc ? `/${loc}/collections/${slug}` : `/collections/${slug}`;
+      if (schemaFaqCount < 9 || schemaFaqCount > 12) {
+        fail(`Collection ${routeLabel} FAQPage JSON-LD has ${schemaFaqCount} items (expected 9-12)`);
+      }
+      if (visibleFaqCount < 9 || visibleFaqCount > 12) {
+        fail(`Collection ${routeLabel} rendered UI has ${visibleFaqCount} .accordion-item blocks (expected 9-12)`);
+      }
+    }
+  }
+}
+
+pass(`All 140 products, all ${guideFiles.length} guides (${guideFaqMatches / guideFiles.length} FAQs per guide), and ${checkedCollectionFaqPages} built collection pages contain 9-12 FAQs + FAQPage schema.`);
 
 // ---------------------------------------------------------------------------
 // RULE 4: Prohibited Strings Audit (No B2B, GEO, AI, AQL 2.5, $49 Sample, 100% credit, or supplier leaks)
