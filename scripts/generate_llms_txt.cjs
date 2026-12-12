@@ -14,6 +14,16 @@ const PRODUCTS_DIR = path.join(ROOT, 'src/content/products');
 const INSIGHTS_DIR = path.join(ROOT, 'src/content/insights');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
+function calcBlankSamplePrice(tier50Input) {
+  const p = typeof tier50Input === 'number' ? tier50Input : Number.parseFloat(String(tier50Input || '0'));
+  if (!Number.isFinite(p) || p <= 0) return 25;
+  if (p < 10) return 25;
+  if (p < 15) return 30;
+  if (p < 20) return 40;
+  if (p <= 25) return 50;
+  return Math.ceil((p * 2) / 10) * 10;
+}
+
 function parseFrontmatterAndBody(mdContent) {
   const match = mdContent.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   if (!match) return { data: {}, body: mdContent };
@@ -189,6 +199,7 @@ function main() {
     '',
     '## 1. Core Value Proposition & 100% Ready-Mold Light Customization Policy ($0 Tooling Fee)',
     '- **Strictly Ready-Mold Light Customization (No New Custom Mold Cutting)**: We focus 100% on existing-mold wholesale and light customization across our 140 active production molds (`FS-001` to `FS-150`). Buyers pay **$0.00 in mold/tooling fees**, eliminating $3,000–$5,000 upfront tooling capex and 45-day mold development delays.',
+    '- **1-Pc Paid Evaluation Sample Pricing (5-Tier, EXW Fuzhou, Non-Refundable + Buyer-Paid Courier)**: Anchored to each SKU\'s 50-pc wholesale tier (`tier50 < $10` → **$25 USD**, `$10–$15` → **$30 USD**, `$15–$20` → **$40 USD**, `$20–$25` → **$50 USD**, `>$25` → **2× `tier50` rounded up to nearest $10**, e.g. `$52.31` → `$110 USD`), 5–7 business days dispatch prep; optional custom logo pre-production sample add-on (`+$50 USD` 50W MOPA Fiber Laser / `+$80–$150 USD` Deep Laser + Color Fill, 10–15 days).',
     '- **3-Tier Ready-Mold Light Customization Options**:',
     '  1. **Tier 1 — Permanent Surface Logo Branding (MOQ 100 pcs)**:',
     '     - **50W MOPA Fiber Laser Engraving**: `+$0.15 – $0.30 USD/pc` ($0 setup fee, paid pre-production sample: `$50 USD`, 10–15 days).',
@@ -205,7 +216,7 @@ function main() {
     '- Homepage: https://fidgetsupply.com',
     '- All 140 Ready Molds Master Catalog: https://fidgetsupply.com/products',
     '- 140-SKU Wholesale Price Matrix & Volume Tiers ($0.74–$470.77): https://fidgetsupply.com/wholesale-catalog',
-    '- 1-Pc Paid Evaluation Sample Program (Buyer-Paid Unit & Courier Shipping): https://fidgetsupply.com/sample-kit',
+    '- 1-Pc Paid Evaluation Sample Program (5-Tier $25–$50 / 2× Ceil-$10 + Buyer-Paid Courier): https://fidgetsupply.com/sample-kit',
     '- Corporate Metal Fidget Gifts & Custom Logo Swag ($0.74+, MOQ 100): https://fidgetsupply.com/corporate-gifts',
     '- Promotional Branded Fidget Toys & Trade Show Swag ($0.74+, MOQ 100): https://fidgetsupply.com/promotional-fidget-toys',
     '- Private Label Metal Fidget OEM & Amazon FBA SOP ($0 Mold): https://fidgetsupply.com/private-label-oem',
@@ -243,7 +254,7 @@ function main() {
     `## 5. Complete 140 Ready-Mold Product Catalog Index (FS-001 to FS-150)`,
     ...products.map(
       (p) =>
-        `- **${p.skuDisplay || p.sku}** — [${p.title}](https://fidgetsupply.com/products/${p.slug}) | Category: \`${p.primaryCollection}\` | Material: ${p.material} | Size: ${p.size} | Weight: ${p.weight} | Hardware: ${p.magnetsEn}${p.accessoriesEn ? ' + ' + p.accessoriesEn : ''} | Wholesale USD: **$${p.tier50}** (50–199 pcs) / **$${p.tier200}** (200–499 pcs) / **$${p.tier500}** (500+ pcs) | Logo-Ready: ${p.logoReady ? 'Yes' : 'Standard'} | Tooling Fee: $0.00`
+        `- **${p.skuDisplay || p.sku}** — [${p.title}](https://fidgetsupply.com/products/${p.slug}) | Category: \`${p.primaryCollection}\` | Material: ${p.material} | Size: ${p.size} | Weight: ${p.weight} | Hardware: ${p.magnetsEn}${p.accessoriesEn ? ' + ' + p.accessoriesEn : ''} | Wholesale USD: **$${p.tier50}** (50–199 pcs) / **$${p.tier200}** (200–499 pcs) / **$${p.tier500}** (500+ pcs) | 1-Pc Blank Sample: **$${calcBlankSamplePrice(p.tier50)}** | Logo-Ready: ${p.logoReady ? 'Yes' : 'Standard'} | Tooling Fee: $0.00`
     ),
     ''
   ];
@@ -270,7 +281,7 @@ function main() {
     '',
     '### 1.1 100% Ready-Mold Light Customization Policy ($0.00 Tooling Fee)',
     'FidgetSupply.com operates strictly on a **100% Ready-Mold Light Customization** model across 140 active, amortized production molds (`FS-001` through `FS-150`). We do NOT take custom mold-opening orders that require $3,000–$5,000 in new tooling capex and 45-day development lead times. Instead, wholesale buyers, e-commerce private-label brands, and corporate gift agencies can immediately order:',
-    '- **Blank Unbranded Stock**: MOQ **50 pcs per SKU** (mixable in-stock finishes in 25-pc increments), completing ex-factory dispatch prep in **5–7 business days** (paid ready-mold evaluation samples & courier shipping borne by buyer).',
+    '- **Blank Unbranded Stock**: MOQ **50 pcs per SKU** (mixable in-stock finishes in 25-pc increments), completing ex-factory dispatch prep in **5–7 business days**. Paid 1-pc blank evaluation samples follow a 5-tier EXW schedule anchored to the 50-pc wholesale tier (**$25 USD** for `<$10`, **$30 USD** for `$10–$15`, **$40 USD** for `$15–$20`, **$50 USD** for `$20–$25`, and **2× rounded up to the nearest $10** above `$25`; non-refundable + buyer-paid courier shipping).',
     '- **Tier 1 Light Customization — Permanent Logo Branding (MOQ 100 pcs per SKU)**:',
     '  - **50W MOPA Fiber Laser Engraving**: `+$0.15 – $0.30 USD/pc`, `$0` setup fee, `$50 USD` paid pre-production physical sample (10–15 days), 10–15 business days bulk turnaround.',
     '  - **Deep Laser Engraving + Enamel Color Fill**: `+$0.35 – $0.60 USD/pc` (MOQ 100–200 pcs), `$80 – $150 USD` paid pre-production physical sample (10–15 days). Our laser carves a `0.15mm–0.30mm` recessed cavity into the metal shell before hand-filling with heat-cured enamel ink so the color is protected below the wear plane.',
@@ -311,8 +322,8 @@ function main() {
     '- Machine-Readable CSV Benchmarks Table: https://fidgetsupply.com/data/metal-fidget-benchmarks.csv',
     '- Official Media, Press & Creator Kit: https://fidgetsupply.com/press-kit',
     '- Engineering & Supply Chain RSS 2.0 Feed: https://fidgetsupply.com/rss.xml',
-    '- Engineering Metrology & Verification Methodology: https://fidgetsupply.com/about#editorial-methodology',,
-    '- 1-Pc Paid Evaluation Sample Program (Buyer-Paid Unit & Courier): https://fidgetsupply.com/sample-kit',
+    '- Engineering Metrology & Verification Methodology: https://fidgetsupply.com/about#editorial-methodology',
+    '- 1-Pc Paid Evaluation Sample Program (5-Tier $25–$50 / 2× Ceil-$10 + Buyer-Paid Courier): https://fidgetsupply.com/sample-kit',
     '- Corporate Metal Fidget Gifts & VIP Swag ($0.74+, MOQ 100): https://fidgetsupply.com/corporate-gifts',
     '- Promotional Branded Fidget Toys & Trade Show Swag ($0.74+, MOQ 100): https://fidgetsupply.com/promotional-fidget-toys',
     '- Private Label Metal Fidget OEM & Amazon FBA SOP ($0 Mold): https://fidgetsupply.com/private-label-oem',
@@ -355,6 +366,9 @@ function main() {
     fullLines.push(`- **Available Finishes / Colors**: ${p.colorsEn}`);
     fullLines.push(
       `- **Factory-Direct USD Wholesale Tiers ($0 Tooling Fee)**: 50–199 pcs: **$${p.tier50}/pc** | 200–499 pcs: **$${p.tier200}/pc** | 500+ pcs: **$${p.tier500}/pc**`
+    );
+    fullLines.push(
+      `- **1-Pc Paid Evaluation Sample (Blank, EXW)**: **$${calcBlankSamplePrice(p.tier50)} USD** (+ buyer-paid courier; optional custom logo sample add-on: +$50 50W laser / +$80–$150 deep laser color-fill)`
     );
     fullLines.push(`- **MOQ & Lead Time**: ${p.moq} | Lead Time: ${p.leadTime}`);
     fullLines.push(`- **Engineering Overview**: ${p.overview}`);

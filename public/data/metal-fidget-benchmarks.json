@@ -2,7 +2,7 @@
   "metadata": {
     "title": "Metal EDC Fidget Manufacturing, Metallurgy & Wholesale Benchmarks",
     "version": "2026.12",
-    "updatedDate": "2026-12-03",
+    "updatedDate": "2026-12-12",
     "publisher": "FidgetSupply.com (Division of Ruixing Gifts)",
     "exportLogisticsHub": "Fuzhou, Fujian, China",
     "license": "CC-BY-4.0",
@@ -11,6 +11,7 @@
     "csvDatasetUrl": "https://fidgetsupply.com/data/metal-fidget-benchmarks.csv",
     "researchReportUrl": "https://fidgetsupply.com/research",
     "pressKitUrl": "https://fidgetsupply.com/press-kit",
+    "sampleKitUrl": "https://fidgetsupply.com/sample-kit",
     "embedCalculatorUrl": "https://fidgetsupply.com/embed/cost-calculator",
     "methodologyUrl": "https://fidgetsupply.com/about#editorial-methodology",
     "interactiveCalculatorUrl": "https://fidgetsupply.com/landed-cost-calculator"
@@ -196,7 +197,14 @@
       "customLogoProduction": "10 - 15 business days"
     },
     "paidEvaluationSamples": {
-      "readyMoldSingleUnit": "1-pc paid unit cost + buyer-paid international courier shipping (non-refundable)",
+      "readyMoldSingleUnit": "Tiered 1-pc blank evaluation sample EXW ($25 for 50-pc tier <$10; $30 for $10-$15; $40 for $15-$20; $50 for $20-$25; 2x rounded up to nearest $10 above $25) + buyer-paid international courier shipping (non-refundable)",
+      "blankSampleTiersUsd": [
+        { "tier50WholesaleUsd": "< $10", "blankSampleUsd": 25 },
+        { "tier50WholesaleUsd": "$10 - $14.99", "blankSampleUsd": 30 },
+        { "tier50WholesaleUsd": "$15 - $19.99", "blankSampleUsd": 40 },
+        { "tier50WholesaleUsd": "$20 - $25", "blankSampleUsd": 50 },
+        { "tier50WholesaleUsd": "> $25", "formula": "Math.ceil((tier50 * 2) / 10) * 10" }
+      ],
       "customStandardFiberLaserSampleUsd": 50,
       "customDeepLaserColorFillSampleUsd": "80 - 150",
       "digitalVectorProofHours": "12 - 24 hours (free 1:1 placement mockup prior to paid physical sampling)"
