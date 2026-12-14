@@ -105,7 +105,7 @@ export const ui: Record<SupportedLanguage, Record<string, string>> = {
     "home.faq.title": "Frequently Asked Questions About Our 140 Ready Molds",
     "home.cta.badge": "Wholesale & Custom Branding Desk",
     "home.cta.title": "Request Wholesale Pricing or Custom Logo Proofs",
-    "home.cta.desc": "Inquire by exact SKU code (FS-001 to FS-150) for tiered wholesale pricing, sample unit availability, and custom laser or UV logo options.",
+    "home.cta.desc": "Inquire by exact SKU code (FS-001 to FS-150) for tiered wholesale pricing, sample unit availability, and custom 50W fiber laser or deep-engraved color-fill logo options.",
     "catalog.badge": "Complete Integrated Supply Chain Catalog · FS-001 to FS-150",
     "catalog.title": "All Ready-to-Produce Metal EDC Fidget Molds",
     "catalog.desc": "Cleaned and deduplicated from our master supply chain production schedule. Filter instantaneously by Category, Logo-Ready Branding Surface, Material, Weight, or Wholesale Price Tier.",
