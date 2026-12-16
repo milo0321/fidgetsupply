@@ -2254,7 +2254,7 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
   const locAcc = localizeHardwareOrMagnets(p.accessoriesEn, lang);
   const locColors = localizeColors(p.colorsEn, lang);
 
-  const overview = (OVERVIEW_BUILDER[lang] || OVERVIEW_BUILDER.en)(
+  const builtOverview = (OVERVIEW_BUILDER[lang] || OVERVIEW_BUILDER.en)(
     p.skuDisplay,
     locTitle,
     locMat,
@@ -2264,22 +2264,28 @@ export function localizeProduct(p: any, lang: SupportedLanguage): LocalizedProdu
     locAcc,
     p.rowId
   );
+  const overview = p.customMoldOnly && lang === 'en' && p.overview ? p.overview : builtOverview;
+
+  const isCustomMold = Boolean(p.customMoldOnly);
+  const cmMoqStr = `${(p.customMoldMoq || 1000).toLocaleString()} pcs`;
+  const cmFee = p.customMoldFee || 420;
+  const cmDays = p.customMoldSampleDays || '15–18 Days';
 
   const staticVals = SPEC_STATIC_VALS[lang] || SPEC_STATIC_VALS.en;
   const rawSpecs: Array<[string, string]> = [
     ['Factory SKU Code', p.skuDisplay],
-    ['Original Mold Reference', staticVals.moldRef(p.rowId)],
+    ['Original Mold Reference', isCustomMold ? `Mold #${String(p.rowId).padStart(3, '0')} (Custom Emblem Face-Plate Mold)` : staticVals.moldRef(p.rowId)],
     ['Body Material', locMat],
     ['Dimensions (L × W × H)', p.size],
     ['Net Unit Weight', p.weight],
     ['Magnet Configuration', locMag],
     ['Internal Hardware & Bearings', locAcc],
     ['Standard Surface Finishes', locColors],
-    ['Tooling / Mold Fee', staticVals.toolingFee],
-    ['Wholesale MOQ', staticVals.moq],
-    ['Custom Branding Methods', (BRANDING_SPEC_VALUE[lang] || BRANDING_SPEC_VALUE.en)(Boolean(p.logoReady))],
+    ['Tooling / Mold Fee', isCustomMold ? `$${cmFee} USD (Custom Mold + Sample)` : staticVals.toolingFee],
+    ['Wholesale MOQ', isCustomMold ? `${cmMoqStr} (Custom Logo Mold)` : staticVals.moq],
+    ['Custom Branding Methods', isCustomMold ? `Dedicated Custom Face-Plate Mold (MOQ ${cmMoqStr} · $${cmFee} Mold/Sample Fee · ${cmDays})` : (BRANDING_SPEC_VALUE[lang] || BRANDING_SPEC_VALUE.en)(Boolean(p.logoReady))],
     ['Safety Compliance', staticVals.safety],
-    ['Custom Sample Fee & Time', staticVals.sampleFeeTime]
+    ['Custom Sample Fee & Time', isCustomMold ? `$${cmFee} USD Mold & Sample (${cmDays})` : staticVals.sampleFeeTime]
   ];
 
   const specs: Array<[string, string]> = rawSpecs.map(([k, v]) => [

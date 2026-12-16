@@ -60,16 +60,28 @@ const defaultSku = defaultVariant ? defaultVariant.sku : p.sku;
 const defaultTier50 = defaultVariant ? defaultVariant.tier50 : p.tier50;
 const defaultTier200 = defaultVariant ? defaultVariant.tier200 : p.tier200;
 const defaultTier500 = defaultVariant ? defaultVariant.tier500 : p.tier500;
-const isHighTicket = parseFloat(defaultTier50) >= 10;
+const isCustomMoldOnly = Boolean(p.customMoldOnly);
+const customMoldMoq = p.customMoldMoq || 1000;
+const customMoldFee = p.customMoldFee || 420;
+const customMoldSampleDays = p.customMoldSampleDays || '15–18 Days';
+const isHighTicket = !isCustomMoldOnly && parseFloat(defaultTier50) >= 10;
 const defaultBlankSamplePrice = calcBlankSamplePrice(defaultTier50);
-const defaultCalcQty = isHighTicket ? 1 : 50;
-const defaultCalcUnitStr = isHighTicket ? defaultBlankSamplePrice.toFixed(2) : parseFloat(defaultTier50).toFixed(2);
-const defaultCalcTotalStr = isHighTicket
-  ? `$${defaultBlankSamplePrice.toFixed(2)} USD`
-  : `$${(parseFloat(defaultTier50) * defaultCalcQty).toFixed(2)} USD`;
-const defaultModeLabel = isHighTicket
-  ? `1-Pc Blank Evaluation Sample ($${defaultBlankSamplePrice.toFixed(2)} + shipping)`
-  : 'Blank Stock (MOQ 50 pcs)';
+const defaultCalcQty = isCustomMoldOnly ? customMoldMoq : isHighTicket ? 1 : 50;
+const defaultCalcUnitStr = isCustomMoldOnly
+  ? parseFloat(defaultTier500).toFixed(2)
+  : isHighTicket
+    ? defaultBlankSamplePrice.toFixed(2)
+    : parseFloat(defaultTier50).toFixed(2);
+const defaultCalcTotalStr = isCustomMoldOnly
+  ? `$${(parseFloat(defaultTier500) * customMoldMoq + customMoldFee).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`
+  : isHighTicket
+    ? `$${defaultBlankSamplePrice.toFixed(2)} USD`
+    : `$${(parseFloat(defaultTier50) * defaultCalcQty).toFixed(2)} USD`;
+const defaultModeLabel = isCustomMoldOnly
+  ? `Custom Face-Plate Mold Logo ($${parseFloat(defaultTier500).toFixed(2)}/pc + $${customMoldFee} Mold Fee)`
+  : isHighTicket
+    ? `1-Pc Blank Evaluation Sample ($${defaultBlankSamplePrice.toFixed(2)} + shipping)`
+    : 'Blank Stock (MOQ 50 pcs)';
 
 const allImages = p.galleryImages && p.galleryImages.length > 0 ? p.galleryImages : [p.featuredImage];
 
@@ -224,7 +236,11 @@ const breadcrumbSchema = {
           />
           <div class="frame-badges">
             <span class="sku-pill">{p.skuDisplay}</span>
-            <span class="badge badge-emerald">{t('pdp.readyMold')} · #{p.rowId}</span>
+            {isCustomMoldOnly ? (
+              <span class="badge badge-custom-mold">Custom Mold · {customMoldMoq.toLocaleString()} MOQ</span>
+            ) : (
+              <span class="badge badge-emerald">{t('pdp.readyMold')} · #{p.rowId}</span>
+            )}
           </div>
         </div>
 
@@ -253,14 +269,29 @@ const breadcrumbSchema = {
             <span>{t('pdp.netWeight')}</span>
             <strong id="display-weight">{p.weight}</strong>
           </div>
-          <div class="qkpi">
-            <span>{t('pdp.blankMoq')}</span>
-            <strong>50 {t('unit.pcs')}</strong>
-          </div>
-          <div class="qkpi">
-            <span>{t('pdp.logoMoq')}</span>
-            <strong>100 {t('unit.pcs')}</strong>
-          </div>
+          {isCustomMoldOnly ? (
+            <>
+              <div class="qkpi">
+                <span>Wholesale MOQ</span>
+                <strong>{customMoldMoq.toLocaleString()} {t('unit.pcs')}</strong>
+              </div>
+              <div class="qkpi">
+                <span>Mold &amp; Sample</span>
+                <strong>${customMoldFee} USD</strong>
+              </div>
+            </>
+          ) : (
+            <>
+              <div class="qkpi">
+                <span>{t('pdp.blankMoq')}</span>
+                <strong>50 {t('unit.pcs')}</strong>
+              </div>
+              <div class="qkpi">
+                <span>{t('pdp.logoMoq')}</span>
+                <strong>100 {t('unit.pcs')}</strong>
+              </div>
+            </>
+          )}
         </div>
 
         <!-- Engineering & Custom Branding Summary Card Under Gallery -->
@@ -285,11 +316,20 @@ const breadcrumbSchema = {
       <div class="pdp-config-panel">
         <div class="pdp-meta-top">
           <span class="sku-code-large" id="display-sku">SKU: {p.skuDisplay}</span>
-          <span class="factory-ref">{t('pdp.prodMold')} #{String(p.rowId).padStart(3, '0')} · {t('pdp.readyMold')}</span>
+          <span class="factory-ref">
+            {t('pdp.prodMold')} #{String(p.rowId).padStart(3, '0')} · {isCustomMoldOnly ? `Custom Mold (${customMoldMoq.toLocaleString()} MOQ)` : t('pdp.readyMold')}
+          </span>
         </div>
 
         <h1 class="pdp-title">{lp.title}</h1>
         <p class="pdp-short-overview">{lp.overview}</p>
+
+        {isCustomMoldOnly && (
+          <div class="custom-mold-banner" role="note">
+            <strong>Custom Face-Plate Mold Notice ({p.skuDisplay}):</strong> The stock emblem shown belongs to a previous OEM design. Adding your own logo requires a dedicated custom mold insert (<strong>MOQ {customMoldMoq.toLocaleString()} pcs · ${customMoldFee} USD Mold &amp; Sample Fee · {customMoldSampleDays} · ${defaultTier500}/pc EXW</strong>). Need <strong>100–200 pcs with $0 mold fee</strong>?{' '}
+            <a href={getLocalizedPath('/collections/custom-logo-metal-fidgets', currentLang)}>Browse Logo-Ready Ready Molds →</a>
+          </div>
+        )}
 
         <!-- Multi-Material / Multi-Variant Switcher (For merged same-mold models like FS-114/115/132, FS-105/106, FS-107/112, FS-030/031, FS-094/095) -->
         {lp.variants && lp.variants.length > 1 && (
@@ -323,80 +363,150 @@ const breadcrumbSchema = {
         <div class="pricing-tiers-box">
           <div class="tiers-header">
             <span>{t('pdp.pricingTitle')}</span>
-            <span class="tooling-free-tag">✓ {t('pdp.noMoldFee')}</span>
+            {isCustomMoldOnly ? (
+              <span class="tooling-custom-tag">Custom Logo Mold: ${customMoldFee} · {customMoldMoq.toLocaleString()} MOQ</span>
+            ) : (
+              <span class="tooling-free-tag">✓ {t('pdp.noMoldFee')}</span>
+            )}
           </div>
-          <div class="tiers-grid">
-            <div class="tier-cell" data-tier-qty="50" role="button" tabindex="0">
-              <span class="tier-qty">50 – 199 {t('unit.pcs')}</span>
-              <strong class="tier-val" id="price-tier-50">${p.tier50}</strong>
-              <span class="tier-sub">{t('pdp.trialBatch')}</span>
+          {isCustomMoldOnly ? (
+            <div class="tiers-grid">
+              <div class="tier-cell tier-best active-tier" data-tier-qty={String(customMoldMoq)} role="button" tabindex="0">
+                <span class="tier-qty">{customMoldMoq.toLocaleString()}+ {t('unit.pcs')}</span>
+                <strong class="tier-val" id="price-tier-500">${p.tier500}</strong>
+                <span class="tier-sub">Custom Mold Unit EXW</span>
+              </div>
+              <div class="tier-cell">
+                <span class="tier-qty">Mold &amp; Sample Fee</span>
+                <strong class="tier-val">${customMoldFee}</strong>
+                <span class="tier-sub">Custom Face-Plate Insert</span>
+              </div>
+              <div class="tier-cell">
+                <span class="tier-qty">Sample Turnaround</span>
+                <strong class="tier-val">{customMoldSampleDays}</strong>
+                <span class="tier-sub">Before Bulk Run</span>
+              </div>
             </div>
-            <div class="tier-cell tier-popular" data-tier-qty="200" role="button" tabindex="0">
-              <span class="tier-qty">200 – 499 {t('unit.pcs')}</span>
-              <strong class="tier-val" id="price-tier-200">${p.tier200}</strong>
-              <span class="tier-sub">{t('pdp.customLogoStd')}</span>
+          ) : (
+            <div class="tiers-grid">
+              <div class="tier-cell" data-tier-qty="50" role="button" tabindex="0">
+                <span class="tier-qty">50 – 199 {t('unit.pcs')}</span>
+                <strong class="tier-val" id="price-tier-50">${p.tier50}</strong>
+                <span class="tier-sub">{t('pdp.trialBatch')}</span>
+              </div>
+              <div class="tier-cell tier-popular" data-tier-qty="200" role="button" tabindex="0">
+                <span class="tier-qty">200 – 499 {t('unit.pcs')}</span>
+                <strong class="tier-val" id="price-tier-200">${p.tier200}</strong>
+                <span class="tier-sub">{t('pdp.customLogoStd')}</span>
+              </div>
+              <div class="tier-cell tier-best" data-tier-qty="500" role="button" tabindex="0">
+                <span class="tier-qty">500+ {t('unit.pcs')}</span>
+                <strong class="tier-val" id="price-tier-500">${p.tier500}</strong>
+                <span class="tier-sub">{t('pdp.volumeTier')}</span>
+              </div>
             </div>
-            <div class="tier-cell tier-best" data-tier-qty="500" role="button" tabindex="0">
-              <span class="tier-qty">500+ {t('unit.pcs')}</span>
-              <strong class="tier-val" id="price-tier-500">${p.tier500}</strong>
-              <span class="tier-sub">{t('pdp.volumeTier')}</span>
-            </div>
-          </div>
+          )}
         </div>
 
         <!-- 4 Customization Radio Options -->
         <div class="custom-options-box">
           <div class="custom-options-title">
             <strong>{t('pdp.selectBranding')}</strong>
-            <span>{t('pdp.readyMold')}</span>
+            <span>{isCustomMoldOnly ? `Custom Mold (${customMoldMoq.toLocaleString()} MOQ)` : t('pdp.readyMold')}</span>
           </div>
 
-          <div class="radio-grid" id="custom-radio-group">
-            <label class="radio-card active">
-              <input type="radio" name="custom_mode" value="Blank Stock (MOQ 50 pcs)" data-addon="0" data-sample-addon="0" data-min-qty="50" checked />
-              <div class="radio-info">
-                <strong>{t('pdp.opt1Title')}</strong>
-                <span>{t('pdp.opt1Desc')}</span>
-              </div>
-            </label>
+          {isCustomMoldOnly ? (
+            <div class="radio-grid" id="custom-radio-group">
+              <label class="radio-card active">
+                <input
+                  type="radio"
+                  name="custom_mode"
+                  value={`Custom Face-Plate Mold Logo (MOQ ${customMoldMoq.toLocaleString()} pcs · +$${customMoldFee} Mold/Sample · ${customMoldSampleDays})`}
+                  data-addon="0"
+                  data-sample-addon={String(customMoldFee)}
+                  data-min-qty={String(customMoldMoq)}
+                  data-mold-fee={String(customMoldFee)}
+                  checked
+                />
+                <div class="radio-info">
+                  <strong>Custom Face-Plate Mold Logo</strong>
+                  <span>MOQ {customMoldMoq.toLocaleString()} pcs · +${customMoldFee} USD Mold/Sample · {customMoldSampleDays}</span>
+                </div>
+              </label>
 
-            <label class="radio-card">
-              <input type="radio" name="custom_mode" value="Fiber Laser Engraved Logo (MOQ 100 pcs)" data-addon="0.20" data-sample-addon="50" data-min-qty="100" />
-              <div class="radio-info">
-                <strong>{t('pdp.opt2Title')}</strong>
-                <span>{t('pdp.opt2Desc')}</span>
-              </div>
-            </label>
+              <label class="radio-card">
+                <input
+                  type="radio"
+                  name="custom_mode"
+                  value={`Custom Mold Logo + Black EVA Zipper Case (MOQ ${customMoldMoq.toLocaleString()} pcs · +$${customMoldFee} Mold)`}
+                  data-addon="0.75"
+                  data-sample-addon={String(customMoldFee)}
+                  data-min-qty={String(customMoldMoq)}
+                  data-mold-fee={String(customMoldFee)}
+                />
+                <div class="radio-info">
+                  <strong>Custom Mold + Black EVA Zipper Case</strong>
+                  <span>+$0.75/pc case + ${customMoldFee} USD Mold/Sample · MOQ {customMoldMoq.toLocaleString()} pcs</span>
+                </div>
+              </label>
+            </div>
+          ) : (
+            <div class="radio-grid" id="custom-radio-group">
+              <label class="radio-card active">
+                <input type="radio" name="custom_mode" value="Blank Stock (MOQ 50 pcs)" data-addon="0" data-sample-addon="0" data-min-qty="50" checked />
+                <div class="radio-info">
+                  <strong>{t('pdp.opt1Title')}</strong>
+                  <span>{t('pdp.opt1Desc')}</span>
+                </div>
+              </label>
 
-            <label class="radio-card">
-              <input type="radio" name="custom_mode" value="Deep Laser + Color Fill Logo (+$0.35-$0.60/pc)" data-addon="0.45" data-sample-addon="80" data-min-qty="100" />
-              <div class="radio-info">
-                <strong>{t('pdp.opt3Title')}</strong>
-                <span>{t('pdp.opt3Desc')}</span>
-              </div>
-            </label>
+              <label class="radio-card">
+                <input type="radio" name="custom_mode" value="Fiber Laser Engraved Logo (MOQ 100 pcs)" data-addon="0.20" data-sample-addon="50" data-min-qty="100" />
+                <div class="radio-info">
+                  <strong>{t('pdp.opt2Title')}</strong>
+                  <span>{t('pdp.opt2Desc')}</span>
+                </div>
+              </label>
 
-            <label class="radio-card">
-              <input type="radio" name="custom_mode" value="Custom Logo + Black EVA Zipper Case (MOQ 100 pcs)" data-addon="0.95" data-sample-addon="50" data-min-qty="100" />
-              <div class="radio-info">
-                <strong>{t('pdp.opt4Title')}</strong>
-                <span>{t('pdp.opt4Desc')}</span>
-              </div>
-            </label>
-          </div>
+              <label class="radio-card">
+                <input type="radio" name="custom_mode" value="Deep Laser + Color Fill Logo (+$0.35-$0.60/pc)" data-addon="0.45" data-sample-addon="80" data-min-qty="100" />
+                <div class="radio-info">
+                  <strong>{t('pdp.opt3Title')}</strong>
+                  <span>{t('pdp.opt3Desc')}</span>
+                </div>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="custom_mode" value="Custom Logo + Black EVA Zipper Case (MOQ 100 pcs)" data-addon="0.95" data-sample-addon="50" data-min-qty="100" />
+                <div class="radio-info">
+                  <strong>{t('pdp.opt4Title')}</strong>
+                  <span>{t('pdp.opt4Desc')}</span>
+                </div>
+              </label>
+            </div>
+          )}
 
           <!-- Instant Ready-Mold Light Customization Quote Calculator -->
           <div class="instant-calc-bar" id="pdp-instant-calc" data-base50={defaultTier50} data-base200={defaultTier200} data-base500={defaultTier500}>
             <div class="calc-qty-row">
               <span class="calc-qty-label">{t('contact.quantity')}:</span>
-              <div class="calc-qty-chips" role="group" aria-label={t('contact.quantity')}>
-                <button type="button" class:list={['calc-qty-chip', 'chip-sample', { active: isHighTicket }]} data-qty="1">{microHooks.sample1Pc}</button>
-                <button type="button" class:list={['calc-qty-chip', { active: !isHighTicket }]} data-qty="50">50 {t('unit.pcs')}</button>
-                <button type="button" class="calc-qty-chip" data-qty="100">100 {t('unit.pcs')}</button>
-                <button type="button" class="calc-qty-chip" data-qty="200">200 {t('unit.pcs')}</button>
-                <button type="button" class="calc-qty-chip" data-qty="500">500 {t('unit.pcs')}</button>
-                <button type="button" class="calc-qty-chip" data-qty="1000">1,000 {t('unit.pcs')}</button>
-              </div>
+              {isCustomMoldOnly ? (
+                <div class="calc-qty-chips" role="group" aria-label={t('contact.quantity')}>
+                  <button type="button" class="calc-qty-chip chip-sample" data-qty="1">1 pc Mold Sample (${customMoldFee})</button>
+                  <button type="button" class="calc-qty-chip active" data-qty="1000">1,000 {t('unit.pcs')}</button>
+                  <button type="button" class="calc-qty-chip" data-qty="2000">2,000 {t('unit.pcs')}</button>
+                  <button type="button" class="calc-qty-chip" data-qty="5000">5,000 {t('unit.pcs')}</button>
+                </div>
+              ) : (
+                <div class="calc-qty-chips" role="group" aria-label={t('contact.quantity')}>
+                  <button type="button" class:list={['calc-qty-chip', 'chip-sample', { active: isHighTicket }]} data-qty="1">{microHooks.sample1Pc}</button>
+                  <button type="button" class:list={['calc-qty-chip', { active: !isHighTicket }]} data-qty="50">50 {t('unit.pcs')}</button>
+                  <button type="button" class="calc-qty-chip" data-qty="100">100 {t('unit.pcs')}</button>
+                  <button type="button" class="calc-qty-chip" data-qty="200">200 {t('unit.pcs')}</button>
+                  <button type="button" class="calc-qty-chip" data-qty="500">500 {t('unit.pcs')}</button>
+                  <button type="button" class="calc-qty-chip" data-qty="1000">1,000 {t('unit.pcs')}</button>
+                </div>
+              )}
             </div>
             <div class="calc-summary-row">
               <div class="calc-unit-col">
@@ -404,12 +514,16 @@ const breadcrumbSchema = {
                 <strong class="calc-unit-val" id="calc-unit-display" data-free-proof={microHooks.freeLogoProof}>${defaultCalcUnitStr}<span>/{t('unit.pc')}</span></strong>
               </div>
               <div class="calc-total-col">
-                <span class="calc-meta-label">{microHooks.estTotalLabel} · <span id="calc-qty-display">{defaultCalcQty}</span> {t('unit.pcs')}</span>
+                <span class="calc-meta-label">
+                  {isCustomMoldOnly ? `Est. Total (incl. $${customMoldFee} Mold)` : microHooks.estTotalLabel} · <span id="calc-qty-display">{defaultCalcQty.toLocaleString()}</span> {t('unit.pcs')}
+                </span>
                 <strong class="calc-total-val" id="calc-total-display">{defaultCalcTotalStr}</strong>
               </div>
             </div>
             <div class="calc-sample-note" id="calc-sample-note" hidden={!isHighTicket}>
-              + Buyer-paid international courier shipping (non-refundable 1-pc sample; custom logo setup +$50 / +$80 added when selected above).
+              {isCustomMoldOnly
+                ? `Custom face-plate mold + pre-production sample ($${customMoldFee} USD, ${customMoldSampleDays}) + international courier shipping.`
+                : '+ Buyer-paid international courier shipping (non-refundable 1-pc sample; custom logo setup +$50 / +$80 added when selected above).'}
             </div>
           </div>
         </div>
@@ -418,11 +532,11 @@ const breadcrumbSchema = {
         <form
           class="inline-quick-sheet-form pdp-direct-lead-box"
           id="pdp-inline-lead-form"
-          data-inline-sku={`${defaultSku} (${lp.title}) — ${isHighTicket ? `1-Pc Blank Evaluation Sample ($${defaultBlankSamplePrice.toFixed(2)} USD + shipping)` : '50 pcs Blank Stock'}`}
+          data-inline-sku={isCustomMoldOnly ? `${defaultSku} (${lp.title}) — ${customMoldMoq} pcs Custom Mold ($${defaultTier500}/pc + $${customMoldFee} Mold Fee)` : `${defaultSku} (${lp.title}) — ${isHighTicket ? `1-Pc Blank Evaluation Sample ($${defaultBlankSamplePrice.toFixed(2)} USD + shipping)` : '50 pcs Blank Stock'}`}
           novalidate
         >
           <div id="pdp-locked-config-pill" class="pdp-locked-config-pill">
-            {defaultSku} · {defaultCalcQty} {t('unit.pcs')} · {defaultModeLabel}
+            {defaultSku} · {defaultCalcQty.toLocaleString()} {t('unit.pcs')} · {defaultModeLabel}
           </div>
           <div class="pdp-direct-input-row">
             <input
@@ -438,7 +552,11 @@ const breadcrumbSchema = {
           </div>
           <span class="inline-qrfq-status pdp-direct-status" hidden>{microHooks.pdpSentConfirm}</span>
           <div class="pdp-direct-footer">
-            <a href={getLocalizedPath('/sample-kit', currentLang)} class="pdp-direct-badge" style="text-decoration: none;">{microHooks.mixMoqBadge}</a>
+            {isCustomMoldOnly ? (
+              <a href={getLocalizedPath('/collections/custom-logo-metal-fidgets', currentLang)} class="pdp-direct-badge" style="text-decoration: none;">Need 100–200 pcs ($0 Mold)? View Logo-Ready Molds →</a>
+            ) : (
+              <a href={getLocalizedPath('/sample-kit', currentLang)} class="pdp-direct-badge" style="text-decoration: none;">{microHooks.mixMoqBadge}</a>
+            )}
             <div class="pdp-direct-footer-actions">
               <button
                 type="button"
@@ -454,7 +572,7 @@ const breadcrumbSchema = {
               </button>
               <a
                 id="pdp-main-wa-btn"
-                href={`https://wa.me/8618750126315?text=${encodeURIComponent(isHighTicket ? `Hello FidgetSupply, I would like to order a 1-pc blank evaluation sample of ${defaultSku} (${lp.title}) at $${defaultBlankSamplePrice.toFixed(2)} USD + shipping.` : `Hello FidgetSupply, I would like the quote for 50 pcs of ${defaultSku} (${lp.title}) or a 1-pc paid evaluation sample ($${defaultBlankSamplePrice.toFixed(2)} + shipping).`)}`}
+                href={`https://wa.me/8618750126315?text=${encodeURIComponent(isCustomMoldOnly ? `Hello FidgetSupply, I would like the ${customMoldMoq}-pc custom face-plate mold quote for ${defaultSku} (${lp.title}) at $${defaultTier500}/pc EXW (+$${customMoldFee} Mold/Sample Fee, ${customMoldSampleDays}).` : isHighTicket ? `Hello FidgetSupply, I would like to order a 1-pc blank evaluation sample of ${defaultSku} (${lp.title}) at $${defaultBlankSamplePrice.toFixed(2)} USD + shipping.` : `Hello FidgetSupply, I would like the quote for 50 pcs of ${defaultSku} (${lp.title}) or a 1-pc paid evaluation sample ($${defaultBlankSamplePrice.toFixed(2)} + shipping).`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-qrfq-wa-link"
@@ -668,12 +786,16 @@ const breadcrumbSchema = {
   <div class="pdp-mobile-sticky-bar" role="region" aria-label={t('pdp.requestQuote')}>
     <div class="sticky-sku-col">
       <strong class="sticky-sku-code" id="sticky-sku-code">{defaultSku}</strong>
-      <span class="sticky-sku-price" id="sticky-sku-price">${defaultTier500} – ${defaultTier50} · {isHighTicket ? `${ui.stickySampleLabel}: $${defaultBlankSamplePrice}` : 'MOQ 50'}</span>
+      <span class="sticky-sku-price" id="sticky-sku-price">
+        {isCustomMoldOnly
+          ? `$${defaultTier500}/pc · MOQ ${customMoldMoq.toLocaleString()} · $${customMoldFee} Mold`
+          : `$${defaultTier500} – $${defaultTier50} · ${isHighTicket ? `${ui.stickySampleLabel}: $${defaultBlankSamplePrice}` : 'MOQ 50'}`}
+      </span>
     </div>
     <div class="sticky-action-col">
       <a
         id="pdp-sticky-wa-btn"
-        href={`https://wa.me/8618750126315?text=${encodeURIComponent(isHighTicket ? `Hello FidgetSupply, I would like to order a 1-pc blank evaluation sample of ${defaultSku} (${p.title}) at $${defaultBlankSamplePrice.toFixed(2)} USD + shipping.` : `Hello FidgetSupply, I would like wholesale pricing & sample info for ${defaultSku} (${p.title}).`)}`}
+        href={`https://wa.me/8618750126315?text=${encodeURIComponent(isCustomMoldOnly ? `Hello FidgetSupply, I would like custom face-plate mold pricing (${customMoldMoq} MOQ, $${customMoldFee} mold/sample) for ${defaultSku} (${p.title}).` : isHighTicket ? `Hello FidgetSupply, I would like to order a 1-pc blank evaluation sample of ${defaultSku} (${p.title}) at $${defaultBlankSamplePrice.toFixed(2)} USD + shipping.` : `Hello FidgetSupply, I would like wholesale pricing & sample info for ${defaultSku} (${p.title}).`)}`}
         target="_blank"
         rel="noopener noreferrer"
         class="btn-sticky-wa"
@@ -747,10 +869,15 @@ const breadcrumbSchema = {
       const checkedRadio = document.querySelector('input[name="custom_mode"]:checked');
       const addon = checkedRadio ? parseFloat(checkedRadio.getAttribute('data-addon') || '0') : 0;
       const sampleAddon = checkedRadio ? parseFloat(checkedRadio.getAttribute('data-sample-addon') || '0') : 0;
+      const moldFee = checkedRadio ? parseFloat(checkedRadio.getAttribute('data-mold-fee') || '0') : 0;
       const minQty = checkedRadio ? parseInt(checkedRadio.getAttribute('data-min-qty') || '50', 10) : 50;
       const isSampleOrder = currentQty === 1;
       const mode = isSampleOrder
-        ? (sampleAddon > 0 && checkedRadio ? `1-Pc Custom Sample (${checkedRadio.value})` : '1-Pc Blank Evaluation Sample')
+        ? (moldFee > 0
+            ? `1-Pc Custom Mold Sample ($${moldFee} Mold + Sample)`
+            : sampleAddon > 0 && checkedRadio
+              ? `1-Pc Custom Sample (${checkedRadio.value})`
+              : '1-Pc Blank Evaluation Sample')
         : (checkedRadio ? checkedRadio.value : 'Blank Stock');
 
       if (!isSampleOrder && currentQty < minQty) {
@@ -766,9 +893,9 @@ const breadcrumbSchema = {
         const b500 = parseFloat(calcBox.getAttribute('data-base500') || '0');
         const basePrice = currentQty >= 500 ? b500 : currentQty >= 200 ? b200 : b50;
         const blankSample = calcBlankSamplePrice(b50);
-        const sampleTotal = blankSample + sampleAddon;
+        const sampleTotal = moldFee > 0 ? moldFee : blankSample + sampleAddon;
         const unitTotal = isSampleOrder ? sampleTotal : basePrice + addon;
-        const subtotal = isSampleOrder ? sampleTotal : unitTotal * currentQty;
+        const subtotal = isSampleOrder ? sampleTotal : unitTotal * currentQty + moldFee;
 
         if (calcUnitEl) {
           const unitSuffix = calcUnitEl.getAttribute('data-unit-suffix') || calcUnitEl.querySelector('span')?.outerHTML || '<span>/pc</span>';
@@ -785,16 +912,26 @@ const breadcrumbSchema = {
           calcSampleNote.hidden = !isSampleOrder;
         }
         if (stickyPriceEl) {
-          stickyPriceEl.textContent = isSampleOrder
-            ? `1-Pc Sample (${currentSku}): $${sampleTotal.toFixed(0)} + shipping`
-            : `$${unitTotal.toFixed(2)}/pc × ${currentQty} ($${subtotal.toFixed(0)} USD)`;
+          if (moldFee > 0) {
+            stickyPriceEl.textContent = isSampleOrder
+              ? `Mold & Sample (${currentSku}): $${moldFee} + shipping`
+              : `$${unitTotal.toFixed(2)}/pc × ${currentQty.toLocaleString()} (+$${moldFee} Mold)`;
+          } else {
+            stickyPriceEl.textContent = isSampleOrder
+              ? `1-Pc Sample (${currentSku}): $${sampleTotal.toFixed(0)} + shipping`
+              : `$${unitTotal.toFixed(2)}/pc × ${currentQty} ($${subtotal.toFixed(0)} USD)`;
+          }
         }
 
-        const waMsg = isSampleOrder
-          ? (sampleAddon > 0
-              ? `Hello FidgetSupply, I would like to order a 1-pc custom sample of ${currentSku} at $${sampleTotal.toFixed(2)} USD ($${blankSample} blank + $${sampleAddon} logo setup) + shipping.`
-              : `Hello FidgetSupply, I would like to order a 1-pc blank evaluation sample of ${currentSku} at $${blankSample.toFixed(2)} USD + shipping.`)
-          : `Hello FidgetSupply, I would like to lock the quote for ${currentQty} pcs of ${currentSku} (${mode}) at $${unitTotal.toFixed(2)}/pc (Est. Total: $${subtotal.toFixed(2)} USD, $0 Mold Fee).`;
+        const waMsg = moldFee > 0
+          ? (isSampleOrder
+              ? `Hello FidgetSupply, I would like to order a custom face-plate mold & pre-production sample of ${currentSku} ($${moldFee} USD Mold/Sample Fee, 15–18 days) + shipping.`
+              : `Hello FidgetSupply, I would like to lock the quote for ${currentQty} pcs of ${currentSku} (${mode}) at $${unitTotal.toFixed(2)}/pc + $${moldFee} USD Custom Mold/Sample Fee (Est. Total: $${subtotal.toFixed(2)} USD, 15–18 days sample).`)
+          : isSampleOrder
+            ? (sampleAddon > 0
+                ? `Hello FidgetSupply, I would like to order a 1-pc custom sample of ${currentSku} at $${sampleTotal.toFixed(2)} USD ($${blankSample} blank + $${sampleAddon} logo setup) + shipping.`
+                : `Hello FidgetSupply, I would like to order a 1-pc blank evaluation sample of ${currentSku} at $${blankSample.toFixed(2)} USD + shipping.`)
+            : `Hello FidgetSupply, I would like to lock the quote for ${currentQty} pcs of ${currentSku} (${mode}) at $${unitTotal.toFixed(2)}/pc (Est. Total: $${subtotal.toFixed(2)} USD, $0 Mold Fee).`;
         const waUrl = `https://wa.me/8618750126315?text=${encodeURIComponent(waMsg)}`;
         ['pdp-main-wa-btn', 'pdp-sticky-wa-btn'].forEach((id) => {
           const el = document.getElementById(id);
@@ -1247,6 +1384,39 @@ const breadcrumbSchema = {
     color: #34d399;
     font-weight: 800;
   }
+  .tooling-custom-tag {
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 800;
+    font-size: 0.75rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+  }
+  .badge-custom-mold {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+    font-weight: 800;
+  }
+  .custom-mold-banner {
+    background: #fffbeb;
+    border: 1px solid #d97706;
+    border-left: 4px solid #b45309;
+    color: #78350f;
+    border-radius: 0.65rem;
+    padding: 0.9rem 1.05rem;
+    margin-bottom: 1.15rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .custom-mold-banner a {
+    color: #0369a1;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .custom-mold-banner a:hover {
+    color: #0c4a6e;
+  }
   .tiers-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1297,7 +1467,7 @@ const breadcrumbSchema = {
   }
   .tier-sub {
     font-size: 0.7rem;
-    color: #64748b;
+    color: #475569;
   }
   .custom-options-box {
     margin-bottom: 1.35rem;
@@ -1309,7 +1479,7 @@ const breadcrumbSchema = {
     margin-bottom: 0.6rem;
   }
   .custom-options-title span {
-    color: #059669;
+    color: #047857;
     font-weight: 700;
   }
   .radio-grid {
@@ -2016,7 +2186,7 @@ const breadcrumbSchema = {
     font-size: 0.72rem;
     font-weight: 800;
     text-transform: uppercase;
-    color: #0284c7;
+    color: #0369a1;
     letter-spacing: 0.04em;
     margin-bottom: 0.45rem;
   }
@@ -2041,7 +2211,7 @@ const breadcrumbSchema = {
     margin-top: auto;
     font-size: 0.82rem;
     font-weight: 800;
-    color: #0284c7;
+    color: #0369a1;
   }
   @media (max-width: 900px) {
     .pdp-guides-grid {

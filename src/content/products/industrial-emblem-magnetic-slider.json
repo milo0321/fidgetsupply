@@ -16,6 +16,10 @@
   "logoReady": false,
   "tuningFork": false,
   "cncExotic": false,
+  "customMoldOnly": true,
+  "customMoldMoq": 1000,
+  "customMoldFee": 420,
+  "customMoldSampleDays": "15–18 Days",
   "materialZh": "",
   "material": "Die-Cast Zinc Alloy (Zamak #3)",
   "size": "44.8*33.6*8.6MM",
@@ -27,16 +31,16 @@
   "colorsZh": "",
   "colorsEn": "Antique Bronze",
   "notesZh": "",
-  "desensitizedNote": "",
+  "desensitizedNote": "Existing stock mold carries a factory-cast emblem; custom corporate logos require a dedicated custom face-plate mold (MOQ 1,000 pcs · $420 USD Mold & Sample Fee · 15–18 Days · $3.40/pc EXW).",
   "rmb": 16,
   "rmbRaw": "16",
   "tier50": "4.18",
   "tier200": "3.74",
   "tier500": "3.40",
   "priceRange": "$3.40 – $4.18",
-  "moq": "50 pcs (Blank) / 100 pcs (Custom Logo)",
-  "leadTime": "5–7 Business Days (Blank) / 10–15 Days (Logo)",
-  "toolingFee": "$0 (Ready Production Mold)",
+  "moq": "1,000 pcs (Custom Mold Logo)",
+  "leadTime": "15–18 Days (Custom Sample) / 20–25 Days (1,000+ pcs Bulk)",
+  "toolingFee": "$420 USD (Custom Face Mold + Sample)",
   "variants": [
     {
       "sku": "FS-036",
@@ -64,40 +68,40 @@
     "/images/products/industrial-emblem-magnetic-slider-detail-2.webp"
   ],
   "category": "magnetic-fidget-sliders",
-  "badge": "Ready Mold $0 Tooling",
-  "sampleTime": "10–15 Days",
+  "badge": "Custom Mold · 1,000 MOQ",
+  "sampleTime": "15–18 Days",
   "metaTitle": "FS-036 Industrial Emblem 11-Magnet Textured Slider ($3.40+)",
   "metaDescription": "Wholesale FS-036 Industrial Emblem 11-Magnet Textured Haptic Slider (72g, $3.40–$4.18). 1-Pc Sample OK, $0 mold, MOQ 50.",
-  "overview": "FS-036 Industrial Emblem 11-Magnet Textured Haptic Slider is an industrial-grade wholesale metal EDC fidget engineered from Die-Cast Zinc Alloy (Zamak #3) (44.8*33.6*8.6MM, net weight 72g). Equipped with 11 pcs Ø5MM*2mm, N35 and Precision CNC/Die-Cast Enclosure with Factory-Locked Hardware, this model utilizes our mature ready-to-use production mold #36 ($0 Tooling Cost) across our integrated China precision metalworking & CNC supply chain network. Available for immediate blank wholesale (MOQ 50 pcs) or custom corporate branding via 50W Fiber Laser Engraving (+$0.15–$0.30/pc, $50 sample) and Deep Laser Engraving + Color Fill (+$0.35–$0.60/pc, $80–$150 sample).",
+  "overview": "FS-036 Industrial Emblem 11-Magnet Textured Haptic Slider is a 72g die-cast zinc alloy (Zamak #3, 44.8*33.6*8.6MM) haptic slider with 11 pcs Ø5MM*2mm N35 magnets and Antique Bronze finish. Important OEM customization notice: the existing stock face plate carries a pre-molded emblem rather than a flat engraving surface, so customizing this chassis with your own brand logo requires a dedicated custom face-plate mold (MOQ 1,000 pcs · $420 USD mold & pre-production sample fee · 15–18 days sampling · $3.40/pc EXW). Buyers needing 100–200 pcs with $0 mold fee via 50W fiber laser engraving should select from our Logo-Ready Ready-Mold collection.",
   "specs": {
     "Factory SKU Code": "FS-036",
-    "Original Mold Reference": "Mold #036 (Ready Production Tooling)",
+    "Original Mold Reference": "Mold #036 (Custom Emblem Face-Plate Mold)",
     "Body Material": "Die-Cast Zinc Alloy (Zamak #3)",
     "Dimensions (L × W × H)": "44.8*33.6*8.6MM",
     "Net Unit Weight": "72g",
     "Magnet Configuration": "11 pcs Ø5MM*2mm, N35",
     "Internal Hardware & Bearings": "Precision CNC/Die-Cast Enclosure with Factory-Locked Hardware",
     "Standard Surface Finishes": "Antique Bronze",
-    "Tooling / Mold Fee": "$0.00 (Mature Ready Production Mold)",
-    "Wholesale MOQ": "50 pcs (Blank Stock) / 100 pcs (Custom Fiber Laser or Deep Laser + Color Fill)",
-    "Custom Branding Methods": "Internal Track-Plate Fiber Laser Mark or Custom Logo on Black EVA Zipper Case / Window Tin Box",
+    "Tooling / Mold Fee": "$420 USD (Custom Mold + Sample)",
+    "Wholesale MOQ": "1,000 pcs (Custom Logo Mold)",
+    "Custom Branding Methods": "Dedicated Custom Face-Plate Mold (MOQ 1,000 pcs · $420 Mold/Sample Fee · 15–18 Days)",
     "Safety Compliance": "US CPSC 16 CFR 1262 Locked-Magnet Enclosure, RoHS & REACH Compliant",
-    "Custom Sample Fee & Time": "Standard Laser Sample: $50 USD · Deep Laser + Color Fill Sample: $80–$150 USD (10–15 Days)"
+    "Custom Sample Fee & Time": "$420 USD Mold & Sample (15–18 Days)"
   },
   "features": [
-    "Zero Tooling Cost ($0 Mold Fee): Ready-to-produce factory mold #36 eliminates $2,500+ custom CNC/die-casting tooling expenses.",
-    "Verified Tactile & Acoustic Engineering: Built with 11 pcs Ø5MM*2mm, N35 and Precision CNC/Die-Cast Enclosure with Factory-Locked Hardware for repeatable crisp haptic feedback.",
+    "Dedicated Custom-Emblem Die-Cast Tooling: Custom brand face plates require a dedicated mold insert ($420 USD incl. 15–18 day pre-production sample, MOQ 1,000 pcs, $3.40/pc EXW).",
+    "Verified Tactile & Acoustic Engineering: Built with 11 pcs Ø5MM*2mm, N35 magnets and precision die-cast enclosure for repeatable crisp haptic feedback.",
     "CPSC 16 CFR 1262 Magnet Retention: Internal mechanical screw/structural lock prevents neodymium magnet detachment under heavy drop tests.",
-    "Turnkey Wholesale Branding & Packaging: Supports permanent 50W Fiber Laser Engraving (+$0.15–$0.30/pc, $50 sample), Deep Laser Engraving + Color Fill (+$0.35–$0.60/pc, $80–$150 sample), custom EVA zipper pouches, and Amazon FBA barcode labeling."
+    "Low-MOQ Alternative Available (100–200 pcs, $0 Mold Fee): For 100–200 pc logo orders without tooling charges, choose flat-face models from our Logo-Ready Molds collection."
   ],
   "faqs": [
     {
       "question": "What is the minimum order quantity (MOQ) and tooling cost for FS-036 Industrial Emblem 11-Magnet Textured Haptic Slider?",
-      "answer": "Because FS-036 utilizes our mature ready-to-use production mold (#36), the tooling and mold fee is $0.00. The wholesale MOQ is 50 pcs for blank stock orders and 100 pcs for custom 50W Fiber Laser Engraved or Deep Laser + Color Fill logo orders."
+      "answer": "Because FS-036's existing stock mold features a sculpted emblem on the front face rather than a blank laser plate, customizing your own corporate emblem requires a dedicated custom face-plate mold: MOQ is 1,000 pcs, the mold and pre-production sample fee is $420 USD (15–18 days sample lead time), and the unit price at 1,000 pcs is $3.40/pc EXW. If you need 100–200 pcs with $0 mold fee, please select a flat-surface model from our Logo-Ready Ready-Mold collection."
     },
     {
       "question": "Can we customize our corporate or brand logo on FS-036?",
-      "answer": "Yes. Note that our factory does NOT recommend surface silk-screen or UV ink printing on metal because smooth, chemically inert metal surfaces lack ink adhesion and peel off under thumb friction. Instead, we recommend two permanent methods on FS-036: (1) 50W Fiber Laser Engraving for monochrome logos (+$0.15–$0.30/pc, $0 setup, 100 pcs MOQ, $50 USD sample fee), and (2) Deep Laser Engraving + Color Fill for colored logos (+$0.35–$0.60/pc, 100–200 pcs MOQ, $80–$150 USD sample fee), where the laser carves a recessed cavity filled with cured enamel so the color never peels."
+      "answer": "Yes, via dedicated custom face-plate die-casting tooling (MOQ 1,000 pcs, $420 USD mold & sample fee, 15–18 days, $3.40/pc EXW). Unlike smooth flat-plate sliders that support 100-pc fiber laser engraving at $0 mold cost, FS-036's full-face relief emblem requires new mold tooling to replace the existing customer crest with your artwork."
     },
     {
       "question": "How are the magnets and hardware secured inside FS-036 for US CPSC 16 CFR 1262 compliance?",
@@ -105,11 +109,11 @@
     },
     {
       "question": "What materials and surface finishes are available for FS-036?",
-      "answer": "FS-036 is manufactured from Die-Cast Zinc Alloy (Zamak #3) with net unit weight of 72g and dimensions of 44.8*33.6*8.6MM. Standard factory finishes include Antique Bronze. Custom Pantone electroplating, PVD coating, or sandblasted anodizing is available at 300+ pcs."
+      "answer": "FS-036 is manufactured from Die-Cast Zinc Alloy (Zamak #3) with net unit weight of 72g and dimensions of 44.8*33.6*8.6MM. Standard factory finishes include Antique Bronze. Custom Pantone electroplating or PVD finishes are available at 1,000+ pcs."
     },
     {
-      "question": "How does volume tiered wholesale pricing work for FS-036?",
-      "answer": "We offer transparent 3-tier factory-direct pricing for FS-036: $4.18/pc for 50–199 pcs (Blank Trial / Custom Logo Starter), $3.74/pc for 200–499 pcs (Standard Wholesale Tier), and $3.40/pc for 500+ pcs (Volume Distributor Tier). Multi-SKU mixed orders can be consolidated."
+      "question": "How does custom-mold wholesale pricing work for FS-036?",
+      "answer": "For custom logo orders on FS-036, factory-direct EXW pricing is $3.40/pc at the 1,000-pc MOQ plus a one-time $420 USD custom face-plate mold & sample fee (15–18 days sample turnaround). Buyers targeting smaller 50–200 pc batches with $0 tooling should explore our Logo-Ready Ready-Mold sliders."
     },
     {
       "question": "What internal magnet grade and bearing hardware does FS-036 use?",
@@ -117,19 +121,19 @@
     },
     {
       "question": "Can we order a physical sample of FS-036 before placing a bulk order?",
-      "answer": "Yes. Paid 1-piece blank stock evaluation samples of FS-036 are available (unit fee and international courier shipping are paid by the buyer and non-refundable). We provide a free 12-hour vector digital proof before sampling; physical pre-production custom logo samples take 10–15 days ($50 USD for 50W Fiber Laser Engraving or $80–$150 USD for Deep Laser Engraving + Enamel Color Fill; surface silk-screen/UV ink is not recommended on smooth metal)."
+      "answer": "Yes. Custom logo pre-production tooling & physical sample turnaround for FS-036 is 15–18 days at $420 USD (which covers the dedicated custom face-plate mold insert and sample unit; international courier shipping is billed separately). We also provide a free 12-hour digital layout check before tooling begins."
     },
     {
       "question": "What retail and corporate gift packaging options fit FS-036 (44.8*33.6*8.6MM)?",
-      "answer": "Every FS-036 unit includes an individual Vacuum Anti-Oxidation Pouch ($0.00, MOQ 50). Turnkey upgrades are: (1) Stock-Mold Black Shockproof EVA Zipper Case (+$0.75+/pc, MOQ 100 pcs), (2) Two-Piece Custom Rigid Luxury Gift Box (+$1.45+/pc, MOQ 500 pcs), and (3) Window Metal Tin Box (MOQ 1,000+ pcs made-to-order). Optional buyer-supplied Amazon FNSKU barcode & 14+ CPSC safety warning labeling is available upon request."
+      "answer": "Every FS-036 unit includes an individual Vacuum Anti-Oxidation Pouch ($0.00). Turnkey upgrades for 1,000-pc orders include: (1) Black Shockproof EVA Zipper Case (+$0.75/pc), (2) Custom Rigid Luxury Gift Box (+$1.45+/pc), and (3) Window Metal Tin Box. Optional Amazon FNSKU barcode & 14+ CPSC safety warning labeling is available upon request."
     },
     {
       "question": "What is the factory production turnaround and international courier shipping process for FS-036?",
-      "answer": "Custom logo sampling takes 10–15 days ($50 USD for standard 50W fiber laser sample; $80–$150 USD for deep laser + enamel color fill sample). For bulk production at our Fuzhou Hub, blank stock orders (50+ pcs) require 5–7 business days dispatch preparation, and custom logo orders (100+ pcs) take 10–15 business days after proof approval. Door-to-door international transit duration via DHL, FedEx, UPS, or DDP air/sea freight depends on the selected carrier and destination customs."
+      "answer": "Custom face-plate tooling and physical sample delivery takes 15–18 days ($420 USD mold & sample fee). Following sample approval, 1,000-pc custom production takes 20–25 business days at our Fuzhou/Shenzhen hub. Door-to-door international transit via DHL, FedEx, UPS, or DDP air/sea freight (magnet-screened where required) typically adds 7–12 days depending on destination."
     },
     {
       "question": "What quality control (QC) and spare parts are included with bulk orders of FS-036?",
-      "answer": "Every bulk batch of FS-036 undergoes strict standard pre-shipment inspection covering surface finish, laser logo alignment, magnet polarity lock, and drop endurance. For PTFE/bearing models, we include complimentary spare PTFE wear pads, ceramic/steel detent beads, and M2 fasteners."
+      "answer": "Every bulk batch of FS-036 undergoes strict standard pre-shipment inspection covering surface finish, custom relief crispness, magnet polarity lock, and drop endurance, with complimentary spare PTFE wear pads and M2 fasteners included."
     }
   ]
 }
