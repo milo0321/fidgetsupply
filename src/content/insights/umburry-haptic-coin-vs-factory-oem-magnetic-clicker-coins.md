@@ -2,7 +2,7 @@
 title: "Umburry Haptic Coin vs. Factory-Direct CNC & Die-Cast Magnetic Clicker Coins: Wholesale OEM Benchmark"
 slug: "umburry-haptic-coin-vs-factory-oem-magnetic-clicker-coins"
 publishDate: "2026-11-25"
-updatedDate: "2026-11-25"
+updatedDate: "2026-12-17"
 author: "FidgetSupply Mechanical & Magnetics Engineering Team"
 category: "Pocket Ergonomics & Form Factors"
 summary: "Engineering and wholesale margin comparison between boutique $85+ machined haptic coins like Umburry and FidgetSupply's 10 ready-mold magnetic clicker coins ($2.76–$8.92 EXW, $0 mold fee, MOQ 50)."
@@ -92,48 +92,56 @@ relatedSkus: ["FS-013", "FS-041", "FS-017", "FS-027", "FS-030", "FS-032", "FS-03
   <figcaption>Figure 2: Sculpted &amp; bearing-locked rotary coin molds—<a href="/products/ancient-bronze-mask-haptic-coin">FS-017 Antique Bronze Mask ($3.18+ EXW)</a> and <a href="/products/wheel-rim-12-magnet-haptic-coin">FS-030 Wheel Rim Coin ($2.76+ EXW)</a>.</figcaption>
 </figure>
 
-<h2 id="private-label-coin-logo-sop">4. Permanent Brand Engraving, Paid Sampling &amp; Smooth-Face Coin Specs</h2>
+<h2 id="private-label-coin-logo-sop">4. 12-Pole Polarity Indexing, 0.3 mm PTFE Anti-Galling Washer &amp; Permanent Laser Marking</h2>
 
-<p>Challenge coins and promotional medallions fail when logos fade in a buyer's pocket. Because electroplated Zamak #3 and brushed 304 stainless steel possess mirror-smooth, chemically inert surfaces, surface silk-screen or UV inks peel off under thumb friction. On flat-face coins like <a href="/products/304ss-12-magnet-haptic-fidget-coin">FS-013</a> and <a href="/products/poker-suit-engraved-haptic-coin">FS-033</a>, we apply <strong>50W MOPA Fiber Laser Engraving (+$0.15–$0.30/pc, MOQ 100)</strong> for sharp monochrome marks or <strong>Deep Laser Engraving + Enamel Color Fill (+$0.35–$0.60/pc, MOQ 100–200)</strong> so colored crests sit recessed below the wear plane. For broader logo options, compare <a href="/products/poker-king-magnetic-slider">FS-001</a>, <a href="/products/minimalist-smooth-6063-aluminum-slider">FS-047</a>, <a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a>, and <a href="/products/bottle-opener-12-magnet-edc-slider">FS-026</a>.</p>
+<p>On rotary clicker coins, tactile crispness depends on alternating N-S-N-S polarity inside blind pockets separated by a 0.30 mm recessed PTFE friction washer—preventing stainless-on-stainless galling while tuning crisp 60-degree snaps. For corporate crests and EDC brands, polished 304 stainless steel (<a href="/products/304ss-12-magnet-haptic-fidget-coin">FS-013</a>) and electroplated Zamak #3 (<a href="/products/sandwich-cookie-textured-haptic-coin">FS-027</a>) have low surface energy, so our factory strictly does NOT recommend surface silk-screen or UV ink printing that chips under constant thumb sweeps. All branding runs exclusively on existing stock molds ($0.00 tooling fee) via <strong>50W MOPA Fiber Laser Engraving (+$0.15–$0.30/pc, MOQ 100)</strong> or <strong>Deep Laser Engraving + Enamel Fill (+$0.35–$0.60/pc, MOQ 100–200, 0.15–0.25 mm pocket depth)</strong>—compare slider zones on <a href="/products/poker-king-magnetic-slider">FS-001</a>, <a href="/products/minimalist-smooth-6063-aluminum-slider">FS-047</a>, <a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a>, and <a href="/products/bottle-opener-12-magnet-edc-slider">FS-026</a>.</p>
 
 <div class="geo-table-wrap">
   <table class="geo-table">
     <thead>
       <tr>
-        <th>Procurement Stage</th>
-        <th>Unit &amp; Setup Cost (USD)</th>
-        <th>MOQ &amp; Packaging Tier</th>
-        <th>Factory Turnaround</th>
+        <th>Ready-Mold Coin SKU</th>
+        <th>Detent Mechanism &amp; Acoustic Band</th>
+        <th>500+ / 200+ / 50+ EXW (USD)</th>
+        <th>1-Pc Blank Sample &amp; Blind-Cavity Retention</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Paid 1-Pc Blank Evaluation Sample</strong></td>
-        <td>Unit EXW fee + buyer-paid courier (non-refundable)</td>
-        <td>1 pc+ consolidated Fuzhou parcel</td>
-        <td>Dispatched upon payment; courier sets transit</td>
+        <td><strong><a href="/products/304ss-12-magnet-haptic-fidget-coin">FS-013 304SS 12-Magnet</a></strong></td>
+        <td>Dual-axis 12-pole PTFE washer · 38–46 dBA muted snap</td>
+        <td>$7.43 / $8.18 / $9.15</td>
+        <td><strong>$25</strong> non-refundable (+courier) · &gt;22 MPa epoxy</td>
       </tr>
       <tr>
-        <td><strong>Paid Custom Logo Pre-Production Sample</strong></td>
-        <td>$50 (50W Laser) / $80–$150 (Deep Laser + Color Fill) + shipping</td>
-        <td>Includes free 12h 1:1 digital vector proof</td>
-        <td>10–15 days custom sample prep</td>
+        <td><strong><a href="/products/tiger-crest-ceramic-bead-haptic-coin">FS-041 Ceramic-Bead N54</a></strong></td>
+        <td>N54 magnets + dual Si3N4 ceramic balls · 46–52 dBA crisp click</td>
+        <td>$6.79 / $7.48 / $8.37</td>
+        <td><strong>$25</strong> non-refundable (+courier) · 63g sculpted rim</td>
       </tr>
       <tr>
-        <td><strong>Blank Wholesale Stock</strong></td>
-        <td>$2.76 – $10.98 EXW</td>
-        <td>MOQ 50 pcs · Vacuum anti-oxidation pouch ($0.00)</td>
-        <td>5–7 business days dispatch prep</td>
+        <td><strong><a href="/products/sandwich-cookie-textured-haptic-coin">FS-027 Cookie Coin</a></strong></td>
+        <td>Face-to-face concentric track · 38–44 dBA smooth slide</td>
+        <td>$2.76 / $3.04 / $3.40</td>
+        <td><strong>$25</strong> non-refundable (+courier) · 55g Zamak #3</td>
       </tr>
       <tr>
-        <td><strong>Private-Label Packaged Batch</strong></td>
-        <td>+$0.15–$0.60 logo; +$0.75+ Stock EVA (MOQ 100)</td>
-        <td>Rigid gift box (+$1.45+, MOQ 500) / Tin (MOQ 1,000+ MTO)</td>
-        <td>10–15 business days (excl. DHL/FedEx/DDP transit)</td>
+        <td><strong><a href="/products/carved-pumpkin-bearing-haptic-coin">FS-032 Carved Bearing</a></strong></td>
+        <td>Central R188 shaft lock + radial detents · 42–48 dBA</td>
+        <td>$2.97 / $3.27 / $3.66</td>
+        <td><strong>$25</strong> non-refundable (+courier) · 66g ratchet feel</td>
+      </tr>
+      <tr>
+        <td><strong><a href="/products/wheel-rim-12-magnet-haptic-coin">FS-030 Wheel Rim Coin</a></strong></td>
+        <td>Captive bearing hub + 12-pole rim · 40–46 dBA</td>
+        <td>$2.76 / $3.04 / $3.40</td>
+        <td><strong>$25</strong> non-refundable (+courier) · 58.5g Zamak #3</td>
       </tr>
     </tbody>
   </table>
 </div>
+
+<p>Ready-mold 1-piece blank evaluation samples ($25 USD each for all coins above with <code>tier50 &lt; $10</code>) and pre-production custom logo samples ($50 USD 50W fiber laser / $80–$150 USD deep laser + color fill, 10–15 days prep after free 12–24h CAD proof) are always buyer-paid and non-refundable, with international courier freight paid separately. Blank 50-pc lots dispatch from Fuzhou in 3–5 business days, and custom 100+ pc laser orders complete in 10–15 business days (final delivery window is set by the chosen carrier and customs).</p>
 
 <h2 id="cpsc-pi953-coin-compliance">5. Captive Magnet Retention, Retail Bundle Pairing &amp; Export Compliance</h2>
 
@@ -141,13 +149,13 @@ relatedSkus: ["FS-013", "FS-041", "FS-017", "FS-027", "FS-030", "FS-032", "FS-03
 
 <p>Unlike low-grade zinc coins plated with cheap lead-bearing alloys, our Zamak #3 electroplated finishes—antique silver, matte black tactical coating, brushed bronze, and satin steel—undergo 96-hour neutral salt spray screening so palm sweat never blisters the surface. Master air cartons also line all six inner walls with steel shielding sheets to pass IATA PI-953 magnetic checks smoothly.</p>
 
-<h2 id="hs-codes-and-qc-coin-checklist">6. Pre-Shipment QC Checklist, Packaging Cost Math &amp; Export Documentation</h2>
+<h2 id="hs-codes-and-qc-coin-checklist">6. 6-Wall Steel-Lined IATA PI-953 Air Packaging &amp; Pre-Shipment Magnet QC</h2>
 
-<p>Procurement managers importing circular metal haptic coins for e-commerce fulfillment centers or North American corporate mailers should confirm four objective quality benchmarks prior to authorizing balance settlement:</p>
+<p>Because haptic coins pack 12 to 14 high-flux NdFeB magnets within a compact 38 mm diameter, unshielded air cartons trigger magnetic compass deviation limits at airport screening. Every air-express shipment undergoes a 3-point Fuzhou export inspection before pickup:</p>
 
 <ul>
-  <li><strong>Torque &amp; Knurling QC:</strong> Confirm crisp magnetic detent symmetry across clockwise and counterclockwise turns with burr-free perimeter grip grooves.</li>
-  <li><strong>Moisture &amp; Customs Sealing:</strong> Verify individual anti-oxidation vacuum pouches around each unit alongside clean desk-toy customs documentation.</li>
+  <li><strong>CPSC Flux Index &amp; Detent Symmetry Audit:</strong> Measure clockwise vs. counterclockwise breakaway torque uniformity and inspect flush recessed PTFE pads plus zero loose magnet rattle after drop tests.</li>
+  <li><strong>Moisture Vacuum Pouch &amp; 6-Sided Steel Liner Prep:</strong> Seal every coin in its included $0.00 anti-oxidation vacuum pouch and surround export master cartons with galvanized steel shielding sheets for compliant IATA PI-953 transit.</li>
 </ul>
 
 <p>For higher average order values in e-commerce or VIP bundles, pair 1 coin (<a href="/products/304ss-12-magnet-haptic-fidget-coin">FS-013</a> or <a href="/products/tiger-crest-ceramic-bead-haptic-coin">FS-041</a>) with a silent slider (<a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125</a>) or acoustic slider (<a href="/products/compact-20-magnet-acoustic-tuning-fork-slider">FS-150</a>) inside our <a href="/landed-cost-calculator">Wholesale Cost Calculator</a>.</p>

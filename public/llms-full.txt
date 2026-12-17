@@ -545,8 +545,8 @@ FidgetSupply.com operates strictly on a **100% Ready-Mold Light Customization** 
 - **Available Finishes / Colors**: Antique Bronze
 - **Factory-Direct USD Wholesale Tiers ($0 Tooling Fee)**: 50–199 pcs: **$4.18/pc** | 200–499 pcs: **$3.74/pc** | 500+ pcs: **$3.40/pc**
 - **1-Pc Paid Evaluation Sample (Blank, EXW)**: **$25 USD** (+ buyer-paid courier; optional custom logo sample add-on: +$50 50W laser / +$80–$150 deep laser color-fill)
-- **MOQ & Lead Time**: 50 pcs (Blank) / 100 pcs (Custom Logo) | Lead Time: 5–7 Business Days (Blank) / 10–15 Days (Logo)
-- **Engineering Overview**: FS-036 Industrial Emblem 11-Magnet Textured Haptic Slider is an industrial-grade wholesale metal EDC fidget engineered from Die-Cast Zinc Alloy (Zamak #3) (44.8*33.6*8.6MM, net weight 72g). Equipped with 11 pcs Ø5MM*2mm, N35 and Precision CNC/Die-Cast Enclosure with Factory-Locked Hardware, this model utilizes our mature ready-to-use production mold #36 ($0 Tooling Cost) across our integrated China precision metalworking & CNC supply chain network. Available for immediate blank wholesale (MOQ 50 pcs) or custom corporate branding via 50W Fiber Laser Engraving (+$0.15–$0.30/pc, $50 sample) and Deep Laser Engraving + Color Fill (+$0.35–$0.60/pc, $80–$150 sample).
+- **MOQ & Lead Time**: 1,000 pcs (Custom Mold Logo) | Lead Time: 15–18 Days (Custom Sample) / 20–25 Days (1,000+ pcs Bulk)
+- **Engineering Overview**: FS-036 Industrial Emblem 11-Magnet Textured Haptic Slider is a 72g die-cast zinc alloy (Zamak #3, 44.8*33.6*8.6MM) haptic slider with 11 pcs Ø5MM*2mm N35 magnets and Antique Bronze finish. Important OEM customization notice: the existing stock face plate carries a pre-molded emblem rather than a flat engraving surface, so customizing this chassis with your own brand logo requires a dedicated custom face-plate mold (MOQ 1,000 pcs · $420 USD mold & pre-production sample fee · 15–18 days sampling · $3.40/pc EXW). Buyers needing 100–200 pcs with $0 mold fee via 50W fiber laser engraving should select from our Logo-Ready Ready-Mold collection.
 
 ### FS-037: Triple-Claw Ridge Two-Tone 11-Magnet Haptic Slider
 - **Canonical URL**: https://fidgetsupply.com/products/triple-claw-ridge-magnetic-slider
@@ -5497,7 +5497,7 @@ Keeping tooling investment at $0.00 across 140 molds while pairing CNC stainless
 
 ### Guide #30: Mechforce EDC Gyroscope Alternative: Factory-Direct CNC Stainless Multi-Axis Gimbal Gyros (Gen 2 Benchmark)
 - **Canonical URL**: https://fidgetsupply.com/insights/mechforce-edc-gyroscope-alternative-cnc-stainless-multi-axis-gyros
-- **Category**: Pocket Ergonomics & Form Factors | **Reading Time**: 10 min read | **Updated**: 2026-11-26
+- **Category**: Pocket Ergonomics & Form Factors | **Reading Time**: 10 min read | **Updated**: 2026-12-17
 - **Featured Ready-Mold SKUs**: FS-066, FS-043, FS-118, FS-120, FS-139, FS-064, FS-119, FS-148, FS-063, FS-134
 - **Executive Summary**: Engineering and wholesale margin comparison between $130+ boutique Gen 2 gyroscopes like Mechforce and 7 ready-mold CNC stainless steel multi-axis gimbal gyros ($2.55–$20.92 EXW, MOQ 50).
 
@@ -5601,19 +5601,52 @@ To serve price points spanning STEM educational stores up to luxury executive me
 
 Retail merchandisers building tiered storefront assortments frequently cross-sell heavy gyroscopes alongside pure dual-bearing stainless bar spinners (FS-063, FS-134, FS-137, FS-076) or mechanical sprocket designs (FS-061, FS-079) under one factory shipment.
 
-#### 5. Laser Branding Zones, Paid Sampling & Packaging Architecture
+#### 4B. Fuzhou Workshop Gimbal Clearance, Paid 1-Pc Sample Tiers & Retail Margin Audit
 
-Because gimbal rings constantly roll in pocket carry and finger grip, traditional screen-printed inks scratch away rapidly. We brand curved equatorial outer rings (FS-066, FS-118) and flat center caps (FS-043, FS-139) exclusively with permanent Galvo laser tooling at MOQ 100 pcs per SKU:
+Because nested concentric rings spin around perpendicular pivot pins rather than a single planar disc, incoming QC at our Fuzhou machining hub measures radial air gap, axial endplay, and 5-tier paid sample pricing before scaling 50-pc blank or 100-pc laser runs:
 
-  - 50W MOPA Fiber Laser Engraving (+$0.15–$0.30/pc, MOQ 100, $0 bulk setup): Precision dark oxide etching on 303/304 stainless steel and silver-white ablation on anodized aluminum.
+  
+    
+      
+        Ready-Mold SKU | Measured Radial Clearance & Mass | 500+ / 200+ / 50+ EXW (USD) | 1-Pc Blank Sample & $49–$79 MSRP Margin
+      
 
-  - Deep Laser Engraving + Enamel Color Fill (+$0.35–$0.60/pc, MOQ 100–200): Recessed 0.20 mm cavity on flat hub caps filled with cured corporate Pantone enamel.
+    
+    
+      
+        FS-064 | Solid balanced shell (71g · <0.02 mm TIR) | $2.55 / $2.81 / $3.14 | $25 sample (+courier) · ~89% gross @ $24.99 MSRP
+      
 
-  - Paid Physical Samples: Ready-mold 1-piece blank evaluation samples and international courier shipping are paid by the buyer and non-refundable. Paid custom logo pre-production samples require 10–15 days ($50 USD fiber laser / $80–$150 USD deep laser + color fill, plus buyer freight) following our free 12-hour CAD placement proof.
+      
+        FS-120 | 0.04 mm ring gap · 44g 304SS PVD | $4.88 / $5.38 / $6.02 | $25 sample (+courier) · ~87% gross @ $39.00 MSRP
+      
 
-To prevent coastal condensation on precision bearings during ocean or air transit, every gyroscope ships standard in an individual anti-oxidation vacuum pouch ($0.00 included at MOQ 50). Presentation upgrades include Stock Black EVA Zipper Cases (+$0.75+/pc, MOQ 100), Custom Rigid Gift Boxes (+$1.45+/pc, MOQ 500), and Made-to-Order Window Tin Boxes (MOQ 1,000+), plus complimentary Amazon FNSKU and 14+ warning stickers.
+      
+        FS-043 | 0.03–0.05 mm 22-part pivot gap · 80g 304SS | $8.49 / $9.35 / $10.46 | $30 sample (+courier) · ~82% gross @ $49.00 MSRP
+      
 
-Blank unbranded bulk batches (50+ pcs) finish factory dispatch prep in 5–7 business days, whereas custom laser production (100+ pcs) completes in 10–15 business days before DHL, FedEx, UPS, or DDP transit (delivery speed is governed by the selected carrier and customs).
+      
+        FS-118 | 0.035 mm nested chamber · 43g 303SS | $8.92 / $9.82 / $10.98 | $30 sample (+courier) · ~81% gross @ $49.00 MSRP
+      
+
+      
+        FS-066 | 0.04 mm heavy inertia ring · 143g 304SS | $16.98 / $18.71 / $20.92 | $50 sample (+courier) · ~78% gross @ $79.00 MSRP
+      
+
+    
+  
+
+#### 5. Rotary-Chuck Curved Ring Laser Indexing, Bearing Runout QC & Zero-Magnet Air Freight
+
+Curved equatorial gimbal rings (FS-066, FS-118) and smooth center pedestals (FS-043, FS-139) cannot hold screen-printed or flatbed UV inks—we strictly avoid surface ink on smooth anodized/stainless metal because continuous finger rotation peels ink off rapidly. Instead, we fixture rings on a motorized rotary chuck or center flats under 100% ready-mold light customization (MOQ 100 pcs/SKU):
+
+  - 50W MOPA Fiber Laser on Rotary Chuck (+$0.15–$0.30/pc, MOQ 100, $0 setup): Tracks ring curvature within ±0.05 mm focal depth for permanent charcoal-black oxide marks on 303/304SS or bright silver etching on anodized aluminum.
+
+  - Deep Laser Engraving + Enamel Fill (+$0.35–$0.60/pc, MOQ 100–200): Recessed 0.15–0.25 mm pocket on flat center caps (e.g., FS-139) cured below thumb wear level.
+
+  - Pre-Shipment Pivot & R188 Hub QC + Air-Freight Advantage: Technicians check dry-degreased bearing runout and perpendicular dowel press-fit retention before sealing each unit in an anti-oxidation vacuum pouch ($0.00 included at MOQ 50). Because all mechanical gyroscopes are magnet-free, buyers skip steel-lined IATA PI-953 shielding cartons. Paid 1-pc blank ($25–$50) or custom laser ($50 fiber / $80–$150 deep fill) evaluation samples plus courier fees are buyer-paid and non-refundable; custom logo samples prep in 10–15 days after a free 12–24h digital vector proof.
+
+Upgraded protection uses Stock Black EVA Zipper Cases (+$0.75+/pc, MOQ 100, $0 EVA mold fee), Custom Rigid Cardboard Gift Boxes (+$1.45+/pc, MOQ 500), or Made-to-Order Window Tin Boxes (MOQ 1,000+ pcs), with complimentary Amazon FNSKU labeling. Factory dispatch prep takes 3–5 business days for 50-pc blank stock and 10–15 business days for 100+ custom laser orders; final door-to-door transit timing depends on the selected carrier and destination customs.
 
 Before placing your wholesale sample order, compare CNC steel vs. die-cast zinc economics and bearing maintenance specs inside our Zinc Alloy vs. CNC Stainless Cost Guide, Aluminum vs. Zinc vs. Stainless Spinner Guide, R188 & Hybrid Ceramic Bearing Guide, and Atesson Stainless Spinner vs. OEM R188 Benchmark.
 
@@ -7862,7 +7895,7 @@ For international buyers shipping via air courier (DHL, FedEx, UPS) or importing
 
 ### Guide #50: Umburry Haptic Coin vs. Factory-Direct CNC & Die-Cast Magnetic Clicker Coins: Wholesale OEM Benchmark
 - **Canonical URL**: https://fidgetsupply.com/insights/umburry-haptic-coin-vs-factory-oem-magnetic-clicker-coins
-- **Category**: Pocket Ergonomics & Form Factors | **Reading Time**: 10 min read | **Updated**: 2026-11-25
+- **Category**: Pocket Ergonomics & Form Factors | **Reading Time**: 10 min read | **Updated**: 2026-12-17
 - **Featured Ready-Mold SKUs**: FS-013, FS-041, FS-017, FS-027, FS-030, FS-032, FS-033, FS-034, FS-053, FS-071
 - **Executive Summary**: Engineering and wholesale margin comparison between boutique $85+ machined haptic coins like Umburry and FidgetSupply's 10 ready-mold magnetic clicker coins ($2.76–$8.92 EXW, $0 mold fee, MOQ 50).
 
@@ -7919,36 +7952,42 @@ Haptic clicker coins fall into two distinct mechanical architectures, and misund
 
   - Center-Axis R188 Bearing & Ceramic-Bead Coins (FS-017, FS-030, FS-032, FS-034, FS-053, FS-071): Both halves lock onto a central precision ball bearing shaft so one hand can ratchet-spin continuously at high angular velocity without dropping half the coin. FS-041 combines N54 magnets with spring-loaded Si3N4 ceramic detents for pronounced tactile clicks, while crossover kinetic tops like FS-139 Coin-Top Desktop Gyro let buyers spin on desks.
 
-#### 4. Permanent Brand Engraving, Paid Sampling & Smooth-Face Coin Specs
+#### 4. 12-Pole Polarity Indexing, 0.3 mm PTFE Anti-Galling Washer & Permanent Laser Marking
 
-Challenge coins and promotional medallions fail when logos fade in a buyer's pocket. Because electroplated Zamak #3 and brushed 304 stainless steel possess mirror-smooth, chemically inert surfaces, surface silk-screen or UV inks peel off under thumb friction. On flat-face coins like FS-013 and FS-033, we apply 50W MOPA Fiber Laser Engraving (+$0.15–$0.30/pc, MOQ 100) for sharp monochrome marks or Deep Laser Engraving + Enamel Color Fill (+$0.35–$0.60/pc, MOQ 100–200) so colored crests sit recessed below the wear plane. For broader logo options, compare FS-001, FS-047, FS-125, and FS-026.
+On rotary clicker coins, tactile crispness depends on alternating N-S-N-S polarity inside blind pockets separated by a 0.30 mm recessed PTFE friction washer—preventing stainless-on-stainless galling while tuning crisp 60-degree snaps. For corporate crests and EDC brands, polished 304 stainless steel (FS-013) and electroplated Zamak #3 (FS-027) have low surface energy, so our factory strictly does NOT recommend surface silk-screen or UV ink printing that chips under constant thumb sweeps. All branding runs exclusively on existing stock molds ($0.00 tooling fee) via 50W MOPA Fiber Laser Engraving (+$0.15–$0.30/pc, MOQ 100) or Deep Laser Engraving + Enamel Fill (+$0.35–$0.60/pc, MOQ 100–200, 0.15–0.25 mm pocket depth)—compare slider zones on FS-001, FS-047, FS-125, and FS-026.
 
   
     
       
-        Procurement Stage | Unit & Setup Cost (USD) | MOQ & Packaging Tier | Factory Turnaround
+        Ready-Mold Coin SKU | Detent Mechanism & Acoustic Band | 500+ / 200+ / 50+ EXW (USD) | 1-Pc Blank Sample & Blind-Cavity Retention
       
 
     
     
       
-        Paid 1-Pc Blank Evaluation Sample | Unit EXW fee + buyer-paid courier (non-refundable) | 1 pc+ consolidated Fuzhou parcel | Dispatched upon payment; courier sets transit
+        FS-013 304SS 12-Magnet | Dual-axis 12-pole PTFE washer · 38–46 dBA muted snap | $7.43 / $8.18 / $9.15 | $25 non-refundable (+courier) · >22 MPa epoxy
       
 
       
-        Paid Custom Logo Pre-Production Sample | $50 (50W Laser) / $80–$150 (Deep Laser + Color Fill) + shipping | Includes free 12h 1:1 digital vector proof | 10–15 days custom sample prep
+        FS-041 Ceramic-Bead N54 | N54 magnets + dual Si3N4 ceramic balls · 46–52 dBA crisp click | $6.79 / $7.48 / $8.37 | $25 non-refundable (+courier) · 63g sculpted rim
       
 
       
-        Blank Wholesale Stock | $2.76 – $10.98 EXW | MOQ 50 pcs · Vacuum anti-oxidation pouch ($0.00) | 5–7 business days dispatch prep
+        FS-027 Cookie Coin | Face-to-face concentric track · 38–44 dBA smooth slide | $2.76 / $3.04 / $3.40 | $25 non-refundable (+courier) · 55g Zamak #3
       
 
       
-        Private-Label Packaged Batch | +$0.15–$0.60 logo; +$0.75+ Stock EVA (MOQ 100) | Rigid gift box (+$1.45+, MOQ 500) / Tin (MOQ 1,000+ MTO) | 10–15 business days (excl. DHL/FedEx/DDP transit)
+        FS-032 Carved Bearing | Central R188 shaft lock + radial detents · 42–48 dBA | $2.97 / $3.27 / $3.66 | $25 non-refundable (+courier) · 66g ratchet feel
+      
+
+      
+        FS-030 Wheel Rim Coin | Captive bearing hub + 12-pole rim · 40–46 dBA | $2.76 / $3.04 / $3.40 | $25 non-refundable (+courier) · 58.5g Zamak #3
       
 
     
   
+
+Ready-mold 1-piece blank evaluation samples ($25 USD each for all coins above with tier50 < $10) and pre-production custom logo samples ($50 USD 50W fiber laser / $80–$150 USD deep laser + color fill, 10–15 days prep after free 12–24h CAD proof) are always buyer-paid and non-refundable, with international courier freight paid separately. Blank 50-pc lots dispatch from Fuzhou in 3–5 business days, and custom 100+ pc laser orders complete in 10–15 business days (final delivery window is set by the chosen carrier and customs).
 
 #### 5. Captive Magnet Retention, Retail Bundle Pairing & Export Compliance
 
@@ -7956,13 +7995,13 @@ Every magnetic coin exported through our Fuzhou Hub uses blind interior cavities
 
 Unlike low-grade zinc coins plated with cheap lead-bearing alloys, our Zamak #3 electroplated finishes—antique silver, matte black tactical coating, brushed bronze, and satin steel—undergo 96-hour neutral salt spray screening so palm sweat never blisters the surface. Master air cartons also line all six inner walls with steel shielding sheets to pass IATA PI-953 magnetic checks smoothly.
 
-#### 6. Pre-Shipment QC Checklist, Packaging Cost Math & Export Documentation
+#### 6. 6-Wall Steel-Lined IATA PI-953 Air Packaging & Pre-Shipment Magnet QC
 
-Procurement managers importing circular metal haptic coins for e-commerce fulfillment centers or North American corporate mailers should confirm four objective quality benchmarks prior to authorizing balance settlement:
+Because haptic coins pack 12 to 14 high-flux NdFeB magnets within a compact 38 mm diameter, unshielded air cartons trigger magnetic compass deviation limits at airport screening. Every air-express shipment undergoes a 3-point Fuzhou export inspection before pickup:
 
-  - Torque & Knurling QC: Confirm crisp magnetic detent symmetry across clockwise and counterclockwise turns with burr-free perimeter grip grooves.
+  - CPSC Flux Index & Detent Symmetry Audit: Measure clockwise vs. counterclockwise breakaway torque uniformity and inspect flush recessed PTFE pads plus zero loose magnet rattle after drop tests.
 
-  - Moisture & Customs Sealing: Verify individual anti-oxidation vacuum pouches around each unit alongside clean desk-toy customs documentation.
+  - Moisture Vacuum Pouch & 6-Sided Steel Liner Prep: Seal every coin in its included $0.00 anti-oxidation vacuum pouch and surround export master cartons with galvanized steel shielding sheets for compliant IATA PI-953 transit.
 
 For higher average order values in e-commerce or VIP bundles, pair 1 coin (FS-013 or FS-041) with a silent slider (FS-125) or acoustic slider (FS-150) inside our Wholesale Cost Calculator.
 

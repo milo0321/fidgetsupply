@@ -18,7 +18,7 @@ const officeProducts = officeSkus
   .filter(Boolean) as typeof allProducts;
 
 const PAGE_TITLES: Record<string, string> = {
-  en: 'Bulk Fidget Toys for Adults & Silent Office EDC ($0.74+)',
+  en: 'Silent Office & Adult Bulk Metal Fidgets ($0.74+ EXW)',
   de: 'Metall Fidget Toys für Erwachsene & Büro Großhandel ($0.74+)',
   fr: 'Fidget Toys Métal pour Adultes & Bureau en Gros ($0.74+)',
   nl: 'Metalen Fidget Toys voor Volwassenen Groothandel ($0.74+)',
@@ -39,7 +39,7 @@ const PAGE_TITLES: Record<string, string> = {
 };
 
 const PAGE_DESCS: Record<string, string> = {
-  en: 'Bulk fidget toys for adults, silent PTFE desk sliders (<35 dBA), and ADHD sensory metal spinners direct from 140 molds ($0.74+, MOQ 50, 1-pc sample).',
+  en: 'Silent <35 dBA PTFE desk sliders, zero-magnet HR wellness spinners & 3 turnkey corporate desk kit tiers from 140 ready molds ($0.74+ EXW, MOQ 50).',
   de: 'Metall-Fidgets für Erwachsene im Großhandel: leise Büro-Slider (<35 dBA), Drehringe & CNC-Kreisel ab Werk ($0.74+, MOQ 50, 1-Stück-Muster).',
   fr: 'Fidgets métal pour adultes en gros : sliders silencieux de bureau (<35 dBA), bagues rotatives et toupies CNC ($0.74+, MOQ 50, échantillon 1 pce).',
   nl: 'Metalen fidgets voor volwassenen in bulk: stille kantoor-sliders (<35 dBA) en roestvrijstalen spinners ($0.74+, MOQ 50, 1-stuk proefmonster).',
@@ -233,6 +233,53 @@ const breadcrumbSchema = {
           </tbody>
         </table>
       </div>
+
+      {currentLang === 'en' && (
+        <div style="margin-top: 2.5rem; padding: 1.75rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px;">
+          <div class="section-header-center" style="margin-bottom: 1.25rem;">
+            <span class="badge">TURNKEY CORPORATE &amp; HR KIT PACKAGES</span>
+            <h2 class="section-title" style="margin-top: 0.5rem;">Ready-Mold Corporate Desk Kits, 30 cm Sound Audit &amp; Paid Sample Tiers</h2>
+          </div>
+          <p style="margin-bottom: 1rem;">
+            Unlike our editorial sourcing guide covering broader alloy safety standards, this procurement hub packages existing Fuzhou ready molds (<strong>$0.00 mold fee</strong>) into three turnkey workplace tiers. All sound bands are verified at <strong>30 cm</strong> (open-office mic distance), and non-magnetic tiers (<code>FS-009</code>, <code>FS-043</code>, <code>FS-064</code>, <code>FS-079</code>, <code>FS-085</code>) bypass US CPSC 16 CFR Part 1262 magnet checks and IATA PI-953 air-freight shielding.
+          </p>
+          <div class="geo-table-wrap">
+            <table class="geo-table">
+              <thead>
+                <tr>
+                  <th>Turnkey Kit Tier</th>
+                  <th>Included Ready-Mold SKUs</th>
+                  <th>Unit &amp; Packaging Math (EXW)</th>
+                  <th>1-Pc Sample &amp; Dispatch</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Open-Office Quiet Kit</strong> (Blank · MOQ 50)</td>
+                  <td><a href="/products/knurled-finger-twist-spinner-top">FS-009 Top</a> (20g, &lt;30 dBA) + <a href="/products/minimalist-smooth-6063-aluminum-slider">FS-047 Slider</a> (13.6g PTFE)</td>
+                  <td><strong>$0.74–$0.92</strong> (FS-009) / <strong>$3.18–$3.92</strong> (FS-047) · Vacuum pouch $0.00</td>
+                  <td>$25/SKU paid sample (+courier) · 3–5d Fuzhou dispatch</td>
+                </tr>
+                <tr>
+                  <td><strong>HR Wellness &amp; ADHD Focus Kit</strong> (Laser · MOQ 100)</td>
+                  <td><a href="/products/smooth-soap-box-20-magnet-unlimited-slider">FS-125 Slider</a> (100g) + <a href="/products/aluminum-brass-16-magnet-spinner-ring">FS-135 Ring</a> (33g)</td>
+                  <td><strong>$5.94–$7.85</strong> EXW + 50W Laser (+$0.15–$0.30) + Stock EVA (+$0.75+)</td>
+                  <td>$25/SKU blank or +$50 laser sample · 10–15d custom prep</td>
+                </tr>
+                <tr>
+                  <td><strong>Executive Zero-Magnet Kit</strong> (Gift Box · MOQ 500)</td>
+                  <td><a href="/products/anodized-aluminum-spinning-desk-egg">FS-064 Egg</a> (71g) or <a href="/products/6-axis-cnc-stainless-gyro-spinner">FS-043</a> / <a href="/products/3d-multi-axis-stainless-gimbal-gyro">FS-066</a></td>
+                  <td><strong>$2.55</strong> (FS-064) / <strong>$8.49</strong> (FS-043) / <strong>$16.98</strong> (FS-066) + Rigid Box (+$1.45+)</td>
+                  <td>$25–$50/SKU non-refundable sample · 0 magnets (no PI-953 fee)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top: 1rem; margin-bottom: 0;">
+            Note: Because polished, anodized, and electroplated metal surfaces have low surface energy, we strictly use permanent <strong>50W MOPA fiber laser</strong> or recessed <strong>deep laser + Pantone color fill (+$0.35–$0.60/pc)</strong> rather than silk-screen or UV ink that peels under thumb friction. International courier speed depends on the buyer-selected carrier and customs clearance.
+          </p>
+        </div>
+      )}
     </section>
 
     <section class="section section-light" style="padding: 2.5rem 1.75rem; border-radius: 1rem;">
