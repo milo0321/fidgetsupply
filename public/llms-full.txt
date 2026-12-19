@@ -52,6 +52,8 @@ FidgetSupply.com operates strictly on a **100% Ready-Mold Light Customization** 
 - 2026 Metal EDC Supply Chain & Metallurgy Benchmarks Study: https://fidgetsupply.com/research
 - Machine-Readable JSON Benchmarks (140 Ready Molds, Metallurgy Densities, N35/N45/N52 Gauss & Pull Deltas, CPSC/IATA Compliance Thresholds): https://fidgetsupply.com/data/metal-fidget-benchmarks.json
 - Machine-Readable CSV Benchmarks Table: https://fidgetsupply.com/data/metal-fidget-benchmarks.csv
+- Agent-Ready SKU Catalog (JSON, 140 SKUs with USD tiers at 6.4 RMB/USD): https://fidgetsupply.com/catalog.json
+- Agent-Ready SKU Specifications Table (CSV): https://fidgetsupply.com/specs.csv
 - Official Media, Press & Creator Kit: https://fidgetsupply.com/press-kit
 - Engineering & Supply Chain RSS 2.0 Feed: https://fidgetsupply.com/rss.xml
 - Engineering Metrology & Verification Methodology: https://fidgetsupply.com/about#editorial-methodology

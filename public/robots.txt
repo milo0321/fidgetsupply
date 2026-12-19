@@ -28,3 +28,5 @@ Sitemap: https://fidgetsupply.com/sitemap-index.xml
 # LLM / Generative AI Context Files (llmstxt.org standard):
 # Index: https://fidgetsupply.com/llms.txt
 # Full Corpus: https://fidgetsupply.com/llms-full.txt
+# Agent-Ready Catalog (JSON): https://fidgetsupply.com/catalog.json
+# Agent-Ready Specs (CSV): https://fidgetsupply.com/specs.csv
